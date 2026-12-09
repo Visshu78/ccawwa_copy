@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CC AWWA | Army Women's Welfare Association - Central Command</title>
+  <link rel="icon" href="Logos/awwa-logo.png" type="image/png">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      background-color: #fdfaf7;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(249, 226, 233, 0.78) 0%, transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(251, 239, 222, 0.80) 0%, transparent 40%),
+        radial-gradient(circle at 84% 76%, rgba(246, 225, 234, 0.68) 0%, transparent 42%),
+        radial-gradient(circle at 14% 88%, rgba(250, 238, 224, 0.72) 0%, transparent 40%);
+      background-attachment: fixed;
+      color: #241319;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* 1. MAIN INSTITUTIONAL HEADER */
+    .main-header {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(90deg, #fffbf8 0%, #fcf4f6 50%, #fffbf8 100%);
+      padding: 16px 40px;
+      border-bottom: 3px solid #c79748;
+      box-shadow: 0 4px 16px rgba(145, 34, 61, 0.08);
+    }
+
+    /* High-exposure luminous header banner backdrop */
+    .main-header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url('Header_Images/header_background3.png') center 42% / cover no-repeat;
+      filter: brightness(1.18) contrast(0.92) saturate(0.86);
+      opacity: 0.39;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Soft champagne-ivory veil for crisp logo & title contrast */
+    .main-header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg,
+          rgba(255, 252, 249, 0.39) 0%,
+          rgba(255, 251, 248, 0.58) 50%,
+          rgba(255, 252, 249, 0.39) 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .header-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 160px 1fr 160px;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .header-logo {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .header-logo img {
+      height: 82px;
+      width: auto;
+      filter: drop-shadow(0 0 10px rgba(255, 253, 250, 0.98)) drop-shadow(0 2px 5px rgba(145, 34, 61, 0.14));
+    }
+
+    .header-center {
+      text-align: center;
+    }
+
+    .header-center h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 28px;
+      color: #8b1b35;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      text-shadow:
+        0 0 14px rgba(255, 253, 250, 1),
+        0 1px 6px rgba(255, 253, 250, 0.98),
+        0 2px 2px rgba(255, 253, 250, 0.9);
+    }
+
+    .header-center p {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 15px;
+      font-weight: bold;
+      color: #351620;
+      letter-spacing: 2.6px;
+      margin-top: 4px;
+      text-shadow:
+        0 0 10px rgba(255, 253, 250, 1),
+        0 1px 4px rgba(255, 253, 250, 0.98);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .header-right img {
+      height: 74px;
+      width: auto;
+      filter: drop-shadow(0 0 10px rgba(255, 253, 250, 0.98)) drop-shadow(0 2px 5px rgba(145, 34, 61, 0.14));
+    }
+
+    /* 3. HORIZONTAL NAVIGATION BAR (Single Clean Row - No Duplicates) */
+    .navbar {
+      background: linear-gradient(180deg, #fcf6f2 0%, #f5e3e8 100%);
+      padding: 11px 24px;
+      border-bottom: 1.5px solid #e2c6ce;
+      box-shadow: 0 2px 10px rgba(145, 34, 61, 0.05);
+    }
+
+    .nav-links {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 11px;
+    }
+
+    .nav-item {
+      position: relative;
+    }
+
+    .nav-item>a {
+      display: inline-block;
+      background: #fffdfb;
+      color: #3b1723;
+      font-size: 12.2px;
+      font-weight: 700;
+      padding: 8px 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+      border: 1.5px solid #e0bfc8;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(145, 34, 61, 0.06);
+      transition: all 0.2s ease;
+    }
+
+    .nav-item.active>a,
+    .nav-item>a:hover,
+    .nav-item>a:focus-visible {
+      background: linear-gradient(135deg, #a82a48 0%, #821d35 100%);
+      color: #fffdf9;
+      border-color: #c79748;
+      box-shadow: 0 4px 12px rgba(145, 34, 61, 0.22);
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    /* 4. HIGHLIGHTS & QUOTES TICKER STRIP (Pure CSS) */
+    .announcement-strip {
+      background: linear-gradient(90deg, #faf0f3 0%, #fdfaf7 50%, #faf0f3 100%);
+      color: #3b1723;
+      border-bottom: 1.5px solid #e7cfd6;
+      padding: 9px 24px;
+    }
+
+    .announcement-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13.5px;
+    }
+
+    .strip-label {
+      background: linear-gradient(135deg, #a82a48 0%, #821d35 100%);
+      color: #fffdf9;
+      padding: 4px 14px;
+      font-weight: 700;
+      font-size: 11.5px;
+      letter-spacing: 0.7px;
+      border-radius: 999px;
+      border: 1px solid #d2a65c;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(145, 34, 61, 0.16);
+    }
+
+    .ticker-wrap {
+      overflow: hidden;
+      flex: 1;
+      white-space: nowrap;
+    }
+
+    .ticker-track {
+      display: inline-block;
+      padding-left: 100%;
+      animation: tickerScroll 30s linear infinite;
+      font-weight: 600;
+    }
+
+    .ticker-wrap:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    .ticker-sep {
+      color: #c79748;
+      margin: 0 18px;
+    }
+
+    @keyframes tickerScroll {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-100%);
+      }
+    }
+
+    /* MAIN PAGE CONTAINER */
+    .container {
+      max-width: 1240px;
+      margin: 26px auto 40px;
+      padding: 0 20px;
+    }
+
+    /* 5. SPLIT HERO: EQUAL-HEIGHT SLIDER + REGIONAL PRESIDENT'S DESK */
+    .hero-section {
+      display: grid;
+      grid-template-columns: 1.72fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+      margin-bottom: 36px;
+    }
+
+    .hero-slider {
+      position: relative;
+      background: #fffdfb;
+      border: 1.5px solid #e7d1d7;
+      padding: 12px;
+      border-radius: 14px;
+      box-shadow: 0 6px 22px rgba(145, 34, 61, 0.07);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hero-slider input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .slides {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #efe0e4;
+      background: #f9eef1;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      min-height: 494px;
+    }
+
+    .slide {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+    }
+
+    /* Pure-CSS Auto Right-to-Left Slideshow (2s hold + 0.5s smooth slide = 35s cycle) */
+    #slide-auto:checked~.slides .slide {
+      display: flex;
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      z-index: 1;
+      pointer-events: none;
+      transform: translateX(100%);
+      animation: autoSlideRTL 35s linear infinite;
+    }
+
+    #slide-auto:checked~.slides .slide-1  { animation-delay: 0s; }
+    #slide-auto:checked~.slides .slide-2  { animation-delay: -32.5s; }
+    #slide-auto:checked~.slides .slide-3  { animation-delay: -30s; }
+    #slide-auto:checked~.slides .slide-4  { animation-delay: -27.5s; }
+    #slide-auto:checked~.slides .slide-5  { animation-delay: -25s; }
+    #slide-auto:checked~.slides .slide-6  { animation-delay: -22.5s; }
+    #slide-auto:checked~.slides .slide-7  { animation-delay: -20s; }
+    #slide-auto:checked~.slides .slide-8  { animation-delay: -17.5s; }
+    #slide-auto:checked~.slides .slide-9  { animation-delay: -15s; }
+    #slide-auto:checked~.slides .slide-10 { animation-delay: -12.5s; }
+    #slide-auto:checked~.slides .slide-11 { animation-delay: -10s; }
+    #slide-auto:checked~.slides .slide-12 { animation-delay: -7.5s; }
+    #slide-auto:checked~.slides .slide-13 { animation-delay: -5s; }
+    #slide-auto:checked~.slides .slide-14 { animation-delay: -2.5s; }
+
+    .hero-slider:hover .slide {
+      animation-play-state: paused;
+    }
+
+    @keyframes autoSlideRTL {
+      0%      { transform: translateX(0%);    opacity: 1; z-index: 5; pointer-events: auto; }
+      5.71%   { transform: translateX(0%);    opacity: 1; z-index: 5; pointer-events: auto; }
+      7.14%   { transform: translateX(-100%); opacity: 1; z-index: 4; pointer-events: none; }
+      7.2%    { transform: translateX(100%);  opacity: 0; z-index: 1; pointer-events: none; }
+      98.5%   { transform: translateX(100%);  opacity: 0; z-index: 1; pointer-events: none; }
+      98.57%  { transform: translateX(100%);  opacity: 1; z-index: 6; pointer-events: none; }
+      100%    { transform: translateX(0%);    opacity: 1; z-index: 6; pointer-events: auto; }
+    }
+
+    #slide-1:checked~.slides .slide-1,
+    #slide-2:checked~.slides .slide-2,
+    #slide-3:checked~.slides .slide-3,
+    #slide-4:checked~.slides .slide-4,
+    #slide-5:checked~.slides .slide-5,
+    #slide-6:checked~.slides .slide-6,
+    #slide-7:checked~.slides .slide-7,
+    #slide-8:checked~.slides .slide-8,
+    #slide-9:checked~.slides .slide-9,
+    #slide-10:checked~.slides .slide-10,
+    #slide-11:checked~.slides .slide-11,
+    #slide-12:checked~.slides .slide-12,
+    #slide-13:checked~.slides .slide-13,
+    #slide-14:checked~.slides .slide-14 {
+      display: flex;
+      position: relative;
+      transform: translateX(0%);
+      opacity: 1;
+      z-index: 10;
+      pointer-events: auto;
+      animation: fadeSlide 0.35s ease;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0.45;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .slide img {
+      width: 100%;
+      height: 440px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .slide-bar {
+      background: linear-gradient(90deg, #faf0f3 0%, #fdfaf7 100%);
+      color: #2f151e;
+      padding: 11px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      border-top: 1.5px solid #ead4da;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: auto;
+    }
+
+    .slide-counter {
+      font-size: 11.5px;
+      color: #91223d;
+      background: #f6e7ec;
+      border: 1px solid #e1c3cb;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .slider-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .slider-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 29px;
+      height: 29px;
+      background: linear-gradient(135deg, #fffdfb 0%, #f5e5ea 100%);
+      border: 1.5px solid #d8b7c0;
+      color: #91223d;
+      font-size: 11px;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 50%;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+
+    .slider-btn:hover {
+      background: linear-gradient(135deg, #a82a48 0%, #821d35 100%);
+      border-color: #c79748;
+      color: #fffdf9;
+      transform: scale(1.06);
+    }
+
+    .slider-dots {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding-top: 10px;
+    }
+
+    .slider-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #e5cfd5;
+      border: 1px solid #cfadb7;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    #slide-1:checked~.slider-dots label[for="slide-1"],
+    #slide-2:checked~.slider-dots label[for="slide-2"],
+    #slide-3:checked~.slider-dots label[for="slide-3"],
+    #slide-4:checked~.slider-dots label[for="slide-4"],
+    #slide-5:checked~.slider-dots label[for="slide-5"],
+    #slide-6:checked~.slider-dots label[for="slide-6"],
+    #slide-7:checked~.slider-dots label[for="slide-7"],
+    #slide-8:checked~.slider-dots label[for="slide-8"],
+    #slide-9:checked~.slider-dots label[for="slide-9"],
+    #slide-10:checked~.slider-dots label[for="slide-10"],
+    #slide-11:checked~.slider-dots label[for="slide-11"],
+    #slide-12:checked~.slider-dots label[for="slide-12"],
+    #slide-13:checked~.slider-dots label[for="slide-13"],
+    #slide-14:checked~.slider-dots label[for="slide-14"] {
+      width: 22px;
+      background: linear-gradient(90deg, #9c2743 0%, #c79748 100%);
+      border-color: #9c2743;
+    }
+
+    /* REGIONAL PRESIDENT'S DESK (Aligned & Balanced) */
+    .rp-desk {
+      background: linear-gradient(180deg, #fffdfb 0%, #fbf5f2 100%);
+      border: 1.5px solid #e7d1d7;
+      border-top: 4px solid #9c2743;
+      padding: 22px;
+      border-radius: 14px;
+      box-shadow: 0 6px 22px rgba(145, 34, 61, 0.07);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .rp-top {
+      text-align: center;
+    }
+
+    .rp-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #91223d;
+      background: #f7e8ed;
+      border: 1px solid #e2c4cc;
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .rp-profile-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+      padding-bottom: 13px;
+      border-bottom: 1.5px dashed #e5ccd3;
+    }
+
+    .rp-photo-ring {
+      width: 168px;
+      height: 204px;
+      padding: 4px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #c79748 0%, #b4435f 55%, #dbb674 100%);
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(145, 34, 61, 0.16);
+    }
+
+    .rp-photo-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 50%;
+      border: 3px solid #fffdfb;
+      display: block;
+    }
+
+    .rp-info h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      color: #91223d;
+      font-size: 21px;
+      line-height: 1.2;
+    }
+
+    .rp-info span {
+      display: block;
+      font-size: 12.8px;
+      font-weight: 600;
+      color: #42252e;
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    .rp-quote {
+      font-size: 12.8px;
+      color: #2e1920;
+      margin: 13px 0 14px;
+      text-align: justify;
+      background: #faf2ef;
+      border-left: 3px solid #c79748;
+      padding: 11px 13px;
+      border-radius: 0 10px 10px 0;
+      font-style: italic;
+      line-height: 1.5;
+    }
+
+    .rp-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-maroon {
+      display: inline-block;
+      background: linear-gradient(135deg, #a82a48 0%, #821d35 100%);
+      color: #fffdf9;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-align: center;
+      border-radius: 999px;
+      border: 1.5px solid #c79748;
+      box-shadow: 0 4px 12px rgba(145, 34, 61, 0.20);
+      transition: all 0.2s ease;
+    }
+
+    .btn-maroon:hover {
+      background: linear-gradient(135deg, #ba3353 0%, #91223d 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(145, 34, 61, 0.26);
+    }
+
+    .btn-outline {
+      display: inline-block;
+      background: #fffdfb;
+      color: #8f223b;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-align: center;
+      border-radius: 999px;
+      border: 1.5px solid #dcbac4;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      background: #f8eaee;
+      border-color: #c79748;
+      transform: translateY(-2px);
+    }
+
+    /* 6. SECTION HEADINGS */
+    .section-heading {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 21px;
+      color: #91223d;
+      border-bottom: 2px solid #e5ccd3;
+      padding-bottom: 8px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+    }
+
+    .section-heading::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 96px;
+      height: 3px;
+      background: linear-gradient(90deg, #9c2743 0%, #c79748 100%);
+      border-radius: 2px;
+    }
+
+    .heading-ornament {
+      color: #c79748;
+      font-size: 15px;
+      margin-right: 8px;
+    }
+
+    .view-all-link {
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #91223d;
+      background: #f9edf0;
+      border: 1px solid #e1c3cb;
+      padding: 5px 15px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .view-all-link:hover {
+      background: #9c2743;
+      color: #fffdf9;
+      border-color: #c79748;
+    }
+
+    /* 7. IMPORTANT LINKS & WELFARE WINGS (10 Real Portals from CCAWWA.html) */
+    .initiatives-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    /* CENTRAL AWWA PAN-ARMY RESOURCES STRIP */
+    .resources-bar {
+      background: linear-gradient(90deg, #faf0f3 0%, #fcf6ee 50%, #faf0f3 100%);
+      border: 1.5px solid #e6cdd4;
+      border-radius: 13px;
+      padding: 15px 20px;
+      margin-bottom: 36px;
+      box-shadow: 0 4px 14px rgba(145, 34, 61, 0.05);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px 14px;
+    }
+
+    .resources-label {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 14.5px;
+      font-weight: bold;
+      color: #91223d;
+      white-space: nowrap;
+      padding-right: 12px;
+      border-right: 1.5px solid #dfc1ca;
+    }
+
+    .resources-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .resource-pill {
+      display: inline-block;
+      background: #fffdfb;
+      color: #3b1723;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid #dfb9c4;
+      transition: all 0.2s ease;
+    }
+
+    .resource-pill:hover {
+      background: linear-gradient(135deg, #a82a48 0%, #821d35 100%);
+      color: #fffdf9;
+      border-color: #c79748;
+      transform: translateY(-1px);
+    }
+
+    /* IMPORTANT ARMY & NATIONAL COMMEMORATIVE DAYS (Full-Width Strip) */
+    .days-section {
+      margin: 32px 0 8px;
+      padding: 18px 22px;
+      background: linear-gradient(90deg, #faf0f3 0%, #fcf7f2 50%, #faf0f3 100%);
+      border: 1.5px solid #e6cdd4;
+      border-radius: 14px;
+      box-shadow: 0 4px 14px rgba(145, 34, 61, 0.05);
+    }
+
+    .days-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 16px;
+      font-weight: bold;
+      color: #91223d;
+      margin-bottom: 14px;
+      letter-spacing: 0.4px;
+      text-align: center;
+    }
+
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+    }
+
+    .day-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 5px;
+      background: #fffdfb;
+      border: 1px solid #e7cfd6;
+      border-top: 3px solid #c79748;
+      border-radius: 10px;
+      padding: 10px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #2f1820;
+      box-shadow: 0 2px 6px rgba(145, 34, 61, 0.04);
+    }
+
+    .day-date {
+      background: #f7e6eb;
+      color: #91223d;
+      font-weight: 700;
+      font-size: 11px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      letter-spacing: 0.4px;
+    }
+
+    .initiative-tile {
+      background: linear-gradient(180deg, #ffffff 0%, #fdf8f6 100%);
+      border: 1.5px solid #e8d2d8;
+      border-bottom: 3.5px solid #b04e65;
+      padding: 20px 14px 18px;
+      text-align: center;
+      border-radius: 13px;
+      box-shadow: 0 4px 12px rgba(145, 34, 61, 0.05);
+      transition: all 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .initiative-tile:hover,
+    .initiative-tile:focus-visible {
+      background: linear-gradient(180deg, #fffdfb 0%, #faf0f3 100%);
+      border-color: #d69fae;
+      border-bottom-color: #c79748;
+      transform: translateY(-4px);
+      box-shadow: 0 10px 22px rgba(145, 34, 61, 0.13);
+      outline: none;
+    }
+
+    .tile-icon {
+      width: 72px;
+      height: 72px;
+      margin-bottom: 13px;
+      border-radius: 50%;
+      border: 2px solid #e6cbd3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.85), 0 4px 10px rgba(145, 34, 61, 0.08);
+      transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+    }
+
+    .tile-icon img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.24s ease;
+    }
+
+    /* Colourful pastel badge themes for each portal */
+    .icon-rose {
+      background: linear-gradient(135deg, #fff0f5 0%, #fbd6e4 100%);
+      border-color: #f0abc3;
+    }
+
+    .icon-peach {
+      background: linear-gradient(135deg, #fff5eb 0%, #fde0c4 100%);
+      border-color: #f2be8f;
+    }
+
+    .icon-sky {
+      background: linear-gradient(135deg, #eef7ff 0%, #d4ebfe 100%);
+      border-color: #9ecdf7;
+    }
+
+    .icon-mint {
+      background: linear-gradient(135deg, #ecfaf5 0%, #cef0e3 100%);
+      border-color: #8fd9be;
+    }
+
+    .icon-lavender {
+      background: linear-gradient(135deg, #f6f0ff 0%, #e4d4fc 100%);
+      border-color: #c4a7f2;
+    }
+
+    .icon-gold {
+      background: linear-gradient(135deg, #fff9e8 0%, #fce8b6 100%);
+      border-color: #ecc972;
+    }
+
+    .icon-coral {
+      background: linear-gradient(135deg, #fff1ee 0%, #fdd8cf 100%);
+      border-color: #f2a998;
+    }
+
+    .icon-blush {
+      background: linear-gradient(135deg, #fff0f6 0%, #f9d5e5 100%);
+      border-color: #eba5c4;
+    }
+
+    .icon-emerald {
+      background: linear-gradient(135deg, #eefaf2 0%, #d0f0db 100%);
+      border-color: #91d9ab;
+    }
+
+    .icon-indigo {
+      background: linear-gradient(135deg, #eff3ff 0%, #d8e3fe 100%);
+      border-color: #a6bcf5;
+    }
+
+    .initiative-tile:hover .tile-icon {
+      border-color: #c79748;
+      transform: scale(1.08);
+      box-shadow: 0 6px 16px rgba(145, 34, 61, 0.16), 0 0 0 3px rgba(199, 151, 72, 0.18);
+    }
+
+    .initiative-tile:hover .tile-icon img {
+      transform: scale(1.06);
+    }
+
+    .initiative-tile h4 {
+      font-size: 13.2px;
+      color: #91223d;
+      margin-bottom: 5px;
+      letter-spacing: 0.35px;
+      text-transform: uppercase;
+    }
+
+    .initiative-tile p {
+      font-size: 11.8px;
+      color: #3d242c;
+      line-height: 1.42;
+    }
+
+    /* 8. TWO-COLUMN UPDATES (Equal Height Cards) */
+    .updates-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+      margin-bottom: 38px;
+    }
+
+    .content-panel {
+      background: #fffdfb;
+      border: 1.5px solid #e7d1d7;
+      padding: 22px 24px;
+      border-radius: 14px;
+      box-shadow: 0 5px 18px rgba(145, 34, 61, 0.05);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .circular-item {
+      display: flex;
+      gap: 14px;
+      padding: 12px 10px;
+      border-bottom: 1px solid #f4e6ea;
+      align-items: flex-start;
+      border-radius: 9px;
+      transition: background-color 0.18s ease;
+    }
+
+    .circular-item:hover {
+      background-color: #fbf3f1;
+    }
+
+    .circular-item:last-of-type {
+      border-bottom: none;
+    }
+
+    .badge-tag {
+      background: linear-gradient(180deg, #fcf6ee 0%, #f5e5e9 100%);
+      border: 1px solid #e1c3cb;
+      color: #91223d;
+      font-weight: 700;
+      font-size: 10.5px;
+      padding: 6px 8px;
+      text-align: center;
+      min-width: 72px;
+      border-radius: 8px;
+      line-height: 1.3;
+      flex-shrink: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .badge-new {
+      background: linear-gradient(135deg, #a82a48 0%, #c79748 100%);
+      border-color: #a82a48;
+      color: #fffdf9;
+    }
+
+    .circular-text a {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #261319;
+      line-height: 1.4;
+      display: inline-block;
+      transition: color 0.18s ease;
+    }
+
+    .circular-text a:hover {
+      color: #9c2743;
+      text-decoration: underline;
+    }
+
+    .circular-text p {
+      font-size: 12.2px;
+      color: #3d242c;
+      margin-top: 3px;
+    }
+
+    /* HELPLINES BOX */
+    .helpline-box {
+      background: linear-gradient(135deg, #faf0f3 0%, #fcf6ec 100%);
+      border: 1.5px solid #e3c7cf;
+      border-left: 4px solid #9c2743;
+      padding: 14px 16px;
+      margin-top: auto;
+      border-radius: 10px;
+      font-size: 13px;
+      color: #2f1820;
+    }
+
+    .helpline-box strong {
+      color: #91223d;
+      display: inline-block;
+      margin-bottom: 5px;
+    }
+
+    .helpline-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .helpline-links a {
+      background: #fffdfb;
+      border: 1px solid #dfb9c3;
+      color: #8f223b;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .helpline-links a:hover {
+      background: #9c2743;
+      color: #fffdf9;
+      border-color: #c79748;
+    }
+
+    /* 9. RECENT ACTIVITIES PHOTO STRIP (Using Real Local Photos) */
+    .photo-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .photo-card {
+      background: #fffdfb;
+      border: 1.5px solid #e7d1d7;
+      border-radius: 13px;
+      padding: 8px;
+      box-shadow: 0 4px 14px rgba(145, 34, 61, 0.05);
+      transition: all 0.22s ease;
+      display: block;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-4px);
+      border-color: #d3a1af;
+      box-shadow: 0 10px 22px rgba(145, 34, 61, 0.13);
+    }
+
+    .photo-frame {
+      overflow: hidden;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #f9eef1 0%, #faf3eb 100%);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .photo-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .photo-card span {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #2f161f;
+      padding: 9px 6px 4px;
+      text-align: center;
+    }
+
+    /* 10. LIGHT CHAMPAGNE & DUSTY ROSE FOOTER */
+    .footer {
+      background: linear-gradient(180deg, #faf2ef 0%, #f2e0e5 100%);
+      color: #2f1820;
+      padding: 34px 40px 20px;
+      border-top: 3px solid #c79748;
+      box-shadow: inset 0 4px 12px rgba(145, 34, 61, 0.05);
+      font-size: 13px;
+    }
+
+    .footer-grid {
+      max-width: 1240px;
+      margin: 0 auto 22px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 30px;
+    }
+
+    .footer h5 {
+      font-family: Georgia, "Times New Roman", serif;
+      color: #91223d;
+      font-size: 15px;
+      margin-bottom: 12px;
+      padding-bottom: 5px;
+      border-bottom: 1.5px solid #e0c3cb;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .footer-crest {
+      width: 58px;
+      height: auto;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 5px rgba(145, 34, 61, 0.14));
+    }
+
+    .footer-motto {
+      margin-top: 10px;
+      display: inline-block;
+      background: #fffdfb;
+      color: #91223d;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid #e0c3cb;
+      font-size: 12.5px;
+    }
+
+    .footer ul {
+      list-style: none;
+    }
+
+    .footer ul li {
+      margin-bottom: 7px;
+    }
+
+    .footer ul li a {
+      color: #331922;
+      transition: color 0.18s ease;
+    }
+
+    .footer ul li a:hover {
+      color: #9c2743;
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #e1c4cc;
+      padding-top: 15px;
+      text-align: center;
+      font-size: 12px;
+      color: #472832;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 980px) {
+      body {
+        background-attachment: scroll;
+      }
+
+      .hero-section,
+      .updates-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-slider,
+      .content-panel {
+        min-width: 0;
+      }
+
+      .initiatives-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .photo-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .days-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .header-inner {
+        grid-template-columns: 110px 1fr 110px;
+        gap: 10px;
+      }
+
+      .header-logo img {
+        height: 66px;
+      }
+
+      .header-right img {
+        height: 60px;
+      }
+
+      .main-header,
+      .announcement-strip,
+      .footer {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .header-center h1 {
+        font-size: 21px;
+      }
+
+      .header-center p {
+        font-size: 13px;
+        letter-spacing: 1.8px;
+      }
+
+      .slides {
+        min-height: 414px;
+      }
+
+      .slide img {
+        height: 360px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 8px;
+      }
+
+      .header-logo,
+      .header-right {
+        justify-content: center;
+      }
+
+      .header-logo img {
+        height: 58px;
+      }
+
+      .header-right img {
+        height: 52px;
+      }
+
+      .header-center h1 {
+        font-size: 18.5px;
+        letter-spacing: 0.4px;
+      }
+
+      .navbar {
+        padding: 9px 12px;
+      }
+
+      .nav-links {
+        gap: 7px;
+      }
+
+      .nav-item>a {
+        padding: 6px 13px;
+        font-size: 11px;
+      }
+
+      .container {
+        padding: 0 12px;
+        margin: 18px auto 28px;
+      }
+
+      .initiatives-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 11px;
+      }
+
+      .initiative-tile {
+        padding: 15px 10px 14px;
+      }
+
+      .tile-icon {
+        width: 60px;
+        height: 60px;
+      }
+
+      .tile-icon img {
+        width: 36px;
+        height: 36px;
+      }
+
+      .photo-strip,
+      .rp-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .days-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .section-heading {
+        font-size: 18px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .resources-bar {
+        padding: 13px 14px;
+      }
+
+      .resources-label {
+        border-right: none;
+        padding-right: 0;
+        width: 100%;
+      }
+
+      .content-panel {
+        padding: 16px 14px;
+      }
+
+      .badge-tag {
+        min-width: 58px;
+        font-size: 9.5px;
+        padding: 5px 6px;
+      }
+
+      .slides {
+        min-height: 312px;
+      }
+
+      .slide img {
+        height: 230px;
+      }
+
+      .slide-bar {
+        flex-direction: column;
+        text-align: center;
+        gap: 8px;
+        padding: 10px 12px;
+        font-size: 12.2px;
+      }
+
+      .rp-photo-ring {
+        width: 146px;
+        height: 178px;
+      }
+
+      .footer-brand {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ticker-track {
+        animation: none;
+        padding-left: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- MAIN INSTITUTIONAL HEADER -->
+  <header class="main-header">
+    <div class="header-inner">
+      <div class="header-logo">
+        <img src="Logos/awwa-logo.png" alt="AWWA Official Logo">
+      </div>
+      <div class="header-center">
+        <h1>Army Women's Welfare Association</h1>
+        <p>CENTRAL COMMAND</p>
+      </div>
+      <div class="header-right">
+        <img src="Logos/asha-logo.png" alt="Asha Wishwas Aastha">
+      </div>
+    </div>
+  </header>
+
+  <!-- HORIZONTAL TOP NAVIGATION (Single Row - Zero Duplication with Portals Grid) -->
+  <nav class="navbar" aria-label="Primary Navigation">
+    <div class="nav-links">
+      <div class="nav-item active"><a href="#">Home</a></div>
+      <div class="nav-item"><a href="https://awwa.org.in/regional-awwa/ccawwa/msg.html" target="_blank" rel="noopener noreferrer">RP's Message</a></div>
+      <div class="nav-item"><a href="https://awwa.org.in/regional-awwa/ccawwa/thrust.html" target="_blank" rel="noopener noreferrer">Key Result Areas</a></div>
+      <div class="nav-item"><a href="https://awwa.org.in/regional-awwa/ccawwa/team.html" target="_blank" rel="noopener noreferrer">Organisation</a></div>
+      <div class="nav-item"><a href="https://awwa.org.in/regional-awwa/ccawwa/Events.html" target="_blank" rel="noopener noreferrer">Events</a></div>
+      <div class="nav-item"><a
+          href="https://awwa.org.in/regional-awwa/ccawwa/doc/Regional%20AWWA%20Award%20of%20Excellenec%20and%20Appriciation%202026.pdf"
+          target="_blank" rel="noopener noreferrer">Awards 2026</a></div>
+    </div>
+  </nav>
+
+  <!-- ANNOUNCEMENT & QUOTES TICKER BAR (Pure CSS, Exact Live Quotes) -->
+  <div class="announcement-strip">
+    <div class="announcement-inner">
+      <span class="strip-label">HIGHLIGHTS</span>
+      <div class="ticker-wrap">
+        <div class="ticker-track">
+          "The Empowerment of Women is the key to unlocking the potential of a Nation"
+          <span class="ticker-sep">&#10022;</span>
+          "There is no limit to what we, as Women can accomplish"
+          <span class="ticker-sep">&#10022;</span>
+          Regional AWWA Awards of Excellence / Appreciation 2026
+          <span class="ticker-sep">&#10022;</span>
+          Revision of Financial Assistance Amount &amp; Scholarship Circulars Released
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN PAGE CONTENT -->
+  <div class="container">
+
+    <!-- SPLIT HERO SECTION -->
+    <section class="hero-section">
+      <!-- Left: 14-Photo Pure HTML & CSS Showcase (Auto-Plays Every 3s + Manual Controls) -->
+      <div class="hero-slider" aria-label="CC AWWA Photo Showcase">
+        <input type="radio" name="hero-slide" id="slide-auto" checked>
+        <input type="radio" name="hero-slide" id="slide-1">
+        <input type="radio" name="hero-slide" id="slide-2">
+        <input type="radio" name="hero-slide" id="slide-3">
+        <input type="radio" name="hero-slide" id="slide-4">
+        <input type="radio" name="hero-slide" id="slide-5">
+        <input type="radio" name="hero-slide" id="slide-6">
+        <input type="radio" name="hero-slide" id="slide-7">
+        <input type="radio" name="hero-slide" id="slide-8">
+        <input type="radio" name="hero-slide" id="slide-9">
+        <input type="radio" name="hero-slide" id="slide-10">
+        <input type="radio" name="hero-slide" id="slide-11">
+        <input type="radio" name="hero-slide" id="slide-12">
+        <input type="radio" name="hero-slide" id="slide-13">
+        <input type="radio" name="hero-slide" id="slide-14">
+
+        <div class="slides">
+          <div class="slide slide-1">
+            <img src="Images/show1_1.jpg" alt="Regional President AWWA, Central Command">
+            <div class="slide-bar">
+              <span>Regional President AWWA, Central Command — Office &amp; Core Team (1/2)</span>
+              <div class="slider-controls">
+                <span class="slide-counter">1 / 14</span>
+                <label for="slide-14" class="slider-btn" title="Previous Slide">&#9664;</label>
+                <label for="slide-2" class="slider-btn" title="Next Slide">&#9654;</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide slide-2">
+            <img src="Images/show1_2.jpg" alt="Regional President with Central Command AWWA Core Team">
+            <div class="slide-bar">
+              <span>Regional President AWWA, Central Command — Office &amp; Core Team (2/2)</span>
+              <div class="slider-controls">
+                <span class="slide-counter">2 / 14</span>
+                <label for="slide-1" class="slider-btn" title="Previous Slide">&#9664;</label>
+                <label for="slide-3" class="slider-btn" title="Next Slide">&#9654;</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide slide-3">
+            <img src="Images/show2_1.jpg" alt="Central Command AWWA Executive Conference">
+            <div class="slide-bar">
+              <span>Central Command AWWA — Executive Review &amp; Conference (1/2)</span>
+              <div class="slider-controls">
+                <span class="slide-counter">3 / 14</span>
+                <label for="slide-2" class="slider-btn" title="Previous Slide">&#9664;</label>
+                <label for="slide-4" class="slider-btn" title="Next Slide">&#9654;</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide slide-4">
+            <img src="Images/show2_2.jpg" alt="Central Command AWWA Executive Review">
+            <div class="slide-bar">
+              <span>Central Command AWWA — Executive Review &amp; Conference (2/2)</span>
+              <div class="slider-controls">
+                <span class="slide-counter">4 / 14</span>
+                <label for="slide-3" class="slider-btn" title="Previous Slide">&#9664;</label>
+                <label for="slide-5" class="slider-btn" title="Next Slide">&#9654;</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide slide-5">
+            <img src="Images/show3_1.jpg" alt="AWWA Welfare Complex, Lucknow">
+            <div class="slide-bar">
+              <span>Visit to AWWA Welfare Complex, Lucknow (1/2)</span>
+              <div class="slider-controls">
+                <span class="slide-counter">5 / 14</span>
+                <label for="slide-4" class="slider-btn" title="Previous Slide">&#9664;</label>
+                <label for="slide-6" class="slider-btn" title="Next Slide">&#9654;</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide slide-6">
+            <img src="Images/show3_2.jpg" alt="AWWA Welfare Complex Gathering">
+            <div class="slide-bar">
+              <span>Visit to AWWA Welfare Complex, Lucknow (2/2)</span>
+              <div class="slider-controls">
+                <span class="slide-counter">6 / 14</span>
+                <label for="slide-5" class="slider-btn" title="Previous Slide">&#9664;</label>
+                <label for="slide-7" class="slider-btn" title="Next Slide">&#9654;</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide slide-7">
+            <img src="Images/show4_1.jpg" alt="Interaction with Special Children at Asha School">
+            <div class="slide-bar">
+              <span>Interaction with Special Children at Asha School (1/2)</span>
+              <div class="slider-controls">
+                <span class="slide-counter">7 / 14</span>
+                <label for="slide-6" class="slider-btn" title="Previous Slide">&#9664;</label>
+                <label for="slide-8" class="slider-btn" title="Next Slide">&#9654;</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide slide-8">
+            <img src="Images/show4_2.jpg" alt="Asha School Visit">
+            <div class="slide-bar">
+              <span>Interaction with Special Children at Asha School (2/2)</span>
+              <div class="slider-controls">
+                <span class="slide-counter">8 / 14</span>
+                <label for="slide-7" class="slider-btn" title="Previous Slide">&#9664;</label>
+                <label for="slide-9" class="slider-btn" title="Next Slide">&#9654;</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide slide-9">
+            <img src="Images/show5_1.jpg" alt="ASTC Handloom &amp; Skill Training Centre">
+            <div class="slide-bar">
+              <span>ASTC Handloom &amp; Vocational Skill Training Centre Visit (1/2)</span>
+              <div class="slider-controls">
+                <span class="slide-counter">9 / 14</span>
+                <label for="slide-8" class="slider-btn" title="Previous Slide">&#9664;</label>
+                <label for="slide-10" class="slider-btn" title="Next Slide">&#9654;</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide slide-10">
+            <img src="Images/show5_2.jpg" alt="ASTC Vocational Workshop">
+            <div class="slide-bar">
+              <span>ASTC Handloom &amp; Vocational Skill Training Centre Visit (2/2)</span>
+              <div class="slider-controls">
+                <span class="slide-counter">10 / 14</span>
+                <label for="slide-9" class="slider-btn" title="Previous Slide">&#9664;</label>
+                <label for="slide-11" class="slider-btn" title="Next Slide">&#9654;</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide slide-11">
+            <img src="Images/show6_1.jpg" alt="Interaction with Families and AWWA Members">
+            <div class="slide-bar">
+              <span>Interaction with Families &amp; AWWA Members (1/2)</span>
+              <div class="slider-controls">
+                <span class="slide-counter">11 / 14</span>
+                <label for="slide-10" class="slider-btn" title="Previous Slide">&#9664;</label>
+                <label for="slide-12" class="slider-btn" title="Next Slide">&#9654;</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide slide-12">
+            <img src="Images/show6_2.jpg" alt="AWWA Community Interaction">
+            <div class="slide-bar">
+              <span>Interaction with Families &amp; AWWA Members (2/2)</span>
+              <div class="slider-controls">
+                <span class="slide-counter">12 / 14</span>
+                <label for="slide-11" class="slider-btn" title="Previous Slide">&#9664;</label>
+                <label for="slide-13" class="slider-btn" title="Next Slide">&#9654;</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide slide-13">
+            <img src="Images/show7_1.jpg" alt="AWWA Ventures &amp; Entrepreneurs Outlet">
+            <div class="slide-bar">
+              <span>AWWA Ventures &amp; Entrepreneurs Outlet Visit (1/2)</span>
+              <div class="slider-controls">
+                <span class="slide-counter">13 / 14</span>
+                <label for="slide-12" class="slider-btn" title="Previous Slide">&#9664;</label>
+                <label for="slide-14" class="slider-btn" title="Next Slide">&#9654;</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide slide-14">
+            <img src="Images/show7_2.jpg" alt="AWWA Ventures Showcase">
+            <div class="slide-bar">
+              <span>AWWA Ventures &amp; Entrepreneurs Outlet Visit (2/2)</span>
+              <div class="slider-controls">
+                <span class="slide-counter">14 / 14</span>
+                <label for="slide-13" class="slider-btn" title="Previous Slide">&#9664;</label>
+                <label for="slide-1" class="slider-btn" title="Next Slide">&#9654;</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slider-dots" aria-label="Slide selector">
+          <label for="slide-1" class="slider-dot" title="Slide 1"></label>
+          <label for="slide-2" class="slider-dot" title="Slide 2"></label>
+          <label for="slide-3" class="slider-dot" title="Slide 3"></label>
+          <label for="slide-4" class="slider-dot" title="Slide 4"></label>
+          <label for="slide-5" class="slider-dot" title="Slide 5"></label>
+          <label for="slide-6" class="slider-dot" title="Slide 6"></label>
+          <label for="slide-7" class="slider-dot" title="Slide 7"></label>
+          <label for="slide-8" class="slider-dot" title="Slide 8"></label>
+          <label for="slide-9" class="slider-dot" title="Slide 9"></label>
+          <label for="slide-10" class="slider-dot" title="Slide 10"></label>
+          <label for="slide-11" class="slider-dot" title="Slide 11"></label>
+          <label for="slide-12" class="slider-dot" title="Slide 12"></label>
+          <label for="slide-13" class="slider-dot" title="Slide 13"></label>
+          <label for="slide-14" class="slider-dot" title="Slide 14"></label>
+        </div>
+      </div>
+
+      <!-- Right: Regional President's Desk (Real Portrait & Live Links) -->
+      <div class="rp-desk">
+        <div class="rp-top">
+          <span class="rp-badge">Regional President's Desk</span>
+          <div class="rp-profile-row">
+            <div class="rp-photo-ring">
+              <img src="Images/rp-president.jpg" alt="Mrs Rita Mitra">
+            </div>
+            <div class="rp-info">
+              <h3>Mrs Rita Mitra</h3>
+              <span>Regional President AWWA,<br>Central Command</span>
+            </div>
+          </div>
+          <p class="rp-quote">
+            "Heartiest greetings to the AWWA fraternity. Together, we strive to build an empowered, inclusive, and
+            resilient Central Command AWWA family — championing women's skill development, education, and
+            entrepreneurship, while keeping the welfare, dignity, and sustained support of our families, Veer Naris,
+            widows, and veterans at the core of all our endeavours."
+          </p>
+        </div>
+        <div class="rp-actions">
+          <a href="https://awwa.org.in/regional-awwa/ccawwa/msg.html" class="btn-maroon" target="_blank" rel="noopener noreferrer">RP's Message &rarr;</a>
+          <a href="https://awwa.org.in/regional-awwa/ccawwa/thrust.html" class="btn-outline" target="_blank" rel="noopener noreferrer">Key Result Areas</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMPORTANT LINKS & WELFARE WINGS (Exact 10 Live Portals) -->
+    <h2 class="section-heading">
+      <span><span class="heading-ornament">&#10022;</span>Important Links &amp; Welfare Wings</span>
+    </h2>
+    <section class="initiatives-grid">
+      <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/coming_soon.pdf" target="_blank" class="initiative-tile" rel="noopener noreferrer">
+        <div class="tile-icon icon-rose">
+          <img src="Icons/awwa-activities.png" alt="AWWA Activities">
+        </div>
+        <h4>AWWA Activities</h4>
+        <p>Welfare programmes, outreach &amp; family initiatives</p>
+      </a>
+
+      <a href="https://awwa.org.in/regional-awwa/ccawwa/astc.html" class="initiative-tile" target="_blank" rel="noopener noreferrer">
+        <div class="tile-icon icon-peach">
+          <img src="Icons/astc-activities.png" alt="ASTC Activities">
+        </div>
+        <h4>ASTC Activities</h4>
+        <p>AWWA Skill Training Centres &amp; vocational courses</p>
+      </a>
+
+      <a href="https://awwa.org.in/regional-awwa/ccawwa/asha.html" class="initiative-tile" target="_blank" rel="noopener noreferrer">
+        <div class="tile-icon icon-sky">
+          <img src="Icons/asha-school.png" alt="Asha School">
+        </div>
+        <h4>Asha School</h4>
+        <p>Care, therapy &amp; education for differently-abled children</p>
+      </a>
+
+      <a href="https://awwa.org.in/regional-awwa/ccawwa/zonal.html" class="initiative-tile" target="_blank" rel="noopener noreferrer">
+        <div class="tile-icon icon-mint">
+          <img src="Icons/zonal-awwa.png" alt="Zonal AWWA">
+        </div>
+        <h4>Zonal AWWA</h4>
+        <p>Sub-area &amp; station-level welfare updates</p>
+      </a>
+
+      <a href="https://awwa.org.in/regional-awwa/ccawwa/photogallery/new%20gallery/photogallery.html"
+        class="initiative-tile" target="_blank" rel="noopener noreferrer">
+        <div class="tile-icon icon-lavender">
+          <img src="Icons/photo-gallery.png" alt="Photo Gallery">
+        </div>
+        <h4>Photo Gallery</h4>
+        <p>Highlights &amp; memories from CC AWWA events</p>
+      </a>
+
+      <a href="https://awwa.org.in/regional-awwa/ccawwa/Achievers_main.html" class="initiative-tile" target="_blank" rel="noopener noreferrer">
+        <div class="tile-icon icon-gold">
+          <img src="Icons/achievers.png" alt="Achievers">
+        </div>
+        <h4>Achievers</h4>
+        <p>Honouring excellence in academics, sports &amp; arts</p>
+      </a>
+
+      <a href="https://awwa.org.in/regional-awwa/ccawwa/venture2.html" class="initiative-tile" target="_blank" rel="noopener noreferrer">
+        <div class="tile-icon icon-coral">
+          <img src="Icons/awwa-ventures.png" alt="AWWA Ventures">
+        </div>
+        <h4>AWWA Ventures</h4>
+        <p>Entrepreneurship &amp; self-help outlets</p>
+      </a>
+
+      <a href="https://awwa.org.in/regional-awwa/ccawwa/asthacell.html" class="initiative-tile" target="_blank" rel="noopener noreferrer">
+        <div class="tile-icon icon-blush">
+          <img src="Icons/aastha-cell.png" alt="Aastha Cell">
+        </div>
+        <h4>Aastha Cell</h4>
+        <p>Counselling, wellness &amp; family assistance</p>
+      </a>
+
+      <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/milhosp.pdf" target="_blank" class="initiative-tile" rel="noopener noreferrer">
+        <div class="tile-icon icon-emerald">
+          <img src="Icons/mil-hosp.png" alt="Mil Hosp Helpline">
+        </div>
+        <h4>Mil Hosp Helpline</h4>
+        <p>Medical assistance &amp; patient coordination</p>
+      </a>
+
+      <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/helpline.pdf" target="_blank" class="initiative-tile" rel="noopener noreferrer">
+        <div class="tile-icon icon-indigo">
+          <img src="Icons/contact-us.png" alt="Contact Us">
+        </div>
+        <h4>Contact Us</h4>
+        <p>Helplines, directory &amp; welfare assistance</p>
+      </a>
+    </section>
+
+    <!-- CENTRAL AWWA PAN-ARMY RESOURCES STRIP -->
+    <section class="resources-bar" aria-label="Central AWWA Pan-Army Resources">
+      <div class="resources-label">&#10022; Central AWWA Resources</div>
+      <div class="resources-pills">
+        <a href="https://awwa.org.in/Content/Grant_Assistence" target="_blank" class="resource-pill" rel="noopener noreferrer">Grants &amp;
+          Assistance</a>
+        <a href="https://awwa.org.in/MoU" target="_blank" class="resource-pill" rel="noopener noreferrer">MoUs &amp; Facilities</a>
+        <a href="https://awwa.org.in/Jobs" target="_blank" class="resource-pill" rel="noopener noreferrer">Jobs &amp; Opportunities</a>
+        <a href="https://awwa.org.in/Entrepreneur" target="_blank" class="resource-pill" rel="noopener noreferrer">Entrepreneurship</a>
+        <a href="https://awwa.org.in/Downloads" target="_blank" class="resource-pill" rel="noopener noreferrer">Downloads &amp; Forms</a>
+        <a href="https://awwa.org.in/Content/AWWA_Journal" target="_blank" class="resource-pill" rel="noopener noreferrer">AWWA Journal</a>
+        <a href="https://awwa.org.in/AwwaSong" target="_blank" class="resource-pill" rel="noopener noreferrer">AWWA Song</a>
+        <a href="https://awwa.org.in/Donation" target="_blank" class="resource-pill" rel="noopener noreferrer">Donate for a Cause</a>
+      </div>
+    </section>
+
+    <!-- WHAT'S NEW CIRCULARS & EVENTS / KEY PORTALS (Exact Live Data) -->
+    <section class="updates-grid">
+      <!-- Left: What's New (Exact 5 Live Notices from CCAWWA.html) -->
+      <div class="content-panel">
+        <h3 class="section-heading">
+          <span><span class="heading-ornament">&#10022;</span>What's New &amp; Circulars</span>
+        </h3>
+        <div class="circular-item">
+          <div class="badge-tag badge-new">NEW<br>PDF</div>
+          <div class="circular-text">
+            <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/whatsnew/REVISION%20OF%20FINANCIAL%20ASSISTANCE%20AMOUNT.pdf"
+              target="_blank" rel="noopener noreferrer">Revision of Financial Assistance Amount</a>
+            <p>Updated guidelines &amp; revised financial assistance circular.</p>
+          </div>
+        </div>
+        <div class="circular-item">
+          <div class="badge-tag badge-new">NEW<br>PDF</div>
+          <div class="circular-text">
+            <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/whatsnew/SCHOLARSHIP%20FOR%20ARMY%20PERSONNEL%20AND%20THEIR%20FAMILIES%20BY%20AAKASH%20EDUCATION%20SERVICES%20LTD.pdf"
+              target="_blank" rel="noopener noreferrer">Scholarship for Army Personnel and their Families by AAKASH Education Services Ltd</a>
+            <p>Scholarship scheme details for wards &amp; families of Army personnel.</p>
+          </div>
+        </div>
+        <div class="circular-item">
+          <div class="badge-tag badge-new">NEW<br>VIDEO</div>
+          <div class="circular-text">
+            <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/whatsnew/GARBHSANSKAR.mp4" target="_blank" rel="noopener noreferrer">GARBH
+              SANSKAR (गर्भ संस्कार)</a>
+            <p>Health, wellness &amp; maternity awareness video initiative.</p>
+          </div>
+        </div>
+        <div class="circular-item">
+          <div class="badge-tag badge-new">NEW<br>PDF</div>
+          <div class="circular-text">
+            <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/whatsnew/Vacancies%20for%20Widows.pdf"
+              target="_blank" rel="noopener noreferrer">Vacancies for Widows' Wards and Dependents in HDFC</a>
+            <p>Placement opportunity &amp; eligibility details for widows' wards and dependents.</p>
+          </div>
+        </div>
+        <div class="circular-item">
+          <div class="badge-tag badge-new">NEW<br>PDF</div>
+          <div class="circular-text">
+            <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/whatsnew/CONCESSION%20IN%20FEES%20FOR%20WARDS%20OF%20SERVING%20AND%20RETD%20ARMY%20PERSONNEL%20BY%20LAWRENCE%20SCHOOL,%20LOVEDALE,%20OOTACAMUND,%20THE%20NILGIRIS,%20TAMILNADU.pdf"
+              target="_blank" rel="noopener noreferrer">Concession in Fees for Wards of Serving and Retd Army Personnel</a>
+            <p>Lawrence School, Lovedale, Ootacamund, The Nilgiris, Tamil Nadu.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Key Announcements, Events & Organisation -->
+      <div class="content-panel">
+        <h3 class="section-heading">
+          <span><span class="heading-ornament">&#10022;</span>Events, Awards &amp; Organisation</span>
+        </h3>
+        <div class="circular-item">
+          <div class="badge-tag">AWARDS<br>2026</div>
+          <div class="circular-text">
+            <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/Regional%20AWWA%20Award%20of%20Excellenec%20and%20Appriciation%202026.pdf"
+              target="_blank" rel="noopener noreferrer">Regional AWWA Awards of Excellence / Appreciation 2026</a>
+            <p>Official notification and guidelines for 2026 citations.</p>
+          </div>
+        </div>
+        <div class="circular-item">
+          <div class="badge-tag">EVENTS<br>UPDATES</div>
+          <div class="circular-text">
+            <a href="https://awwa.org.in/regional-awwa/ccawwa/Events.html" target="_blank" rel="noopener noreferrer">Central Command AWWA Events &amp;
+              Activities</a>
+            <p>Explore scheduled meets, workshops, and welfare events.</p>
+          </div>
+        </div>
+        <div class="circular-item">
+          <div class="badge-tag">KEY<br>KRAs</div>
+          <div class="circular-text">
+            <a href="https://awwa.org.in/regional-awwa/ccawwa/thrust.html" target="_blank" rel="noopener noreferrer">Key Result Areas &amp; Thrust Areas</a>
+            <p>Core welfare focus areas and strategic goals of Central Command AWWA.</p>
+          </div>
+        </div>
+        <div class="circular-item">
+          <div class="badge-tag">ABOUT<br>CC AWWA</div>
+          <div class="circular-text">
+            <a href="https://awwa.org.in/regional-awwa/ccawwa/team.html" target="_blank" rel="noopener noreferrer">Organisation &amp; Executive Team</a>
+            <p>View the Central Command AWWA organisation structure and leadership.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECENT ACTIVITIES PHOTO STRIP (Using Real Local Photos) -->
+    <h2 class="section-heading">
+      <span><span class="heading-ornament">&#10022;</span>Recent Activities Gallery</span>
+      <a href="https://awwa.org.in/regional-awwa/ccawwa/photogallery/new%20gallery/photogallery.html"
+        class="view-all-link" target="_blank" rel="noopener noreferrer">View All Photos &rarr;</a>
+    </h2>
+    <section class="photo-strip">
+      <a href="https://awwa.org.in/regional-awwa/ccawwa/photogallery/new%20gallery/photogallery.html"
+        class="photo-card" target="_blank" rel="noopener noreferrer">
+        <div class="photo-frame">
+          <img src="Images/show3_1.jpg" alt="AWWA Welfare Complex, Lucknow">
+        </div>
+        <span>AWWA Welfare Complex, Lucknow</span>
+      </a>
+      <a href="https://awwa.org.in/regional-awwa/ccawwa/photogallery/new%20gallery/photogallery.html"
+        class="photo-card" target="_blank" rel="noopener noreferrer">
+        <div class="photo-frame">
+          <img src="Images/show4_1.jpg" alt="Asha School Visit">
+        </div>
+        <span>Asha School Interaction &amp; Care</span>
+      </a>
+      <a href="https://awwa.org.in/regional-awwa/ccawwa/photogallery/new%20gallery/photogallery.html"
+        class="photo-card" target="_blank" rel="noopener noreferrer">
+        <div class="photo-frame">
+          <img src="Images/show5_1.jpg" alt="ASTC Handloom &amp; Skill Training">
+        </div>
+        <span>ASTC Handloom &amp; Skill Training</span>
+      </a>
+      <a href="https://awwa.org.in/regional-awwa/ccawwa/photogallery/new%20gallery/photogallery.html"
+        class="photo-card" target="_blank" rel="noopener noreferrer">
+        <div class="photo-frame">
+          <img src="Images/show7_1.jpg" alt="AWWA Ventures Entrepreneurs Outlet">
+        </div>
+        <span>AWWA Ventures &amp; Entrepreneurs Outlet</span>
+      </a>
+    </section>
+
+    <!-- IMPORTANT ARMY & NATIONAL COMMEMORATIVE DAYS STRIP -->
+    <section class="days-section" aria-label="Important Army and National Days">
+      <div class="days-title">&#10022; Important Army &amp; National Days &#10022;</div>
+      <div class="days-grid">
+        <div class="day-pill"><span class="day-date">16 DEC</span><span>Vijay Diwas</span></div>
+        <div class="day-pill"><span class="day-date">15 JAN</span><span>Indian Army Day</span></div>
+        <div class="day-pill"><span class="day-date">26 JAN</span><span>Republic Day</span></div>
+        <div class="day-pill"><span class="day-date">04 FEB</span><span>World Cancer Day</span></div>
+        <div class="day-pill"><span class="day-date">13 FEB</span><span>National Women's Day</span></div>
+        <div class="day-pill"><span class="day-date">08 MAR</span><span>International Women's Day</span></div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- LIGHT INSTITUTIONAL FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <h5>Central Command AWWA</h5>
+        <div class="footer-brand">
+          <img src="Logos/Central_Command_(India).png" alt="HQ Central Command Surya Crest" class="footer-crest">
+          <div>
+            <p>Army Women's Welfare Association (Central Command), HQ Central Command, Lucknow - 226002, Uttar Pradesh.
+            </p>
+            <p class="footer-motto">Motto: Asha &bull; Wishwas &bull; Aastha</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h5>Regional AWWA Portals</h5>
+        <ul>
+          <li><a href="https://awwa.org.in/" target="_blank" rel="noopener noreferrer">Central AWWA Portal</a></li>
+          <li><a href="https://sc.awwa.org.in/" target="_blank" rel="noopener noreferrer">Southern Command AWWA</a></li>
+          <li><a href="https://awwa.org.in/regional-awwa/ecawwa/index.html" target="_blank" rel="noopener noreferrer">Eastern Command AWWA</a>
+          </li>
+          <li><a href="https://awwa.org.in/regional-awwa/wcawwa/index.html" target="_blank" rel="noopener noreferrer">Western Command AWWA</a>
+          </li>
+          <li><a href="https://awwa.org.in/regional-awwa/ncawwa/index.html" target="_blank" rel="noopener noreferrer">Northern Command AWWA</a>
+          </li>
+          <li><a href="https://awwa.org.in/regional-awwa/swcawwa/index.html" target="_blank" rel="noopener noreferrer">South Western Command
+              AWWA</a></li>
+          <li><a href="https://awwa.org.in/regional-awwa/artracawwa/home.html" target="_blank" rel="noopener noreferrer">ARTRAC AWWA</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Support &amp; Connect</h5>
+        <ul>
+          <li><a href="https://awwa.org.in/regional-awwa/ccawwa/Events.html" target="_blank" rel="noopener noreferrer">Events Updates</a></li>
+          <li><a href="https://awwa.org.in/regional-awwa/ccawwa/asthacell.html" target="_blank" rel="noopener noreferrer">Aastha Cell</a></li>
+          <li><a href="https://awwa.org.in/regional-awwa/ccawwa/doc/milhosp.pdf" target="_blank" rel="noopener noreferrer">Military Hospital
+              Helpline</a></li>
+          <li><a href="https://awwa.org.in/regional-awwa/ccawwa/doc/helpline.pdf" target="_blank" rel="noopener noreferrer">Contact &amp; Helpline
+              Directory</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Army Women's Welfare Association (Central Command). All Rights Reserved.
+    </div>
+  </footer>
+
+</body>
+
+</html>
