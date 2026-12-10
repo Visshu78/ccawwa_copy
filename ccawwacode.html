@@ -353,10 +353,18 @@
     }
 
     .ticker-track {
-      display: inline-block;
-      padding-left: 100%;
-      animation: tickerScroll 30s linear infinite;
+      display: inline-flex;
+      align-items: center;
+      width: max-content;
+      animation: tickerScroll 34s linear infinite;
+      will-change: transform;
       font-weight: 600;
+    }
+
+    .ticker-group {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
     }
 
     .ticker-wrap:hover .ticker-track {
@@ -375,7 +383,7 @@
       }
 
       100% {
-        transform: translateX(-100%);
+        transform: translateX(-50%);
       }
     }
 
@@ -1428,137 +1436,57 @@
 
     .footer-bottom {
       border-top: 1px solid #e1c4cc;
-      padding-top: 15px;
-      font-size: 12px;
+      padding-top: 18px;
+      font-size: 12.5px;
       color: #472832;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
+      text-align: center;
       gap: 12px;
     }
 
     .visitor-counter {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
-      background: linear-gradient(180deg, var(--surface) 0%, var(--surface-soft) 100%);
-      border: 1.5px solid var(--border-strong);
-      border-radius: 14px;
-      padding: 7px 14px 7px 10px;
-      box-shadow: 0 4px 14px rgba(var(--shadow-rgb), 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.85);
-    }
-
-    .visitor-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--tint-pill);
-      border: 1px solid var(--border);
-      color: var(--primary);
-      display: inline-flex;
-      align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .visitor-icon svg {
-      width: 18px;
-      height: 18px;
-      fill: currentColor;
-      display: block;
-    }
-
-    .visitor-meta {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.15;
+      gap: 12px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      box-shadow: none;
     }
 
     .visitor-label {
-      font-size: 11px;
+      font-size: 13.5px;
       font-weight: 800;
       color: var(--primary);
       text-transform: uppercase;
-      letter-spacing: 0.7px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .visitor-live-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #16a34a;
-      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.22);
-      display: inline-block;
-      animation: pulseLive 2.2s ease-in-out infinite;
-    }
-
-    @keyframes pulseLive {
-      0%, 100% {
-        box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.22);
-      }
-
-      50% {
-        box-shadow: 0 0 0 5px rgba(22, 163, 74, 0.08);
-      }
-    }
-
-    .visitor-sub {
-      font-size: 9.8px;
-      font-weight: 600;
-      color: var(--text-muted);
-      letter-spacing: 0.3px;
-      margin-top: 2px;
+      letter-spacing: 0.9px;
     }
 
     .visitor-digits {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding-left: 10px;
-      border-left: 1px solid var(--border);
+      gap: 5px;
     }
 
     .visitor-digit {
-      position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 26px;
-      height: 32px;
-      padding: 0 5px;
-      background: linear-gradient(180deg, var(--primary-light) 0%, var(--primary-dark) 100%);
+      min-width: 30px;
+      height: 34px;
+      padding: 0 6px;
+      background: linear-gradient(135deg, var(--primary-mid) 0%, var(--primary-dark) 100%);
       color: #fffdf9;
       border: 1.5px solid var(--accent-light);
-      border-radius: 7px;
+      border-radius: 6px;
       font-family: "Consolas", "Courier New", monospace;
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 800;
-      letter-spacing: 0.2px;
-      box-shadow: 0 2px 6px rgba(var(--shadow-rgb), 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.26);
-    }
-
-    .visitor-digit::after {
-      content: "";
-      position: absolute;
-      left: 2px;
-      right: 2px;
-      top: 50%;
-      height: 1px;
-      background: rgba(255, 255, 255, 0.14);
-      pointer-events: none;
-    }
-
-    .visitor-comma {
-      font-weight: 800;
-      font-size: 15px;
-      color: var(--primary);
-      margin: 0 1px;
-      align-self: flex-end;
-      line-height: 1.2;
+      box-shadow: 0 2px 6px rgba(var(--shadow-rgb), 0.18), inset 0 1px 2px rgba(255, 255, 255, 0.20);
     }
 
     /* FLOATING SOCIAL MEDIA DOCK (Matches awwa.org.in + Theme-Enhanced) */
@@ -2072,8 +2000,7 @@
     .day-pill,
     .content-panel,
     .photo-card,
-    .footer-motto,
-    .visitor-counter {
+    .footer-motto {
       background: var(--surface);
       border-color: var(--border);
     }
@@ -2382,7 +2309,10 @@
     @media (prefers-reduced-motion: reduce) {
       .ticker-track {
         animation: none;
-        padding-left: 0;
+      }
+
+      .ticker-group[aria-hidden="true"] {
+        display: none;
       }
 
       .whatsnew-viewport {
@@ -2506,8 +2436,8 @@
           title="Royal Maroon &amp; Champagne" aria-label="Royal Maroon Theme"></button>
         <button type="button" class="theme-swatch swatch-surya" data-theme-choice="surya"
           title="Surya Saffron &amp; Warm Ivory" aria-label="Surya Saffron Theme"></button>
-        <button type="button" class="theme-swatch swatch-teal" data-theme-choice="teal"
-          title="Peacock Teal &amp; Sand" aria-label="Peacock Teal Theme"></button>
+        <button type="button" class="theme-swatch swatch-teal" data-theme-choice="teal" title="Peacock Teal &amp; Sand"
+          aria-label="Peacock Teal Theme"></button>
       </div>
     </div>
   </nav>
@@ -2517,13 +2447,26 @@
     <div class="announcement-inner">
       <div class="ticker-wrap">
         <div class="ticker-track">
-          "The Empowerment of Women is the key to unlocking the potential of a Nation"
-          <span class="ticker-sep">&#10022;</span>
-          "There is no limit to what we, as Women can accomplish"
-          <span class="ticker-sep">&#10022;</span>
-          "A strong woman builds a strong family, and a strong family builds a strong Nation"
-          <span class="ticker-sep">&#10022;</span>
-          "Together in Asha, Wishwas, and Aastha — empowering every voice with dignity and purpose"
+          <span class="ticker-group">
+            "The Empowerment of Women is the key to unlocking the potential of a Nation"
+            <span class="ticker-sep">&#10022;</span>
+            "There is no limit to what we, as Women can accomplish"
+            <span class="ticker-sep">&#10022;</span>
+            "A strong woman builds a strong family, and a strong family builds a strong Nation"
+            <span class="ticker-sep">&#10022;</span>
+            "Together in Asha, Wishwas, and Aastha — empowering every voice with dignity and purpose"
+            <span class="ticker-sep">&#10022;</span>
+          </span>
+          <span class="ticker-group" aria-hidden="true">
+            "The Empowerment of Women is the key to unlocking the potential of a Nation"
+            <span class="ticker-sep">&#10022;</span>
+            "There is no limit to what we, as Women can accomplish"
+            <span class="ticker-sep">&#10022;</span>
+            "A strong woman builds a strong family, and a strong family builds a strong Nation"
+            <span class="ticker-sep">&#10022;</span>
+            "Together in Asha, Wishwas, and Aastha — empowering every voice with dignity and purpose"
+            <span class="ticker-sep">&#10022;</span>
+          </span>
         </div>
       </div>
     </div>
@@ -2868,7 +2811,8 @@
                 <div class="badge-tag badge-new">NEW<br>PDF</div>
                 <div class="circular-text">
                   <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/whatsnew/SCHOLARSHIP%20FOR%20ARMY%20PERSONNEL%20AND%20THEIR%20FAMILIES%20BY%20AAKASH%20EDUCATION%20SERVICES%20LTD.pdf"
-                    target="_blank" rel="noopener noreferrer">Scholarship for Army Personnel and their Families by AAKASH
+                    target="_blank" rel="noopener noreferrer">Scholarship for Army Personnel and their Families by
+                    AAKASH
                     Education Services Ltd</a>
                   <p>Scholarship scheme details for wards &amp; families of Army personnel.</p>
                 </div>
@@ -2885,8 +2829,8 @@
               <div class="circular-item">
                 <div class="badge-tag badge-new">NEW<br>PDF</div>
                 <div class="circular-text">
-                  <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/whatsnew/Vacancies%20for%20Widows.pdf" target="_blank"
-                    rel="noopener noreferrer">Vacancies for Widows' Wards and Dependents in HDFC</a>
+                  <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/whatsnew/Vacancies%20for%20Widows.pdf"
+                    target="_blank" rel="noopener noreferrer">Vacancies for Widows' Wards and Dependents in HDFC</a>
                   <p>Placement opportunity &amp; eligibility details for widows' wards and dependents.</p>
                 </div>
               </div>
@@ -2913,7 +2857,8 @@
                 <div class="badge-tag badge-new">NEW<br>PDF</div>
                 <div class="circular-text">
                   <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/whatsnew/SCHOLARSHIP%20FOR%20ARMY%20PERSONNEL%20AND%20THEIR%20FAMILIES%20BY%20AAKASH%20EDUCATION%20SERVICES%20LTD.pdf"
-                    target="_blank" rel="noopener noreferrer" tabindex="-1">Scholarship for Army Personnel and their Families by AAKASH
+                    target="_blank" rel="noopener noreferrer" tabindex="-1">Scholarship for Army Personnel and their
+                    Families by AAKASH
                     Education Services Ltd</a>
                   <p>Scholarship scheme details for wards &amp; families of Army personnel.</p>
                 </div>
@@ -2930,8 +2875,9 @@
               <div class="circular-item">
                 <div class="badge-tag badge-new">NEW<br>PDF</div>
                 <div class="circular-text">
-                  <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/whatsnew/Vacancies%20for%20Widows.pdf" target="_blank"
-                    rel="noopener noreferrer" tabindex="-1">Vacancies for Widows' Wards and Dependents in HDFC</a>
+                  <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/whatsnew/Vacancies%20for%20Widows.pdf"
+                    target="_blank" rel="noopener noreferrer" tabindex="-1">Vacancies for Widows' Wards and Dependents
+                    in HDFC</a>
                   <p>Placement opportunity &amp; eligibility details for widows' wards and dependents.</p>
                 </div>
               </div>
@@ -2939,7 +2885,8 @@
                 <div class="badge-tag badge-new">NEW<br>PDF</div>
                 <div class="circular-text">
                   <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/whatsnew/CONCESSION%20IN%20FEES%20FOR%20WARDS%20OF%20SERVING%20AND%20RETD%20ARMY%20PERSONNEL%20BY%20LAWRENCE%20SCHOOL,%20LOVEDALE,%20OOTACAMUND,%20THE%20NILGIRIS,%20TAMILNADU.pdf"
-                    target="_blank" rel="noopener noreferrer" tabindex="-1">Concession in Fees for Wards of Serving and Retd Army
+                    target="_blank" rel="noopener noreferrer" tabindex="-1">Concession in Fees for Wards of Serving and
+                    Retd Army
                     Personnel</a>
                   <p>Lawrence School, Lovedale, Ootacamund, The Nilgiris, Tamil Nadu.</p>
                 </div>
@@ -3144,25 +3091,16 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>&copy; 2026 Army Women's Welfare Association (Central Command). All Rights Reserved.</span>
       <div class="visitor-counter" aria-label="Total Visitors Count">
-        <span class="visitor-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24">
-            <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
-          </svg>
-        </span>
-        <span class="visitor-meta">
-          <span class="visitor-label"><span class="visitor-live-dot" aria-hidden="true"></span>Total Visitors</span>
-          <span class="visitor-sub">Live Portal Count</span>
-        </span>
+        <span class="visitor-label">Total Visitors</span>
         <span class="visitor-digits" id="visitor-digits">
           <span class="visitor-digit">2</span>
-          <span class="visitor-comma">,</span>
           <span class="visitor-digit">3</span>
           <span class="visitor-digit">4</span>
           <span class="visitor-digit">2</span>
         </span>
       </div>
+      <span>&copy; 2026 Army Women's Welfare Association (Central Command). All Rights Reserved.</span>
     </div>
   </footer>
 
@@ -3175,11 +3113,9 @@
 
       function renderVisitorCount(num) {
         if (!container) return;
-        var formatted = Number(num).toLocaleString("en-US");
-        container.innerHTML = formatted
+        container.innerHTML = String(num)
           .split("")
           .map(function (ch) {
-            if (ch === ",") return '<span class="visitor-comma">,</span>';
             return '<span class="visitor-digit">' + ch + "</span>";
           })
           .join("");
@@ -3210,7 +3146,7 @@
         var alreadyCounted = false;
         try {
           alreadyCounted = !!sessionStorage.getItem(SESSION_KEY);
-        } catch (e) {}
+        } catch (e) { }
 
         var apiUrl = alreadyCounted ? "/api/visitors?peek=1" : "/api/visitors";
         fetch(apiUrl, { cache: "no-store" })
@@ -3224,7 +3160,7 @@
               try {
                 sessionStorage.setItem(SESSION_KEY, "1");
                 localStorage.setItem(STORAGE_KEY, String(data.count));
-              } catch (e) {}
+              } catch (e) { }
             } else {
               runLocalFallback();
             }
@@ -3253,7 +3189,7 @@
         });
         try {
           localStorage.setItem(THEME_KEY, theme);
-        } catch (e) {}
+        } catch (e) { }
       }
 
       try {
