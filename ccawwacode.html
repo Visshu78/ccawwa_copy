@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="blue">
 
 <head>
   <meta charset="UTF-8">
@@ -605,8 +605,8 @@
     .showcase-card-img {
       position: relative;
       width: 100%;
-      aspect-ratio: 2 / 1;
-      max-height: 235px;
+      aspect-ratio: 1.85 / 1;
+      max-height: 245px;
       overflow: hidden;
       background: #f9eef1;
     }
@@ -617,9 +617,13 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 20%;
+      object-position: center 35%;
       display: block;
       transition: transform 0.35s ease;
+    }
+
+    .showcase-card-img img[src$="show1_1.jpg"] {
+      object-position: center 82%;
     }
 
     .showcase-card:hover .showcase-card-img img {
@@ -629,14 +633,14 @@
     .showcase-card-caption {
       background: linear-gradient(135deg, #9c2743 0%, #7d1831 100%);
       color: #fffdf9;
-      padding: 6px 8px;
-      font-size: 10.8px;
+      padding: 5px 8px;
+      font-size: 10.5px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.4px;
       text-align: center;
       line-height: 1.25;
-      min-height: 36px;
+      min-height: 32px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -2481,14 +2485,14 @@
           target="_blank" rel="noopener noreferrer">Awards 2026</a></div>
       <div class="theme-switcher" role="group" aria-label="Choose Colour Theme">
         <span class="theme-switcher-label">Theme</span>
-        <button type="button" class="theme-swatch swatch-maroon active" data-theme-choice="default"
-          title="Royal Maroon (Default)" aria-label="Royal Maroon Theme"></button>
+        <button type="button" class="theme-swatch swatch-blue active" data-theme-choice="blue"
+          title="Royal Blue &amp; Gold (Default)" aria-label="Royal Blue Theme"></button>
+        <button type="button" class="theme-swatch swatch-maroon" data-theme-choice="default"
+          title="Royal Maroon &amp; Champagne" aria-label="Royal Maroon Theme"></button>
         <button type="button" class="theme-swatch swatch-surya" data-theme-choice="surya"
           title="Surya Saffron &amp; Warm Ivory" aria-label="Surya Saffron Theme"></button>
         <button type="button" class="theme-swatch swatch-teal" data-theme-choice="teal"
           title="Peacock Teal &amp; Sand" aria-label="Peacock Teal Theme"></button>
-        <button type="button" class="theme-swatch swatch-blue" data-theme-choice="blue"
-          title="Royal Blue &amp; Gold" aria-label="Royal Blue Theme"></button>
       </div>
       <div class="font-switcher">
         <label for="font-select" class="font-switcher-label">Font</label>
@@ -2582,25 +2586,25 @@
                 <div class="showcase-card-img">
                   <img src="Images/show1_1.jpg" alt="Regional President AWWA, Central Command">
                 </div>
-                <div class="showcase-card-caption">Regional President AWWA — Office &amp; Core Team (1/2)</div>
+                <div class="showcase-card-caption">Regional President AWWA — Office &amp; Core Team</div>
               </div>
               <div class="showcase-card">
                 <div class="showcase-card-img">
                   <img src="Images/show1_2.jpg" alt="Regional President with Central Command AWWA Core Team">
                 </div>
-                <div class="showcase-card-caption">Regional President AWWA — Office &amp; Core Team (2/2)</div>
+                <div class="showcase-card-caption">Regional President AWWA — Office &amp; Core Team</div>
               </div>
               <div class="showcase-card">
                 <div class="showcase-card-img">
                   <img src="Images/show2_1.jpg" alt="Central Command AWWA Executive Conference">
                 </div>
-                <div class="showcase-card-caption">Executive Review &amp; Conference (1/2)</div>
+                <div class="showcase-card-caption">Executive Review &amp; Conference</div>
               </div>
               <div class="showcase-card">
                 <div class="showcase-card-img">
                   <img src="Images/show2_2.jpg" alt="Central Command AWWA Executive Review">
                 </div>
-                <div class="showcase-card-caption">Executive Review &amp; Conference (2/2)</div>
+                <div class="showcase-card-caption">Executive Review &amp; Conference</div>
               </div>
             </div>
             <label for="slide-2" class="showcase-nav showcase-nav-next" title="Next 4 Photos"
@@ -2616,25 +2620,25 @@
                 <div class="showcase-card-img">
                   <img src="Images/show3_1.jpg" alt="AWWA Welfare Complex, Lucknow">
                 </div>
-                <div class="showcase-card-caption">Visit to AWWA Welfare Complex, Lucknow (1/2)</div>
+                <div class="showcase-card-caption">Visit to AWWA Welfare Complex, Lucknow</div>
               </div>
               <div class="showcase-card">
                 <div class="showcase-card-img">
                   <img src="Images/show3_2.jpg" alt="AWWA Welfare Complex Gathering">
                 </div>
-                <div class="showcase-card-caption">Visit to AWWA Welfare Complex, Lucknow (2/2)</div>
+                <div class="showcase-card-caption">Visit to AWWA Welfare Complex, Lucknow</div>
               </div>
               <div class="showcase-card">
                 <div class="showcase-card-img">
                   <img src="Images/show4_1.jpg" alt="Interaction with Special Children at Asha School">
                 </div>
-                <div class="showcase-card-caption">Interaction with Special Children at Asha School (1/2)</div>
+                <div class="showcase-card-caption">Interaction with Special Children at Asha School</div>
               </div>
               <div class="showcase-card">
                 <div class="showcase-card-img">
                   <img src="Images/show4_2.jpg" alt="Asha School Visit">
                 </div>
-                <div class="showcase-card-caption">Interaction with Special Children at Asha School (2/2)</div>
+                <div class="showcase-card-caption">Interaction with Special Children at Asha School</div>
               </div>
             </div>
             <label for="slide-3" class="showcase-nav showcase-nav-next" title="Next 4 Photos"
@@ -2650,25 +2654,25 @@
                 <div class="showcase-card-img">
                   <img src="Images/show5_1.jpg" alt="ASTC Handloom &amp; Skill Training Centre">
                 </div>
-                <div class="showcase-card-caption">ASTC Handloom &amp; Skill Training Centre Visit (1/2)</div>
+                <div class="showcase-card-caption">ASTC Handloom &amp; Skill Training Centre Visit</div>
               </div>
               <div class="showcase-card">
                 <div class="showcase-card-img">
                   <img src="Images/show5_2.jpg" alt="ASTC Vocational Workshop">
                 </div>
-                <div class="showcase-card-caption">ASTC Handloom &amp; Skill Training Centre Visit (2/2)</div>
+                <div class="showcase-card-caption">ASTC Handloom &amp; Skill Training Centre Visit</div>
               </div>
               <div class="showcase-card">
                 <div class="showcase-card-img">
                   <img src="Images/show6_1.jpg" alt="Interaction with Families and AWWA Members">
                 </div>
-                <div class="showcase-card-caption">Interaction with Families &amp; AWWA Members (1/2)</div>
+                <div class="showcase-card-caption">Interaction with Families &amp; AWWA Members</div>
               </div>
               <div class="showcase-card">
                 <div class="showcase-card-img">
                   <img src="Images/show6_2.jpg" alt="AWWA Community Interaction">
                 </div>
-                <div class="showcase-card-caption">Interaction with Families &amp; AWWA Members (2/2)</div>
+                <div class="showcase-card-caption">Interaction with Families &amp; AWWA Members</div>
               </div>
             </div>
             <label for="slide-4" class="showcase-nav showcase-nav-next" title="Next 4 Photos"
@@ -2684,25 +2688,25 @@
                 <div class="showcase-card-img">
                   <img src="Images/show7_1.jpg" alt="AWWA Ventures &amp; Entrepreneurs Outlet">
                 </div>
-                <div class="showcase-card-caption">AWWA Ventures &amp; Entrepreneurs Outlet Visit (1/2)</div>
+                <div class="showcase-card-caption">AWWA Ventures &amp; Entrepreneurs Outlet Visit</div>
               </div>
               <div class="showcase-card">
                 <div class="showcase-card-img">
                   <img src="Images/show7_2.jpg" alt="AWWA Ventures Showcase">
                 </div>
-                <div class="showcase-card-caption">AWWA Ventures &amp; Entrepreneurs Outlet Visit (2/2)</div>
+                <div class="showcase-card-caption">AWWA Ventures &amp; Entrepreneurs Outlet Visit</div>
               </div>
               <div class="showcase-card">
                 <div class="showcase-card-img">
                   <img src="Images/show1_1.jpg" alt="Regional President AWWA, Central Command">
                 </div>
-                <div class="showcase-card-caption">Regional President AWWA — Office &amp; Core Team (1/2)</div>
+                <div class="showcase-card-caption">Regional President AWWA — Office &amp; Core Team</div>
               </div>
               <div class="showcase-card">
                 <div class="showcase-card-img">
                   <img src="Images/show1_2.jpg" alt="Regional President with Central Command AWWA Core Team">
                 </div>
-                <div class="showcase-card-caption">Regional President AWWA — Office &amp; Core Team (2/2)</div>
+                <div class="showcase-card-caption">Regional President AWWA — Office &amp; Core Team</div>
               </div>
             </div>
             <label for="slide-1" class="showcase-nav showcase-nav-next" title="Next 4 Photos"
@@ -3138,12 +3142,14 @@
       }
 
       /* Live Theme Switcher */
-      var THEME_KEY = "ccawwa_theme";
+      var THEME_KEY = "ccawwa_theme_v2";
       var swatches = document.querySelectorAll(".theme-swatch");
       function applyTheme(theme) {
-        if (!theme || theme === "default") {
+        if (!theme || ["default", "surya", "teal", "blue"].indexOf(theme) === -1) {
+          theme = "blue";
+        }
+        if (theme === "default") {
           document.documentElement.removeAttribute("data-theme");
-          theme = "default";
         } else {
           document.documentElement.setAttribute("data-theme", theme);
         }
@@ -3157,9 +3163,10 @@
 
       try {
         var savedTheme = localStorage.getItem(THEME_KEY);
-        if (savedTheme && ["default", "surya", "teal", "blue"].indexOf(savedTheme) === -1) savedTheme = "default";
-        if (savedTheme) applyTheme(savedTheme);
-      } catch (e) {}
+        applyTheme(savedTheme || "blue");
+      } catch (e) {
+        applyTheme("blue");
+      }
 
       swatches.forEach(function (btn) {
         btn.addEventListener("click", function () {
