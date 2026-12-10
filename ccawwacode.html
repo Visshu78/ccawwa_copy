@@ -6,11 +6,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CC AWWA | Army Women's Welfare Association - Central Command</title>
   <link rel="icon" href="Logos/awwa-logo.png" type="image/png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Allura&family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@1,700&family=Dancing+Script:wght@700&family=Great+Vibes&family=Lora:ital,wght@1,700&family=Playfair+Display:ital,wght@0,700;1,700;1,900&family=Tangerine:wght@700&display=swap"
-    rel="stylesheet">
   <style>
     :root {
       --bg-page: #fdfaf7;
@@ -369,8 +364,9 @@
     }
 
     .ticker-sep {
+      display: inline-block;
       color: #c79748;
-      margin: 0 18px;
+      margin: 0 90px;
     }
 
     @keyframes tickerScroll {
@@ -1183,6 +1179,46 @@
       border-bottom: none;
     }
 
+    /* SEAMLESS CONTINUOUS VERTICAL SCROLL FOR WHAT'S NEW */
+    .whatsnew-viewport {
+      position: relative;
+      overflow: hidden;
+      height: 315px;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 93%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 93%, transparent 100%);
+    }
+
+    .whatsnew-track {
+      display: flex;
+      flex-direction: column;
+      will-change: transform;
+      animation: whatsNewScroll 18s linear infinite;
+    }
+
+    .whatsnew-viewport:hover .whatsnew-track,
+    .whatsnew-viewport:focus-within .whatsnew-track {
+      animation-play-state: paused;
+    }
+
+    .whatsnew-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .whatsnew-group .circular-item:last-of-type {
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    @keyframes whatsNewScroll {
+      0% {
+        transform: translateY(0);
+      }
+
+      100% {
+        transform: translateY(-50%);
+      }
+    }
+
     .badge-tag {
       background: linear-gradient(180deg, #fcf6ee 0%, #f5e5e9 100%);
       border: 1px solid #e1c3cb;
@@ -1405,43 +1441,124 @@
     .visitor-counter {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      background: #fffdfb;
-      border: 1.5px solid #e0c3cb;
-      border-radius: 999px;
-      padding: 5px 14px;
-      box-shadow: 0 2px 8px rgba(145, 34, 61, 0.08);
+      gap: 12px;
+      background: linear-gradient(180deg, var(--surface) 0%, var(--surface-soft) 100%);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 7px 14px 7px 10px;
+      box-shadow: 0 4px 14px rgba(var(--shadow-rgb), 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    .visitor-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--tint-pill);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .visitor-icon svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+      display: block;
+    }
+
+    .visitor-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
     }
 
     .visitor-label {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #91223d;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--primary);
       text-transform: uppercase;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.7px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .visitor-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #16a34a;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.22);
+      display: inline-block;
+      animation: pulseLive 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulseLive {
+      0%, 100% {
+        box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.22);
+      }
+
+      50% {
+        box-shadow: 0 0 0 5px rgba(22, 163, 74, 0.08);
+      }
+    }
+
+    .visitor-sub {
+      font-size: 9.8px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.3px;
+      margin-top: 2px;
     }
 
     .visitor-digits {
       display: inline-flex;
       align-items: center;
       gap: 4px;
+      padding-left: 10px;
+      border-left: 1px solid var(--border);
     }
 
     .visitor-digit {
+      position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 24px;
-      height: 26px;
+      min-width: 26px;
+      height: 32px;
       padding: 0 5px;
-      background: linear-gradient(135deg, #a32644 0%, #7d1831 100%);
+      background: linear-gradient(180deg, var(--primary-light) 0%, var(--primary-dark) 100%);
       color: #fffdf9;
-      border: 1px solid #d2a65c;
-      border-radius: 5px;
+      border: 1.5px solid var(--accent-light);
+      border-radius: 7px;
       font-family: "Consolas", "Courier New", monospace;
-      font-size: 13.5px;
-      font-weight: 700;
-      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.18);
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      box-shadow: 0 2px 6px rgba(var(--shadow-rgb), 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+    }
+
+    .visitor-digit::after {
+      content: "";
+      position: absolute;
+      left: 2px;
+      right: 2px;
+      top: 50%;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.14);
+      pointer-events: none;
+    }
+
+    .visitor-comma {
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--primary);
+      margin: 0 1px;
+      align-self: flex-end;
+      line-height: 1.2;
     }
 
     /* FLOATING SOCIAL MEDIA DOCK (Matches awwa.org.in + Theme-Enhanced) */
@@ -1717,123 +1834,6 @@
 
     .swatch-blue {
       background: linear-gradient(135deg, #276cc9 0%, #113870 100%);
-    }
-
-    .font-switcher {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: var(--surface);
-      border: 1.5px solid var(--border-strong);
-      border-radius: 999px;
-      padding: 4px 10px 4px 12px;
-      box-shadow: 0 2px 6px rgba(var(--shadow-rgb), 0.08);
-    }
-
-    .font-switcher-label {
-      font-size: 10.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--primary);
-      white-space: nowrap;
-    }
-
-    .font-select {
-      border: 1px solid var(--border);
-      background: var(--tint-pill);
-      color: var(--text-main);
-      font-family: "Segoe UI", Arial, sans-serif;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-      outline: none;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
-    }
-
-    .font-select:hover,
-    .font-select:focus {
-      border-color: var(--accent);
-      background: var(--surface);
-    }
-
-    /* NAVBAR CURVY FONT PRESETS (Applies only to .nav-item > a) */
-    html[data-font="playfair"] .nav-item>a {
-      font-family: "Playfair Display", Georgia, serif;
-      font-style: italic;
-      font-weight: 700;
-      text-transform: none;
-      font-size: 13.5px;
-      letter-spacing: 0.4px;
-    }
-
-    html[data-font="cinzel"] .nav-item>a {
-      font-family: "Cinzel Decorative", Georgia, serif;
-      font-style: normal;
-      font-weight: 700;
-      text-transform: uppercase;
-      font-size: 11.8px;
-      letter-spacing: 0.6px;
-    }
-
-    html[data-font="cormorant"] .nav-item>a {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-style: italic;
-      font-weight: 700;
-      text-transform: none;
-      font-size: 15.5px;
-      letter-spacing: 0.4px;
-    }
-
-    html[data-font="lora"] .nav-item>a {
-      font-family: "Lora", Georgia, serif;
-      font-style: italic;
-      font-weight: 700;
-      text-transform: none;
-      font-size: 13.5px;
-      letter-spacing: 0.35px;
-    }
-
-    html[data-font="great-vibes"] .nav-item>a {
-      font-family: "Great Vibes", cursive;
-      font-style: normal;
-      font-weight: 400;
-      text-transform: none;
-      font-size: 19px;
-      letter-spacing: 0.5px;
-      padding: 5px 20px;
-    }
-
-    html[data-font="allura"] .nav-item>a {
-      font-family: "Allura", cursive;
-      font-style: normal;
-      font-weight: 400;
-      text-transform: none;
-      font-size: 20px;
-      letter-spacing: 0.5px;
-      padding: 5px 20px;
-    }
-
-    html[data-font="dancing"] .nav-item>a {
-      font-family: "Dancing Script", cursive;
-      font-style: normal;
-      font-weight: 700;
-      text-transform: none;
-      font-size: 16.5px;
-      letter-spacing: 0.35px;
-      padding: 6px 20px;
-    }
-
-    html[data-font="tangerine"] .nav-item>a {
-      font-family: "Tangerine", cursive;
-      font-style: normal;
-      font-weight: 700;
-      text-transform: none;
-      font-size: 22px;
-      letter-spacing: 0.6px;
-      padding: 4px 20px;
     }
 
     body {
@@ -2385,6 +2385,21 @@
         padding-left: 0;
       }
 
+      .whatsnew-viewport {
+        height: auto;
+        overflow: visible;
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+
+      .whatsnew-track {
+        animation: none;
+      }
+
+      .whatsnew-group[aria-hidden="true"] {
+        display: none;
+      }
+
       #slide-auto:checked~.slides .slide {
         animation: none;
         transform: translateX(0%);
@@ -2494,36 +2509,21 @@
         <button type="button" class="theme-swatch swatch-teal" data-theme-choice="teal"
           title="Peacock Teal &amp; Sand" aria-label="Peacock Teal Theme"></button>
       </div>
-      <div class="font-switcher">
-        <label for="font-select" class="font-switcher-label">Font</label>
-        <select id="font-select" class="font-select" aria-label="Choose Navbar Font">
-          <option value="default">Default</option>
-          <option value="playfair">Playfair Display (Italic)</option>
-          <option value="cinzel">Cinzel Decorative</option>
-          <option value="cormorant">Cormorant Garamond</option>
-          <option value="lora">Lora (Italic)</option>
-          <option value="great-vibes">Great Vibes (Script)</option>
-          <option value="allura">Allura (Script)</option>
-          <option value="dancing">Dancing Script</option>
-          <option value="tangerine">Tangerine (Script)</option>
-        </select>
-      </div>
     </div>
   </nav>
 
   <!-- ANNOUNCEMENT & QUOTES TICKER BAR (Pure CSS, Exact Live Quotes) -->
   <div class="announcement-strip">
     <div class="announcement-inner">
-      <span class="strip-label">HIGHLIGHTS</span>
       <div class="ticker-wrap">
         <div class="ticker-track">
           "The Empowerment of Women is the key to unlocking the potential of a Nation"
           <span class="ticker-sep">&#10022;</span>
           "There is no limit to what we, as Women can accomplish"
           <span class="ticker-sep">&#10022;</span>
-          Regional AWWA Awards of Excellence / Appreciation 2026
+          "A strong woman builds a strong family, and a strong family builds a strong Nation"
           <span class="ticker-sep">&#10022;</span>
-          Revision of Financial Assistance Amount &amp; Scholarship Circulars Released
+          "Together in Asha, Wishwas, and Aastha — empowering every voice with dignity and purpose"
         </div>
       </div>
     </div>
@@ -2848,52 +2848,103 @@
 
     <!-- WHAT'S NEW CIRCULARS & EVENTS / KEY PORTALS (Exact Live Data) -->
     <section class="updates-grid">
-      <!-- Left: What's New (Exact 5 Live Notices from CCAWWA.html) -->
+      <!-- Left: What's New (Exact 5 Live Notices — Seamless Continuous Scroll) -->
       <div class="content-panel">
         <h3 class="section-heading">
           <span><span class="heading-ornament">&#10022;</span>What's New &amp; Circulars</span>
         </h3>
-        <div class="circular-item">
-          <div class="badge-tag badge-new">NEW<br>PDF</div>
-          <div class="circular-text">
-            <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/whatsnew/REVISION%20OF%20FINANCIAL%20ASSISTANCE%20AMOUNT.pdf"
-              target="_blank" rel="noopener noreferrer">Revision of Financial Assistance Amount</a>
-            <p>Updated guidelines &amp; revised financial assistance circular.</p>
-          </div>
-        </div>
-        <div class="circular-item">
-          <div class="badge-tag badge-new">NEW<br>PDF</div>
-          <div class="circular-text">
-            <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/whatsnew/SCHOLARSHIP%20FOR%20ARMY%20PERSONNEL%20AND%20THEIR%20FAMILIES%20BY%20AAKASH%20EDUCATION%20SERVICES%20LTD.pdf"
-              target="_blank" rel="noopener noreferrer">Scholarship for Army Personnel and their Families by AAKASH
-              Education Services Ltd</a>
-            <p>Scholarship scheme details for wards &amp; families of Army personnel.</p>
-          </div>
-        </div>
-        <div class="circular-item">
-          <div class="badge-tag badge-new">NEW<br>VIDEO</div>
-          <div class="circular-text">
-            <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/whatsnew/GARBHSANSKAR.mp4" target="_blank"
-              rel="noopener noreferrer">GARBH
-              SANSKAR (गर्भ संस्कार)</a>
-            <p>Health, wellness &amp; maternity awareness video initiative.</p>
-          </div>
-        </div>
-        <div class="circular-item">
-          <div class="badge-tag badge-new">NEW<br>PDF</div>
-          <div class="circular-text">
-            <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/whatsnew/Vacancies%20for%20Widows.pdf" target="_blank"
-              rel="noopener noreferrer">Vacancies for Widows' Wards and Dependents in HDFC</a>
-            <p>Placement opportunity &amp; eligibility details for widows' wards and dependents.</p>
-          </div>
-        </div>
-        <div class="circular-item">
-          <div class="badge-tag badge-new">NEW<br>PDF</div>
-          <div class="circular-text">
-            <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/whatsnew/CONCESSION%20IN%20FEES%20FOR%20WARDS%20OF%20SERVING%20AND%20RETD%20ARMY%20PERSONNEL%20BY%20LAWRENCE%20SCHOOL,%20LOVEDALE,%20OOTACAMUND,%20THE%20NILGIRIS,%20TAMILNADU.pdf"
-              target="_blank" rel="noopener noreferrer">Concession in Fees for Wards of Serving and Retd Army
-              Personnel</a>
-            <p>Lawrence School, Lovedale, Ootacamund, The Nilgiris, Tamil Nadu.</p>
+        <div class="whatsnew-viewport">
+          <div class="whatsnew-track">
+            <div class="whatsnew-group">
+              <div class="circular-item">
+                <div class="badge-tag badge-new">NEW<br>PDF</div>
+                <div class="circular-text">
+                  <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/whatsnew/REVISION%20OF%20FINANCIAL%20ASSISTANCE%20AMOUNT.pdf"
+                    target="_blank" rel="noopener noreferrer">Revision of Financial Assistance Amount</a>
+                  <p>Updated guidelines &amp; revised financial assistance circular.</p>
+                </div>
+              </div>
+              <div class="circular-item">
+                <div class="badge-tag badge-new">NEW<br>PDF</div>
+                <div class="circular-text">
+                  <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/whatsnew/SCHOLARSHIP%20FOR%20ARMY%20PERSONNEL%20AND%20THEIR%20FAMILIES%20BY%20AAKASH%20EDUCATION%20SERVICES%20LTD.pdf"
+                    target="_blank" rel="noopener noreferrer">Scholarship for Army Personnel and their Families by AAKASH
+                    Education Services Ltd</a>
+                  <p>Scholarship scheme details for wards &amp; families of Army personnel.</p>
+                </div>
+              </div>
+              <div class="circular-item">
+                <div class="badge-tag badge-new">NEW<br>VIDEO</div>
+                <div class="circular-text">
+                  <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/whatsnew/GARBHSANSKAR.mp4" target="_blank"
+                    rel="noopener noreferrer">GARBH
+                    SANSKAR (गर्भ संस्कार)</a>
+                  <p>Health, wellness &amp; maternity awareness video initiative.</p>
+                </div>
+              </div>
+              <div class="circular-item">
+                <div class="badge-tag badge-new">NEW<br>PDF</div>
+                <div class="circular-text">
+                  <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/whatsnew/Vacancies%20for%20Widows.pdf" target="_blank"
+                    rel="noopener noreferrer">Vacancies for Widows' Wards and Dependents in HDFC</a>
+                  <p>Placement opportunity &amp; eligibility details for widows' wards and dependents.</p>
+                </div>
+              </div>
+              <div class="circular-item">
+                <div class="badge-tag badge-new">NEW<br>PDF</div>
+                <div class="circular-text">
+                  <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/whatsnew/CONCESSION%20IN%20FEES%20FOR%20WARDS%20OF%20SERVING%20AND%20RETD%20ARMY%20PERSONNEL%20BY%20LAWRENCE%20SCHOOL,%20LOVEDALE,%20OOTACAMUND,%20THE%20NILGIRIS,%20TAMILNADU.pdf"
+                    target="_blank" rel="noopener noreferrer">Concession in Fees for Wards of Serving and Retd Army
+                    Personnel</a>
+                  <p>Lawrence School, Lovedale, Ootacamund, The Nilgiris, Tamil Nadu.</p>
+                </div>
+              </div>
+            </div>
+            <div class="whatsnew-group" aria-hidden="true">
+              <div class="circular-item">
+                <div class="badge-tag badge-new">NEW<br>PDF</div>
+                <div class="circular-text">
+                  <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/whatsnew/REVISION%20OF%20FINANCIAL%20ASSISTANCE%20AMOUNT.pdf"
+                    target="_blank" rel="noopener noreferrer" tabindex="-1">Revision of Financial Assistance Amount</a>
+                  <p>Updated guidelines &amp; revised financial assistance circular.</p>
+                </div>
+              </div>
+              <div class="circular-item">
+                <div class="badge-tag badge-new">NEW<br>PDF</div>
+                <div class="circular-text">
+                  <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/whatsnew/SCHOLARSHIP%20FOR%20ARMY%20PERSONNEL%20AND%20THEIR%20FAMILIES%20BY%20AAKASH%20EDUCATION%20SERVICES%20LTD.pdf"
+                    target="_blank" rel="noopener noreferrer" tabindex="-1">Scholarship for Army Personnel and their Families by AAKASH
+                    Education Services Ltd</a>
+                  <p>Scholarship scheme details for wards &amp; families of Army personnel.</p>
+                </div>
+              </div>
+              <div class="circular-item">
+                <div class="badge-tag badge-new">NEW<br>VIDEO</div>
+                <div class="circular-text">
+                  <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/whatsnew/GARBHSANSKAR.mp4" target="_blank"
+                    rel="noopener noreferrer" tabindex="-1">GARBH
+                    SANSKAR (गर्भ संस्कार)</a>
+                  <p>Health, wellness &amp; maternity awareness video initiative.</p>
+                </div>
+              </div>
+              <div class="circular-item">
+                <div class="badge-tag badge-new">NEW<br>PDF</div>
+                <div class="circular-text">
+                  <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/whatsnew/Vacancies%20for%20Widows.pdf" target="_blank"
+                    rel="noopener noreferrer" tabindex="-1">Vacancies for Widows' Wards and Dependents in HDFC</a>
+                  <p>Placement opportunity &amp; eligibility details for widows' wards and dependents.</p>
+                </div>
+              </div>
+              <div class="circular-item">
+                <div class="badge-tag badge-new">NEW<br>PDF</div>
+                <div class="circular-text">
+                  <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/whatsnew/CONCESSION%20IN%20FEES%20FOR%20WARDS%20OF%20SERVING%20AND%20RETD%20ARMY%20PERSONNEL%20BY%20LAWRENCE%20SCHOOL,%20LOVEDALE,%20OOTACAMUND,%20THE%20NILGIRIS,%20TAMILNADU.pdf"
+                    target="_blank" rel="noopener noreferrer" tabindex="-1">Concession in Fees for Wards of Serving and Retd Army
+                    Personnel</a>
+                  <p>Lawrence School, Lovedale, Ootacamund, The Nilgiris, Tamil Nadu.</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -3095,9 +3146,18 @@
     <div class="footer-bottom">
       <span>&copy; 2026 Army Women's Welfare Association (Central Command). All Rights Reserved.</span>
       <div class="visitor-counter" aria-label="Total Visitors Count">
-        <span class="visitor-label">Total Visitors</span>
+        <span class="visitor-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+          </svg>
+        </span>
+        <span class="visitor-meta">
+          <span class="visitor-label"><span class="visitor-live-dot" aria-hidden="true"></span>Total Visitors</span>
+          <span class="visitor-sub">Live Portal Count</span>
+        </span>
         <span class="visitor-digits" id="visitor-digits">
           <span class="visitor-digit">2</span>
+          <span class="visitor-comma">,</span>
           <span class="visitor-digit">3</span>
           <span class="visitor-digit">4</span>
           <span class="visitor-digit">2</span>
@@ -3110,35 +3170,70 @@
     (function () {
       var BASE_COUNT = 2342;
       var STORAGE_KEY = "ccawwa_visitor_count";
-      var SESSION_KEY = "ccawwa_visitor_counted";
-      var count = BASE_COUNT;
+      var SESSION_KEY = "ccawwa_visitor_counted_global";
+      var container = document.getElementById("visitor-digits");
 
-      try {
-        var stored = parseInt(localStorage.getItem(STORAGE_KEY), 10);
-        if (isNaN(stored) || stored < BASE_COUNT) {
-          count = BASE_COUNT;
-          localStorage.setItem(STORAGE_KEY, String(count));
-          sessionStorage.setItem(SESSION_KEY, "1");
-        } else {
-          count = stored;
+      function renderVisitorCount(num) {
+        if (!container) return;
+        var formatted = Number(num).toLocaleString("en-US");
+        container.innerHTML = formatted
+          .split("")
+          .map(function (ch) {
+            if (ch === ",") return '<span class="visitor-comma">,</span>';
+            return '<span class="visitor-digit">' + ch + "</span>";
+          })
+          .join("");
+      }
+
+      function runLocalFallback() {
+        var count = BASE_COUNT;
+        try {
+          var stored = parseInt(localStorage.getItem(STORAGE_KEY), 10);
+          if (isNaN(stored) || stored < BASE_COUNT) {
+            count = BASE_COUNT;
+          } else {
+            count = stored;
+          }
           if (!sessionStorage.getItem(SESSION_KEY)) {
-            count += 1;
+            if (!isNaN(stored) && stored >= BASE_COUNT) count += 1;
             localStorage.setItem(STORAGE_KEY, String(count));
             sessionStorage.setItem(SESSION_KEY, "1");
           }
+        } catch (e) {
+          count = BASE_COUNT;
         }
-      } catch (e) {
-        count = BASE_COUNT;
+        renderVisitorCount(count);
       }
 
-      var container = document.getElementById("visitor-digits");
-      if (container) {
-        container.innerHTML = String(count)
-          .split("")
-          .map(function (d) {
-            return '<span class="visitor-digit">' + d + "</span>";
+      /* Global Vercel Serverless Counter (/api/visitors) with offline fallback */
+      if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+        var alreadyCounted = false;
+        try {
+          alreadyCounted = !!sessionStorage.getItem(SESSION_KEY);
+        } catch (e) {}
+
+        var apiUrl = alreadyCounted ? "/api/visitors?peek=1" : "/api/visitors";
+        fetch(apiUrl, { cache: "no-store" })
+          .then(function (r) {
+            if (!r.ok) throw new Error("API unavailable");
+            return r.json();
           })
-          .join("");
+          .then(function (data) {
+            if (data && typeof data.count === "number" && data.count >= BASE_COUNT) {
+              renderVisitorCount(data.count);
+              try {
+                sessionStorage.setItem(SESSION_KEY, "1");
+                localStorage.setItem(STORAGE_KEY, String(data.count));
+              } catch (e) {}
+            } else {
+              runLocalFallback();
+            }
+          })
+          .catch(function () {
+            runLocalFallback();
+          });
+      } else {
+        runLocalFallback();
       }
 
       /* Live Theme Switcher */
@@ -3173,33 +3268,6 @@
           applyTheme(btn.getAttribute("data-theme-choice"));
         });
       });
-
-      /* Live Header Font Switcher */
-      var FONT_KEY = "ccawwa_header_font";
-      var fontSelect = document.getElementById("font-select");
-      function applyFont(font) {
-        if (!font || font === "default") {
-          document.documentElement.removeAttribute("data-font");
-          font = "default";
-        } else {
-          document.documentElement.setAttribute("data-font", font);
-        }
-        if (fontSelect) fontSelect.value = font;
-        try {
-          localStorage.setItem(FONT_KEY, font);
-        } catch (e) {}
-      }
-
-      try {
-        var savedFont = localStorage.getItem(FONT_KEY);
-        if (savedFont) applyFont(savedFont);
-      } catch (e) {}
-
-      if (fontSelect) {
-        fontSelect.addEventListener("change", function () {
-          applyFont(fontSelect.value);
-        });
-      }
     })();
   </script>
 </body>
