@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="blue">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AWWA Executive Committee - Central Command">
+  <title>CC AWWA | Committee - Central Command</title>
+  <link rel="icon" href="Images/logos/awwa-logo.png" type="image/png">
+  <style>
+    :root {
+      --bg-page: #fdfaf7;
+      --bg-glow-1: rgba(249, 226, 233, 0.78);
+      --bg-glow-2: rgba(251, 239, 222, 0.80);
+      --bg-glow-3: rgba(246, 225, 234, 0.68);
+      --bg-glow-4: rgba(250, 238, 224, 0.72);
+      --text-main: #241319;
+      --text-muted: #3d242c;
+      --primary: #91223d;
+      --primary-dark: #7d1831;
+      --primary-mid: #9c2743;
+      --primary-light: #a82a48;
+      --primary-hover: #ba3353;
+      --accent: #c79748;
+      --accent-light: #d2a65c;
+      --accent-pale: #e6c27a;
+      --surface: #fffdfb;
+      --surface-soft: #fbf5f2;
+      --tint-bg: #faf0f3;
+      --tint-bg-2: #f5e3e8;
+      --tint-pill: #f7e8ed;
+      --border: #e7d1d7;
+      --border-strong: #e0bfc8;
+      --border-soft: #efe0e4;
+      --shadow-rgb: 145, 34, 61;
+      --header-bg: linear-gradient(90deg, #fffbf8 0%, #fcf4f6 50%, #fffbf8 100%);
+      --footer-bg: linear-gradient(180deg, #faf2ef 0%, #f2e0e5 100%);
+    }
+
+    html[data-theme="surya"] {
+      --bg-page: #fefcf7;
+      --bg-glow-1: rgba(254, 235, 200, 0.78);
+      --bg-glow-2: rgba(252, 226, 214, 0.75);
+      --bg-glow-3: rgba(254, 240, 210, 0.68);
+      --bg-glow-4: rgba(250, 228, 212, 0.72);
+      --text-main: #2b1610;
+      --text-muted: #4a2b20;
+      --primary: #8b1e2b;
+      --primary-dark: #6e1420;
+      --primary-mid: #9e2433;
+      --primary-light: #b32d3d;
+      --primary-hover: #c43647;
+      --accent: #d4841c;
+      --accent-light: #e29a34;
+      --accent-pale: #f2c478;
+      --surface: #fffdf9;
+      --surface-soft: #fdf6ec;
+      --tint-bg: #fdf3e7;
+      --tint-bg-2: #fae4cc;
+      --tint-pill: #fcecd8;
+      --border: #ebd2b8;
+      --border-strong: #dfb996;
+      --border-soft: #f3e2ce;
+      --shadow-rgb: 139, 30, 43;
+      --header-bg: linear-gradient(90deg, #fffcf6 0%, #fdf2e4 50%, #fffcf6 100%);
+      --footer-bg: linear-gradient(180deg, #fdf5ea 0%, #f5e1ca 100%);
+    }
+
+    html[data-theme="teal"] {
+      --bg-page: #f5fbfb;
+      --bg-glow-1: rgba(206, 244, 244, 0.80);
+      --bg-glow-2: rgba(254, 244, 216, 0.76);
+      --bg-glow-3: rgba(204, 242, 240, 0.70);
+      --bg-glow-4: rgba(250, 241, 214, 0.72);
+      --text-main: #0f2529;
+      --text-muted: #22444a;
+      --primary: #0e6b74;
+      --primary-dark: #095259;
+      --primary-mid: #127d87;
+      --primary-light: #16919c;
+      --primary-hover: #1ba5b2;
+      --accent: #d99d2b;
+      --accent-light: #e6af42;
+      --accent-pale: #f5d382;
+      --surface: #fcffff;
+      --surface-soft: #eef9f9;
+      --tint-bg: #e6f6f6;
+      --tint-bg-2: #d4eeee;
+      --tint-pill: #e0f4f4;
+      --border: #bee3e3;
+      --border-strong: #9ed3d3;
+      --border-soft: #d8efef;
+      --shadow-rgb: 14, 107, 116;
+      --header-bg: linear-gradient(90deg, #f7fdfd 0%, #e5f6f6 50%, #f7fdfd 100%);
+      --footer-bg: linear-gradient(180deg, #ebf7f7 0%, #d4ecec 100%);
+    }
+
+    html[data-theme="blue"] {
+      --bg-page: #f5f9ff;
+      --bg-glow-1: rgba(212, 232, 255, 0.82);
+      --bg-glow-2: rgba(254, 244, 218, 0.74);
+      --bg-glow-3: rgba(208, 229, 255, 0.72);
+      --bg-glow-4: rgba(250, 240, 214, 0.70);
+      --text-main: #10203a;
+      --text-muted: #243d66;
+      --primary: #1a4d96;
+      --primary-dark: #113870;
+      --primary-mid: #205cb0;
+      --primary-light: #276cc9;
+      --primary-hover: #307ce0;
+      --accent: #d49b2a;
+      --accent-light: #e2ad42;
+      --accent-pale: #f2d282;
+      --surface: #fcfeff;
+      --surface-soft: #eef5ff;
+      --tint-bg: #e8f1fe;
+      --tint-bg-2: #d6e6fc;
+      --tint-pill: #e2eeff;
+      --border: #c1d8f5;
+      --border-strong: #a2c3ee;
+      --border-soft: #dae8fa;
+      --shadow-rgb: 26, 77, 150;
+      --header-bg: linear-gradient(90deg, #f8fbff 0%, #e6f0ff 50%, #f8fbff 100%);
+      --footer-bg: linear-gradient(180deg, #ecf4ff 0%, #d5e6fc 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      background-color: var(--bg-page);
+      background-image:
+        radial-gradient(circle at 12% 10%, var(--bg-glow-1) 0%, transparent 42%),
+        radial-gradient(circle at 88% 12%, var(--bg-glow-2) 0%, transparent 40%),
+        radial-gradient(circle at 84% 76%, var(--bg-glow-3) 0%, transparent 42%),
+        radial-gradient(circle at 14% 88%, var(--bg-glow-4) 0%, transparent 40%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      line-height: 1.55;
+      overflow-x: hidden;
+      transition: background-color 0.28s ease, color 0.28s ease;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* 1. MAIN INSTITUTIONAL HEADER */
+    .main-header {
+      position: relative;
+      overflow: hidden;
+      background: var(--header-bg);
+      padding: 20px 24px;
+      min-height: 150px;
+      display: flex;
+      align-items: center;
+      border-bottom: 3px solid var(--accent);
+      box-shadow: 0 4px 16px rgba(var(--shadow-rgb), 0.08);
+    }
+
+    .main-header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url('Images/header_Images/header_background3.png') center 42% / cover no-repeat;
+      filter: brightness(1.18) contrast(0.92) saturate(0.86);
+      opacity: 0.39;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .main-header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg,
+          rgba(255, 252, 249, 0.39) 0%,
+          rgba(255, 251, 248, 0.58) 50%,
+          rgba(255, 252, 249, 0.39) 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .header-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 230px 1fr 230px;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .header-logo {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 8px 16px 8px 20px;
+    }
+
+    .header-logo img {
+      height: 92px;
+      max-width: 100%;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 0 10px rgba(255, 253, 250, 0.98)) drop-shadow(0 2px 5px rgba(var(--shadow-rgb), 0.14));
+    }
+
+    .header-center {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+    }
+
+    .header-center h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(24px, 2.5vw, 38px);
+      font-weight: 900;
+      -webkit-text-stroke: 0.45px var(--primary);
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 1.1px;
+      line-height: 1.2;
+      text-align: center;
+      text-shadow:
+        0 0 14px rgba(255, 253, 250, 1),
+        0 1px 6px rgba(255, 253, 250, 0.98),
+        0 2px 2px rgba(255, 253, 250, 0.9);
+    }
+
+    .header-center p {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(16px, 1.65vw, 25px);
+      font-weight: 900;
+      -webkit-text-stroke: 0.4px var(--text-main);
+      color: var(--text-main);
+      letter-spacing: 3.6px;
+      margin-top: 8px;
+      text-align: center;
+      text-shadow:
+        0 0 10px rgba(255, 253, 250, 1),
+        0 1px 4px rgba(255, 253, 250, 0.98);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 8px 20px 8px 16px;
+    }
+
+    .header-right img {
+      height: 88px;
+      max-width: 100%;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 0 10px rgba(255, 253, 250, 0.98)) drop-shadow(0 2px 5px rgba(var(--shadow-rgb), 0.14));
+    }
+
+    /* 2. HORIZONTAL NAVIGATION BAR */
+    .navbar {
+      background: linear-gradient(180deg, var(--surface-soft) 0%, var(--tint-bg-2) 100%);
+      padding: 11px 18px;
+      border-bottom: 1.5px solid var(--border);
+      box-shadow: 0 2px 10px rgba(var(--shadow-rgb), 0.05);
+    }
+
+    .nav-links {
+      max-width: 100%;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nav-item {
+      position: relative;
+    }
+
+    .nav-item>a {
+      display: inline-block;
+      background: var(--surface);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 18px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(var(--shadow-rgb), 0.06);
+      transition: all 0.2s ease;
+    }
+
+    .nav-item.active>a,
+    .nav-item>a:hover,
+    .nav-item>a:focus-visible {
+      background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary-dark) 100%);
+      color: #fffdf9;
+      border-color: var(--accent);
+      box-shadow: 0 4px 12px rgba(var(--shadow-rgb), 0.22);
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .theme-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 4px 10px 4px 12px;
+      box-shadow: 0 2px 6px rgba(var(--shadow-rgb), 0.08);
+      margin-left: 4px;
+    }
+
+    .theme-switcher-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .theme-swatch {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 1.5px rgba(36, 19, 25, 0.22);
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      padding: 0;
+    }
+
+    .theme-swatch:hover {
+      transform: scale(1.15);
+    }
+
+    .theme-swatch.active {
+      transform: scale(1.16);
+      box-shadow: 0 0 0 2px var(--accent), 0 2px 6px rgba(0, 0, 0, 0.22);
+    }
+
+    .swatch-maroon {
+      background: linear-gradient(135deg, #a82a48 0%, #7d1831 100%);
+    }
+
+    .swatch-surya {
+      background: linear-gradient(135deg, #d4841c 0%, #8b1e2b 100%);
+    }
+
+    .swatch-teal {
+      background: linear-gradient(135deg, #16919c 0%, #095259 100%);
+    }
+
+    .swatch-blue {
+      background: linear-gradient(135deg, #276cc9 0%, #113870 100%);
+    }
+
+    /* 3. SEAMLESS QUOTES TICKER STRIP */
+    .announcement-strip {
+      background: linear-gradient(90deg, var(--tint-bg) 0%, var(--bg-page) 50%, var(--tint-bg) 100%);
+      color: var(--text-main);
+      border-bottom: 1.5px solid var(--border);
+      padding: 9px 18px;
+    }
+
+    .announcement-inner {
+      max-width: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13.5px;
+    }
+
+    .ticker-wrap {
+      overflow: hidden;
+      flex: 1;
+      white-space: nowrap;
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      align-items: center;
+      width: max-content;
+      animation: tickerScroll 36s linear infinite;
+      will-change: transform;
+      font-weight: 600;
+    }
+
+    .ticker-group {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .ticker-wrap:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    .ticker-sep {
+      display: inline-block;
+      color: var(--accent);
+      margin: 0 90px;
+    }
+
+    @keyframes tickerScroll {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* 4. COMMITTEE MAIN LAYOUT (Left RP Leadership Panel + Right 20-Member Grid) */
+    .committee-layout {
+      max-width: 100%;
+      margin: 20px auto 38px;
+      padding: 0 18px;
+    }
+
+    .committee-grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    /* Left Profile & Vision Card */
+    .profile-panel {
+      background: linear-gradient(180deg, var(--surface) 0%, var(--surface-soft) 100%);
+      border: 1.5px solid var(--border);
+      border-top: 4px solid var(--primary-mid);
+      border-radius: 16px;
+      padding: 24px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(var(--shadow-rgb), 0.08);
+      position: sticky;
+      top: 18px;
+    }
+
+    .profile-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.1px;
+      color: var(--primary);
+      background: var(--tint-pill);
+      border: 1px solid var(--border-strong);
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .profile-frame {
+      width: 224px;
+      height: 280px;
+      position: relative;
+      padding: 3px;
+      border-radius: 50%;
+      margin: 0 auto;
+      background: linear-gradient(150deg, var(--primary-dark) 0%, var(--primary-light) 48%, var(--accent) 100%);
+      box-shadow: 0 10px 24px rgba(var(--shadow-rgb), 0.18);
+    }
+
+    .outer-gradient {
+      width: 100%;
+      height: 100%;
+      padding: 3px;
+      border-radius: 50%;
+      background: linear-gradient(150deg, var(--primary-dark) 0%, var(--primary-light) 48%, var(--accent) 100%);
+    }
+
+    .outer-white {
+      width: 100%;
+      height: 100%;
+      padding: 3.5px;
+      border-radius: 50%;
+      background: var(--surface);
+    }
+
+    .inner-gradient {
+      width: 100%;
+      height: 100%;
+      padding: 3.5px;
+      border-radius: 50%;
+      background: linear-gradient(150deg, var(--primary-dark) 0%, var(--primary-light) 48%, var(--accent) 100%);
+    }
+
+    .photo-container {
+      width: 100%;
+      height: 100%;
+      padding: 3px;
+      border-radius: 50%;
+      background: #ffffff;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
+    }
+
+    .photo-container img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .president-info {
+      margin-top: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1.5px dashed var(--border);
+      width: 100%;
+    }
+
+    .president-info h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--primary);
+      font-size: 23px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .president-info p {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .committee-mission {
+      margin: 16px 0 18px;
+      padding: 14px 14px;
+      background: var(--tint-bg);
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      font-size: 13px;
+      line-height: 1.62;
+      color: var(--text-main);
+      text-align: justify;
+    }
+
+    .committee-mission strong {
+      color: var(--primary);
+    }
+
+    .back-button {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary-dark) 100%);
+      color: #fffdf9;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding: 10px 28px;
+      border-radius: 999px;
+      border: 1.5px solid var(--accent);
+      box-shadow: 0 4px 14px rgba(var(--shadow-rgb), 0.22);
+      transition: all 0.22s ease;
+    }
+
+    .back-button:hover {
+      background: linear-gradient(135deg, var(--primary-hover) 0%, var(--primary) 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 7px 18px rgba(var(--shadow-rgb), 0.28);
+    }
+
+    /* Right 20-Member Executive Committee Panel */
+    .committee-panel {
+      background: linear-gradient(180deg, var(--surface) 0%, var(--surface-soft) 100%);
+      border: 1.5px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: 16px;
+      padding: 24px 24px 26px;
+      box-shadow: 0 8px 24px rgba(var(--shadow-rgb), 0.08);
+      min-width: 0;
+    }
+
+    .committee-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      border-bottom: 2px solid var(--border);
+      position: relative;
+    }
+
+    .committee-header::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 130px;
+      height: 3.5px;
+      background: linear-gradient(90deg, var(--primary-mid) 0%, var(--accent) 100%);
+      border-radius: 999px;
+    }
+
+    .committee-header h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--primary);
+      font-size: clamp(20px, 1.9vw, 25px);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+    }
+
+    .committee-count-pill {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--primary);
+      background: var(--tint-pill);
+      border: 1px solid var(--border-strong);
+      padding: 4px 14px;
+      border-radius: 999px;
+    }
+
+    .heading-ornament {
+      color: var(--accent);
+      font-size: 16px;
+      margin-right: 8px;
+    }
+
+    /* Executive Committee Members Grid: 4 per row on desktop, centered last row */
+    .members-grid-20 {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: stretch;
+      gap: 16px;
+    }
+
+    .committee-card {
+      flex: 0 1 calc(25% - 12px);
+      min-width: 0;
+      position: relative;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-bottom: 3px solid var(--primary-light);
+      border-radius: 14px;
+      padding: 18px 13px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(var(--shadow-rgb), 0.05);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .committee-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+      border-bottom-color: var(--accent);
+      box-shadow: 0 10px 22px rgba(var(--shadow-rgb), 0.14);
+    }
+
+    .member-avatar-ring {
+      width: 104px;
+      height: 126px;
+      padding: 3px;
+      border-radius: 50%;
+      background: linear-gradient(150deg, var(--primary-dark) 0%, var(--primary-light) 50%, var(--accent) 100%);
+      box-shadow: 0 5px 14px rgba(var(--shadow-rgb), 0.14);
+      margin-bottom: 12px;
+      flex-shrink: 0;
+    }
+
+    .member-avatar-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 50%;
+      border: 2.5px solid #ffffff;
+      display: block;
+      background: #ffffff;
+    }
+
+    .committee-card h4 {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--primary);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.3;
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+
+    .member-venture {
+      width: 100%;
+      flex: 1;
+      padding: 9px 10px;
+      background: var(--tint-bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.45;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 5. FOOTER & VISITOR COUNTER */
+    .footer {
+      background: var(--footer-bg);
+      color: var(--text-main);
+      padding: 34px 18px 20px;
+      border-top: 3px solid var(--accent);
+      box-shadow: inset 0 4px 12px rgba(var(--shadow-rgb), 0.05);
+      font-size: 13px;
+    }
+
+    .footer-grid {
+      max-width: 100%;
+      margin: 0 auto 22px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 30px;
+    }
+
+    .footer h5 {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--primary);
+      font-size: 15px;
+      margin-bottom: 12px;
+      padding-bottom: 5px;
+      border-bottom: 1.5px solid var(--border-strong);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .footer-crest {
+      width: 58px;
+      height: auto;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 5px rgba(var(--shadow-rgb), 0.14));
+    }
+
+    .footer-motto {
+      margin-top: 10px;
+      display: inline-block;
+      background: var(--surface);
+      color: var(--primary);
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+
+    .footer ul {
+      list-style: none;
+    }
+
+    .footer ul li {
+      margin-bottom: 7px;
+    }
+
+    .footer ul li a {
+      color: var(--text-main);
+      transition: color 0.18s ease;
+    }
+
+    .footer ul li a:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    .footer-social {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .footer-social a {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(36, 19, 25, 0.16);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .footer-social a svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+      display: block;
+    }
+
+    .footer-social a:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(36, 19, 25, 0.25);
+    }
+
+    .footer-social a.instagram {
+      background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    }
+
+    .footer-social a.facebook {
+      background: #1877f2;
+    }
+
+    .footer-social a.x-twitter {
+      background: #14171a;
+    }
+
+    .footer-social a.youtube {
+      background: #ff0000;
+    }
+
+    .footer-social a.whatsapp {
+      background: #25d366;
+    }
+
+    .footer-play-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 12px;
+      padding: 7px 14px;
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--text-main) 100%);
+      color: #fffdf9;
+      border: 1.5px solid var(--accent);
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(36, 19, 25, 0.18);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .footer-play-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(var(--shadow-rgb), 0.25);
+    }
+
+    .footer-play-btn svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .footer-play-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .footer-play-text small {
+      font-size: 9px;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: var(--accent-pale);
+      font-weight: 600;
+    }
+
+    .footer-play-text strong {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fffdf9;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border-strong);
+      padding-top: 18px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .visitor-counter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      box-shadow: none;
+    }
+
+    .visitor-label {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+    }
+
+    .visitor-digits {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .visitor-digit {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 34px;
+      padding: 0 6px;
+      background: linear-gradient(135deg, var(--primary-mid) 0%, var(--primary-dark) 100%);
+      color: #fffdf9;
+      border: 1.5px solid var(--accent-light);
+      border-radius: 6px;
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 16px;
+      font-weight: 800;
+      box-shadow: 0 2px 6px rgba(var(--shadow-rgb), 0.18), inset 0 1px 2px rgba(255, 255, 255, 0.20);
+    }
+
+    /* FLOATING SOCIAL MEDIA DOCK */
+    .social-icons-bar {
+      position: fixed;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      background: rgba(255, 253, 251, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1.5px solid var(--border-strong);
+      border-right: none;
+      border-radius: 16px 0 0 16px;
+      padding: 9px 7px 9px 9px;
+      box-shadow: -4px 8px 24px rgba(var(--shadow-rgb), 0.14);
+    }
+
+    .social-icon {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      border-radius: 11px;
+      box-shadow: 0 3px 9px rgba(36, 19, 25, 0.18);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .social-icon::before {
+      content: attr(data-label);
+      position: absolute;
+      right: calc(100% + 10px);
+      top: 50%;
+      transform: translateY(-50%) translateX(6px);
+      background: linear-gradient(135deg, var(--primary-mid) 0%, var(--primary-dark) 100%);
+      color: #fffdf9;
+      border: 1px solid var(--accent-light);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+      padding: 5px 11px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(36, 19, 25, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .social-icon svg {
+      width: 19px;
+      height: 19px;
+      fill: currentColor;
+      display: block;
+    }
+
+    .social-icon:hover,
+    .social-icon:focus-visible {
+      transform: translateX(-3px) scale(1.07);
+      box-shadow: 0 6px 15px rgba(36, 19, 25, 0.28);
+      outline: none;
+    }
+
+    .social-icon:hover::before,
+    .social-icon:focus-visible::before {
+      opacity: 1;
+      transform: translateY(-50%) translateX(0);
+    }
+
+    .social-icon.instagram {
+      background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    }
+
+    .social-icon.facebook {
+      background: linear-gradient(135deg, #2d88ff 0%, #166fe5 100%);
+    }
+
+    .social-icon.x-twitter {
+      background: linear-gradient(135deg, #2b3036 0%, #0f1215 100%);
+    }
+
+    .social-icon.youtube {
+      background: linear-gradient(135deg, #ff2a2a 0%, #cc0000 100%);
+    }
+
+    .social-icon.whatsapp {
+      background: linear-gradient(135deg, #2ee371 0%, #1ea851 100%);
+    }
+
+    .social-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+      margin: 1px 2px;
+    }
+
+    .social-icon.google-play {
+      background: linear-gradient(135deg, #34a853 0%, #00a1f1 50%, #fbbc05 100%);
+    }
+
+    .play-badge {
+      position: absolute;
+      top: -6px;
+      right: -5px;
+      background: linear-gradient(135deg, var(--primary-mid) 0%, var(--primary-dark) 100%);
+      color: #fffdf9;
+      border: 1px solid var(--accent-pale);
+      font-size: 7.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      padding: 1px 4px;
+      border-radius: 999px;
+      line-height: 1.25;
+      box-shadow: 0 2px 5px rgba(36, 19, 25, 0.25);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1340px) {
+      .committee-card {
+        flex: 0 1 calc(33.333% - 11px);
+      }
+    }
+
+    @media (max-width: 1020px) {
+      body {
+        background-attachment: scroll;
+      }
+
+      .committee-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-panel {
+        position: static;
+      }
+
+      .committee-card {
+        flex: 0 1 calc(33.333% - 11px);
+      }
+
+      .header-inner {
+        grid-template-columns: 110px 1fr 110px;
+        gap: 10px;
+      }
+
+      .header-logo img {
+        height: 66px;
+      }
+
+      .header-right img {
+        height: 60px;
+      }
+
+      .main-header,
+      .announcement-strip,
+      .footer {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .header-center h1 {
+        font-size: 26px;
+      }
+
+      .header-center p {
+        font-size: 18px;
+        letter-spacing: 2.5px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 8px;
+      }
+
+      .header-logo,
+      .header-right {
+        justify-content: center;
+        padding: 4px 8px;
+      }
+
+      .header-logo img {
+        height: 58px;
+      }
+
+      .header-right img {
+        height: 52px;
+      }
+
+      .header-center h1 {
+        font-size: 21px;
+        letter-spacing: 0.5px;
+      }
+
+      .header-center p {
+        font-size: 15.5px;
+        letter-spacing: 1.8px;
+      }
+
+      .navbar {
+        padding: 9px 12px;
+      }
+
+      .nav-links {
+        gap: 7px;
+      }
+
+      .nav-item>a {
+        padding: 6px 13px;
+        font-size: 11px;
+      }
+
+      .committee-layout {
+        padding: 0 12px;
+      }
+
+      .committee-panel {
+        padding: 18px 14px;
+      }
+
+      .members-grid-20 {
+        gap: 12px;
+      }
+
+      .committee-card {
+        flex: 0 1 calc(50% - 6px);
+      }
+
+      .member-avatar-ring {
+        width: 92px;
+        height: 112px;
+      }
+
+      .footer-brand {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .social-icons-bar {
+        padding: 6px 5px 6px 6px;
+        gap: 5px;
+      }
+
+      .social-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+      }
+
+      .social-icon svg {
+        width: 15px;
+        height: 15px;
+      }
+
+      .social-icon::before {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ticker-track {
+        animation: none;
+      }
+
+      .ticker-group[aria-hidden="true"] {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- FLOATING SOCIAL MEDIA DOCK (Official AWWA Links + Mobile App) -->
+  <div class="social-icons-bar" aria-label="AWWA Official Social Media">
+    <a href="https://www.instagram.com/official_awwa" target="_blank" rel="noopener noreferrer"
+      class="social-icon instagram" data-label="Instagram" title="AWWA on Instagram" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+      </svg>
+    </a>
+    <a href="https://www.facebook.com/officialawwa" target="_blank" rel="noopener noreferrer"
+      class="social-icon facebook" data-label="Facebook" title="AWWA on Facebook" aria-label="Facebook">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/>
+      </svg>
+    </a>
+    <a href="https://twitter.com/OfficialAwwa" target="_blank" rel="noopener noreferrer"
+      class="social-icon x-twitter" data-label="X (Twitter)" title="AWWA on X (Twitter)" aria-label="X Twitter">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+      </svg>
+    </a>
+    <a href="https://www.youtube.com/@Official_AWWA" target="_blank" rel="noopener noreferrer"
+      class="social-icon youtube" data-label="YouTube" title="AWWA on YouTube" aria-label="YouTube">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+      </svg>
+    </a>
+    <a href="https://whatsapp.com/channel/0029VaxVlCr5Ui2XjwklG52R" target="_blank" rel="noopener noreferrer"
+      class="social-icon whatsapp" data-label="WhatsApp" title="AWWA WhatsApp Channel" aria-label="WhatsApp">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.95L0 24l6.31-1.65a11.9 11.9 0 0 0 5.75 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.84 9.84 0 0 1-1.52-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 0 1 2.89 7c0 5.45-4.44 9.87-9.89 9.87zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+      </svg>
+    </a>
+    <div class="social-divider" aria-hidden="true"></div>
+    <a href="https://play.google.com/store/apps/details?id=org.awwa.mobile&pcampaignid=web_share" target="_blank"
+      rel="noopener noreferrer" class="social-icon google-play" data-label="Download AWWA App"
+      title="Download AWWA App from Google Play Store" aria-label="Download AWWA App from Google Play Store">
+      <span class="play-badge">APP</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="#ffffff" d="M4.2 2.5c-.43.23-.7.68-.7 1.18v16.64c0 .5.27.95.7 1.18L13.7 12 4.2 2.5Z" />
+        <path fill="#ffffff" opacity=".82" d="m15.1 10.6 2.2-2.2L6.4 2.2l8.7 8.4Z" />
+        <path fill="#ffffff" opacity=".9" d="m15.1 13.4-8.7 8.4 10.9-6.2-2.2-2.2Z" />
+        <path fill="#ffffff" d="m16.2 12 2.6-2.6 1.3.75c.92.53.92 1.87 0 2.4l-1.3.75L16.2 12Z" />
+      </svg>
+    </a>
+  </div>
+
+  <!-- MAIN INSTITUTIONAL HEADER -->
+  <header class="main-header">
+    <div class="header-inner">
+      <div class="header-logo">
+        <img src="Images/logos/awwa-logo.png" alt="AWWA Official Logo">
+      </div>
+      <div class="header-center">
+        <h1>Army Women's Welfare Association</h1>
+        <p>CENTRAL COMMAND</p>
+      </div>
+      <div class="header-right">
+        <img src="Images/logos/asha-logo.png" alt="Asha Wishwas Aastha">
+      </div>
+    </div>
+  </header>
+
+  <!-- HORIZONTAL TOP NAVIGATION -->
+  <nav class="navbar" aria-label="Primary Navigation">
+    <div class="nav-links">
+      <div class="nav-item"><a href="index.html">Home</a></div>
+      <div class="nav-item"><a href="ccawwa_message.html">RPA's Message</a></div>
+      <div class="nav-item"><a href="ccawwa__Key_Results.html">Key Result Areas</a></div>
+      <div class="nav-item"><a href="ccawwa_%20Regional%20Team.html">Organisation</a></div>
+      <div class="nav-item active"><a href="#">Committee</a></div>
+      <div class="nav-item"><a href="ccawwa_events.html">Events</a></div>
+      <div class="nav-item"><a
+          href="https://awwa.org.in/regional-awwa/ccawwa/doc/Regional%20AWWA%20Award%20of%20Excellenec%20and%20Appriciation%202026.pdf"
+          target="_blank" rel="noopener noreferrer">Awards 2026</a></div>
+      <div class="theme-switcher" role="group" aria-label="Choose Colour Theme">
+        <span class="theme-switcher-label">Theme</span>
+        <button type="button" class="theme-swatch swatch-blue active" data-theme-choice="blue"
+          title="Royal Blue &amp; Gold (Default)" aria-label="Royal Blue Theme"></button>
+        <button type="button" class="theme-swatch swatch-maroon" data-theme-choice="default"
+          title="Royal Maroon &amp; Champagne" aria-label="Royal Maroon Theme"></button>
+        <button type="button" class="theme-swatch swatch-surya" data-theme-choice="surya"
+          title="Surya Saffron &amp; Warm Ivory" aria-label="Surya Saffron Theme"></button>
+        <button type="button" class="theme-swatch swatch-teal" data-theme-choice="teal"
+          title="Peacock Teal &amp; Sand" aria-label="Peacock Teal Theme"></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- SEAMLESS QUOTES TICKER BAR -->
+  <div class="announcement-strip">
+    <div class="announcement-inner">
+      <div class="ticker-wrap">
+        <div class="ticker-track">
+          <span class="ticker-group">
+            "Hope is a Woman who has lost her fear"
+            <span class="ticker-sep">&#10022;</span>
+            "The Empowerment of Women is the key to unlocking the potential of a Nation"
+            <span class="ticker-sep">&#10022;</span>
+            "There is no limit to what we, as Women can accomplish"
+            <span class="ticker-sep">&#10022;</span>
+            "Together in Asha, Wishwas, and Aastha — empowering every voice with dignity and purpose"
+            <span class="ticker-sep">&#10022;</span>
+          </span>
+          <span class="ticker-group" aria-hidden="true">
+            "Hope is a Woman who has lost her fear"
+            <span class="ticker-sep">&#10022;</span>
+            "The Empowerment of Women is the key to unlocking the potential of a Nation"
+            <span class="ticker-sep">&#10022;</span>
+            "There is no limit to what we, as Women can accomplish"
+            <span class="ticker-sep">&#10022;</span>
+            "Together in Asha, Wishwas, and Aastha — empowering every voice with dignity and purpose"
+            <span class="ticker-sep">&#10022;</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN COMMITTEE CONTENT -->
+  <main class="committee-layout">
+    <section class="committee-grid">
+
+      <!-- Left: Regional President & Committee Vision -->
+      <aside class="profile-panel">
+        <span class="profile-badge">Regional President AWWA</span>
+        <div class="profile-frame">
+          <div class="outer-gradient">
+            <div class="outer-white">
+              <div class="inner-gradient">
+                <div class="photo-container">
+                  <img src="Images/ccawwa _ Regional Team_images/gocmem.jpg" alt="Mrs Rita Mitra - Regional President AWWA">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="president-info">
+          <h3>Mrs Rita Mitra</h3>
+          <p>Regional President AWWA,<br>Central Command</p>
+        </div>
+        <div class="committee-mission">
+          The AWWA Executive Committee provides purposeful leadership to promote the
+          <strong>Welfare, Empowerment and Holistic Development</strong> of Army families. It translates AWWA's vision
+          into impactful initiatives, addressing emerging needs through <strong>education, healthcare, skill
+            development, entrepreneurship and community outreach</strong>, while fostering <strong>inclusivity,
+            resilience, self-reliance and a strong spirit of togetherness.</strong>
+        </div>
+        <a href="index.html" class="back-button">&larr; Back to Home</a>
+      </aside>
+
+      <!-- Right: Chairpersons & AWWA Functionaries -->
+      <article class="committee-panel">
+        <div class="committee-header">
+          <h2><span class="heading-ornament">&#10022;</span>AWWA Executive Committee</h2>
+          <span class="committee-count-pill">Chairpersons &amp; Functionaries &bull; Central Command</span>
+        </div>
+
+        <div class="members-grid-20">
+          <!-- 2. Regional Vice President AWWA -->
+          <div class="committee-card">
+            <div class="member-avatar-ring">
+              <img src="Images/ccawwa _ Regional Team_images/jayashree.png" alt="Mrs Jayasree">
+            </div>
+            <h4>Mrs Jayasree</h4>
+            <p class="member-venture">Regional Vice President AWWA</p>
+          </div>
+
+          <!-- 3. Chairperson FWO AMC Centre & College -->
+          <div class="committee-card">
+            <div class="member-avatar-ring">
+              <img src="Images/ccawwa _ Regional Team_images/blank_face.jpg" alt="Mrs Alpana Debnath">
+            </div>
+            <h4>Mrs Alpana Debnath</h4>
+            <p class="member-venture">Chairperson, FWO AMC Centre &amp; College</p>
+          </div>
+
+          <!-- 4. General Secretary -->
+          <div class="committee-card">
+            <div class="member-avatar-ring">
+              <img src="Images/ccawwa _ Regional Team_images/manpreet1.jpg" alt="Mrs Manpreet Sandhu">
+            </div>
+            <h4>Mrs Manpreet Sandhu</h4>
+            <p class="member-venture">General Secretary, Regional AWWA Central Command &amp; Chairperson, Yarns of Yore</p>
+          </div>
+
+          <!-- 5. Secretary -->
+          <div class="committee-card">
+            <div class="member-avatar-ring">
+              <img src="Images/ccawwa _ Regional Team_images/puja.png" alt="Mrs Puja Negi">
+            </div>
+            <h4>Mrs Puja Negi</h4>
+            <p class="member-venture">Secretary, Regional AWWA Central Command</p>
+          </div>
+
+          <!-- 6. Treasurer -->
+          <div class="committee-card">
+            <div class="member-avatar-ring">
+              <img src="Images/ccawwa _ Regional Team_images/blank_face.jpg" alt="Mrs Charu Singhal">
+            </div>
+            <h4>Mrs Charu Singhal</h4>
+            <p class="member-venture">Treasurer, Regional AWWA Central Command</p>
+          </div>
+
+          <!-- 7. SASTC, FAFA, Talent & Madhu Shakti -->
+          <div class="committee-card">
+            <div class="member-avatar-ring">
+              <img src="Images/ccawwa _ Regional Team_images/kukreta.png" alt="Mrs Sangeeta Kukrety">
+            </div>
+            <h4>Mrs Sangeeta Kukrety</h4>
+            <p class="member-venture">Chairperson, SASTC, FAFA, Talent &amp; Madhu Shakti</p>
+          </div>
+
+          <!-- 8. Surya Ladies Club -->
+          <div class="committee-card">
+            <div class="member-avatar-ring">
+              <img src="Images/ccawwa _ Regional Team_images/blank_face.jpg" alt="Mrs Rupali Brar">
+            </div>
+            <h4>Mrs Rupali Brar</h4>
+            <p class="member-venture">Chairperson, Surya Ladies Club</p>
+          </div>
+
+          <!-- 9. Aastha & Brave Heart Cell -->
+          <div class="committee-card">
+            <div class="member-avatar-ring">
+              <img src="Images/ccawwa _ Regional Team_images/blank_face.jpg" alt="Mrs Pranita Kuhite">
+            </div>
+            <h4>Mrs Pranita Kuhite</h4>
+            <p class="member-venture">Chairperson, Aastha &amp; Brave Heart Cell</p>
+          </div>
+
+          <!-- 10. Asha School Lucknow & MES Activities -->
+          <div class="committee-card">
+            <div class="member-avatar-ring">
+              <img src="Images/ccawwa _ Regional Team_images/blank_face.jpg" alt="W/O Chief Engineer">
+            </div>
+            <h4>W/O Chief Engineer</h4>
+            <p class="member-venture">Chairperson, Asha School Lucknow &amp; MES Activities</p>
+          </div>
+
+          <!-- 11. Surya Composting Project, Suryani, Surya Veg Shop, AWWA Website (CC) & Hunar Haat -->
+          <div class="committee-card">
+            <div class="member-avatar-ring">
+              <img src="Images/ccawwa _ Regional Team_images/blank_face.jpg" alt="Mrs Anshu Joshi">
+            </div>
+            <h4>Mrs Anshu Joshi</h4>
+            <p class="member-venture">Chairperson, Surya Composting Project, Suryani, Surya Veg Shop, AWWA Website (CC) &amp; Hunar Haat</p>
+          </div>
+
+          <!-- 12. Mirch-Masala Project & Surya Bakery -->
+          <div class="committee-card">
+            <div class="member-avatar-ring">
+              <img src="Images/ccawwa _ Regional Team_images/blank_face.jpg" alt="Mrs Sangita Tiwari">
+            </div>
+            <h4>Mrs Sangita Tiwari</h4>
+            <p class="member-venture">Chairperson, Mirch-Masala Project &amp; Surya Bakery</p>
+          </div>
+
+          <!-- 13. SOI -->
+          <div class="committee-card">
+            <div class="member-avatar-ring">
+              <img src="Images/ccawwa _ Regional Team_images/blank_face.jpg" alt="Lt Col Mrs Vandana Tiwari (Retd)">
+            </div>
+            <h4>Lt Col Mrs Vandana Tiwari (Retd)</h4>
+            <p class="member-venture">Chairperson, SOI</p>
+          </div>
+
+          <!-- 14. Health -->
+          <div class="committee-card">
+            <div class="member-avatar-ring">
+              <img src="Images/ccawwa _ Regional Team_images/blank_face.jpg" alt="Mrs Basabdatta Sen">
+            </div>
+            <h4>Mrs Basabdatta Sen</h4>
+            <p class="member-venture">Chairperson, Health</p>
+          </div>
+
+          <!-- 15. Prerna Cell, Patient Welfare, EIC, Surya Ayurveda Clinic & Surya Sainik Newis -->
+          <div class="committee-card">
+            <div class="member-avatar-ring">
+              <img src="Images/ccawwa _ Regional Team_images/blank_face.jpg" alt="Col Karuna Datta (Retd)">
+            </div>
+            <h4>Col Karuna Datta (Retd)</h4>
+            <p class="member-venture">Chairperson, Prerna Cell, Patient Welfare, EIC, Surya Ayurveda Clinic &amp; Surya Sainik Newis</p>
+          </div>
+
+          <!-- 16. Dental Care & Hygiene -->
+          <div class="committee-card">
+            <div class="member-avatar-ring">
+              <img src="Images/ccawwa _ Regional Team_images/blank_face.jpg" alt="Dr (Mrs) Nipa Chopra">
+            </div>
+            <h4>Dr (Mrs) Nipa Chopra</h4>
+            <p class="member-venture">Chairperson, Dental Care &amp; Hygiene</p>
+          </div>
+
+          <!-- 17. Environment Ecology and Nature Conservation -->
+          <div class="committee-card">
+            <div class="member-avatar-ring">
+              <img src="Images/ccawwa _ Regional Team_images/blank_face.jpg" alt="Mrs Aparna Nambiar">
+            </div>
+            <h4>Mrs Aparna Nambiar</h4>
+            <p class="member-venture">Offg Chairperson, Environment Ecology and Nature Conservation</p>
+          </div>
+
+          <!-- 18. APS LBS Marg & Surya Jal -->
+          <div class="committee-card">
+            <div class="member-avatar-ring">
+              <img src="Images/ccawwa _ Regional Team_images/blank_face.jpg" alt="Mrs Kamini Garg">
+            </div>
+            <h4>Mrs Kamini Garg</h4>
+            <p class="member-venture">Chairperson, APS LBS Marg &amp; Surya Jal</p>
+          </div>
+
+          <!-- 19. Surya Herbal Garden, Surya Kiranti Paper Project & APS SP Marg -->
+          <div class="committee-card">
+            <div class="member-avatar-ring">
+              <img src="Images/ccawwa _ Regional Team_images/blank_face.jpg" alt="Mrs Smriti Negi">
+            </div>
+            <h4>Mrs Smriti Negi</h4>
+            <p class="member-venture">Chairperson, Surya Herbal Garden, Surya Kiranti Paper Project &amp; APS SP Marg</p>
+          </div>
+
+          <!-- 20. SSSP Complex, Surya Taza Masala Project, SSA, SSI, Surya Aramgrah, Surya Nursery, SKP-I & APS Nehru Road -->
+          <div class="committee-card">
+            <div class="member-avatar-ring">
+              <img src="Images/ccawwa _ Regional Team_images/blank_face.jpg" alt="Mrs Rachana S Mooley">
+            </div>
+            <h4>Mrs Rachana S Mooley</h4>
+            <p class="member-venture">Chairperson, SSSP Complex, Surya Taza Masala Project, SSA, SSI, Surya Aramgrah, Surya Nursery, SKP-I &amp; APS Nehru Road</p>
+          </div>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <!-- LIGHT INSTITUTIONAL FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <h5>Central Command AWWA</h5>
+        <div class="footer-brand">
+          <img src="Images/logos/Central_Command_(India).png" alt="HQ Central Command Surya Crest" class="footer-crest">
+          <div>
+            <p>Army Women's Welfare Association (Central Command), HQ Central Command, Lucknow - 226002, Uttar Pradesh.
+            </p>
+            <p class="footer-motto">Motto: Asha &bull; Wishwas &bull; Aastha</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h5>Regional AWWA Portals</h5>
+        <ul>
+          <li><a href="https://awwa.org.in/" target="_blank" rel="noopener noreferrer">Central AWWA Portal</a></li>
+          <li><a href="https://sc.awwa.org.in/" target="_blank" rel="noopener noreferrer">Southern Command AWWA</a></li>
+          <li><a href="https://awwa.org.in/regional-awwa/ecawwa/index.html" target="_blank"
+              rel="noopener noreferrer">Eastern Command AWWA</a></li>
+          <li><a href="https://awwa.org.in/regional-awwa/wcawwa/index.html" target="_blank"
+              rel="noopener noreferrer">Western Command AWWA</a></li>
+          <li><a href="https://awwa.org.in/regional-awwa/ncawwa/index.html" target="_blank"
+              rel="noopener noreferrer">Northern Command AWWA</a></li>
+          <li><a href="https://awwa.org.in/regional-awwa/swcawwa/index.html" target="_blank"
+              rel="noopener noreferrer">South Western Command AWWA</a></li>
+          <li><a href="https://awwa.org.in/regional-awwa/artracawwa/home.html" target="_blank"
+              rel="noopener noreferrer">ARTRAC AWWA</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Support &amp; Connect</h5>
+        <ul>
+          <li><a href="ccawwa_events.html">Events Updates</a></li>
+          <li><a href="https://awwa.org.in/regional-awwa/ccawwa/asthacell.html" target="_blank"
+              rel="noopener noreferrer">Aastha Cell</a></li>
+          <li><a href="https://awwa.org.in/regional-awwa/ccawwa/doc/milhosp.pdf" target="_blank"
+              rel="noopener noreferrer">Military Hospital Helpline</a></li>
+          <li><a href="ccawwa_helpline.html">Contact &amp; Helpline Directory</a></li>
+        </ul>
+        <div class="footer-social" aria-label="Follow AWWA on Social Media">
+          <a href="https://www.instagram.com/official_awwa" target="_blank" rel="noopener noreferrer" class="instagram"
+            title="Instagram" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+          </a>
+          <a href="https://www.facebook.com/officialawwa" target="_blank" rel="noopener noreferrer" class="facebook"
+            title="Facebook" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/>
+            </svg>
+          </a>
+          <a href="https://twitter.com/OfficialAwwa" target="_blank" rel="noopener noreferrer" class="x-twitter"
+            title="X (Twitter)" aria-label="X Twitter">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+          </a>
+          <a href="https://www.youtube.com/@Official_AWWA" target="_blank" rel="noopener noreferrer" class="youtube"
+            title="YouTube" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+          </a>
+          <a href="https://whatsapp.com/channel/0029VaxVlCr5Ui2XjwklG52R" target="_blank" rel="noopener noreferrer"
+            class="whatsapp" title="WhatsApp Channel" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.95L0 24l6.31-1.65a11.9 11.9 0 0 0 5.75 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.84 9.84 0 0 1-1.52-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 0 1 2.89 7c0 5.45-4.44 9.87-9.89 9.87zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+            </svg>
+          </a>
+        </div>
+        <a href="https://play.google.com/store/apps/details?id=org.awwa.mobile&pcampaignid=web_share" target="_blank"
+          rel="noopener noreferrer" class="footer-play-btn" aria-label="Download AWWA App on Google Play">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#34a853" d="M4.2 2.5c-.43.23-.7.68-.7 1.18v16.64c0 .5.27.95.7 1.18L13.7 12 4.2 2.5Z" />
+            <path fill="#00a1f1" d="m15.1 10.6 2.2-2.2L6.4 2.2l8.7 8.4Z" />
+            <path fill="#ea4335" d="m15.1 13.4-8.7 8.4 10.9-6.2-2.2-2.2Z" />
+            <path fill="#fbbc05" d="m16.2 12 2.6-2.6 1.3.75c.92.53.92 1.87 0 2.4l-1.3.75L16.2 12Z" />
+          </svg>
+          <span class="footer-play-text">
+            <small>Get AWWA App on</small>
+            <strong>Google Play</strong>
+          </span>
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="visitor-counter" aria-label="Total Visitors Count">
+        <span class="visitor-label">Total Visitors</span>
+        <span class="visitor-digits" id="visitor-digits">
+          <span class="visitor-digit">2</span>
+          <span class="visitor-digit">3</span>
+          <span class="visitor-digit">4</span>
+          <span class="visitor-digit">2</span>
+        </span>
+      </div>
+      <span>&copy; 2026 Army Women's Welfare Association (Central Command). All Rights Reserved.</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var BASE_COUNT = 2342;
+      var STORAGE_KEY = "ccawwa_visitor_count";
+      var SESSION_KEY = "ccawwa_visitor_counted_global";
+      var container = document.getElementById("visitor-digits");
+
+      function renderVisitorCount(num) {
+        if (!container) return;
+        container.innerHTML = String(num)
+          .split("")
+          .map(function (ch) {
+            return '<span class="visitor-digit">' + ch + "</span>";
+          })
+          .join("");
+      }
+
+      function runLocalFallback() {
+        var count = BASE_COUNT;
+        try {
+          var stored = parseInt(localStorage.getItem(STORAGE_KEY), 10);
+          if (!isNaN(stored) && stored >= BASE_COUNT) count = stored;
+        } catch (e) {
+          count = BASE_COUNT;
+        }
+        renderVisitorCount(count);
+      }
+
+      if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+        var alreadyCounted = false;
+        try {
+          alreadyCounted = !!sessionStorage.getItem(SESSION_KEY);
+        } catch (e) {}
+
+        var apiUrl = alreadyCounted ? "/api/visitors?peek=1" : "/api/visitors";
+        fetch(apiUrl, { cache: "no-store" })
+          .then(function (r) {
+            if (!r.ok) throw new Error("API unavailable");
+            return r.json();
+          })
+          .then(function (data) {
+            if (data && typeof data.count === "number" && data.count >= BASE_COUNT) {
+              renderVisitorCount(data.count);
+              try {
+                sessionStorage.setItem(SESSION_KEY, "1");
+                localStorage.setItem(STORAGE_KEY, String(data.count));
+              } catch (e) {}
+            } else {
+              runLocalFallback();
+            }
+          })
+          .catch(function () {
+            runLocalFallback();
+          });
+      } else {
+        runLocalFallback();
+      }
+
+      /* Live Theme Switcher (Default: Royal Blue, Synced Across Pages) */
+      var THEME_KEY = "ccawwa_theme_v2";
+      var swatches = document.querySelectorAll(".theme-swatch");
+      function applyTheme(theme) {
+        if (!theme || ["default", "surya", "teal", "blue"].indexOf(theme) === -1) {
+          theme = "blue";
+        }
+        if (theme === "default") {
+          document.documentElement.removeAttribute("data-theme");
+        } else {
+          document.documentElement.setAttribute("data-theme", theme);
+        }
+        swatches.forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-theme-choice") === theme);
+        });
+        try {
+          localStorage.setItem(THEME_KEY, theme);
+        } catch (e) {}
+      }
+
+      try {
+        var savedTheme = localStorage.getItem(THEME_KEY);
+        applyTheme(savedTheme || "blue");
+      } catch (e) {
+        applyTheme("blue");
+      }
+
+      swatches.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyTheme(btn.getAttribute("data-theme-choice"));
+        });
+      });
+    })();
+  </script>
+</body>
+
+</html>
