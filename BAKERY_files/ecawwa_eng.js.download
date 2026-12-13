@@ -1,0 +1,13 @@
+$(document).ready(function() {
+var page_url= window.location.pathname;
+// alert(page_url.substring(27));
+var newurl=page_url.substring(27);
+document.getElementById("hinurl").href="awwahin/"+newurl;
+document.getElementById("engurl").href=newurl;
+
+
+
+
+
+
+});
