@@ -505,7 +505,7 @@
       display: grid;
       grid-template-columns: 430px 1fr;
       gap: 22px;
-      align-items: start;
+      align-items: stretch;
     }
 
     .vdetail-media-panel {
@@ -608,9 +608,11 @@
       border: 1.5px solid var(--border);
       border-top: 4px solid var(--accent);
       border-radius: 16px;
-      padding: 26px 28px 28px;
+      padding: 26px 28px 24px;
       box-shadow: 0 8px 24px rgba(var(--shadow-rgb), 0.08);
       min-width: 0;
+      display: flex;
+      flex-direction: column;
     }
 
     .vdetail-header {
@@ -711,6 +713,7 @@
     }
 
     .other-ventures-bar {
+      margin-top: auto;
       padding-top: 18px;
       border-top: 1.5px dashed var(--border);
     }
@@ -1393,7 +1396,7 @@
     <section class="vdetail-grid">
       <aside class="vdetail-media-panel">
         <div class="vdetail-photo-frame">
-          <img src="SAINIK ARAMGRAH_files/ssa.jpg" alt="SURYA SAINIK ARAMGRAH - Lucknow AWWA Venture">
+          <img src="Images/ventures_lucknow/ssa.jpg" alt="SURYA SAINIK ARAMGRAH - Lucknow AWWA Venture">
         </div>
         <div class="vdetail-caption-box">
           <span class="vdetail-badge">Est. 2007 • Transit & Medical Stay</span>
@@ -1422,6 +1425,8 @@
           <h4>Explore Other Lucknow Ventures</h4>
           <div class="venture-switch-pills">
             <a href="SURYANI.html" class="v-pill">Suryani</a>
+            <a href="SURYANI%20ALL%20SEASONS.html" class="v-pill">Veg Shop</a>
+            <a href="BAKERY.html" class="v-pill">Surya Bakery</a>
             <a href="WATER.html" class="v-pill">Surya Jal</a>
             <a href="TAAZA%20MASALA.html" class="v-pill">Taaza Masale</a>
             <a href="SAINIK%20ARAMGRAH.html" class="v-pill current">Surya Sainik Aramgrah</a>
