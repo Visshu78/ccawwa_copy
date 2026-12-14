@@ -675,6 +675,87 @@
       transform: translateY(-2px);
     }
 
+    /* In-Page Upcoming Events PDF Viewer */
+    .upcoming-viewer {
+      display: none;
+      margin-top: 26px;
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      border-top: 4px solid var(--primary-mid);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(var(--shadow-rgb), 0.12);
+    }
+
+    .upcoming-viewer.open {
+      display: block;
+    }
+
+    .viewer-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 20px;
+      background: var(--tint-bg);
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .viewer-topbar h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--primary);
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .viewer-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .viewer-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--primary);
+      transition: all 0.18s ease;
+    }
+
+    .viewer-btn:hover {
+      background: var(--tint-pill);
+      border-color: var(--accent);
+    }
+
+    .viewer-btn-close {
+      background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary-dark) 100%);
+      color: #fffdf9;
+      border-color: var(--accent);
+    }
+
+    .viewer-frame-wrap {
+      width: 100%;
+      height: 78vh;
+      min-height: 540px;
+      background: var(--surface-soft);
+    }
+
+    .viewer-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
     /* 5. FOOTER & VISITOR COUNTER */
     .footer {
       background: var(--footer-bg);
@@ -1223,9 +1304,7 @@
       <div class="nav-item"><a href="ccawwa_%20Regional%20Team.html">Organisation</a></div>
       <div class="nav-item"><a href="ccawwa_Committe.html">Committee</a></div>
       <div class="nav-item active"><a href="#">Events</a></div>
-      <div class="nav-item"><a
-          href="https://awwa.org.in/regional-awwa/ccawwa/doc/Regional%20AWWA%20Award%20of%20Excellenec%20and%20Appriciation%202026.pdf"
-          target="_blank" rel="noopener noreferrer">Awards 2026</a></div>
+      <div class="nav-item"><a href="regional_awards.html">Regional Award of Excellence</a></div>
       <div class="theme-switcher" role="group" aria-label="Choose Colour Theme">
         <span class="theme-switcher-label">Theme</span>
         <button type="button" class="theme-swatch swatch-marble active" data-theme-choice="marble" title="White Marble &amp; Royal Chocolate (Default)" aria-label="White Marble &amp; Royal Chocolate Theme"></button>
@@ -1286,8 +1365,7 @@
         <span class="event-badge">Schedule &amp; Notices</span>
         <h3>Upcoming Events</h3>
         <p>Explore scheduled Central Command AWWA meets, workshops, welfare drives, and upcoming community programmes.</p>
-        <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/coming_soon.pdf" target="_blank" rel="noopener noreferrer"
-          class="event-btn">View Upcoming Events &rarr;</a>
+        <button type="button" id="openUpcomingPdf" class="event-btn" style="cursor:pointer;">View Upcoming Events &darr;</button>
       </div>
 
       <!-- Past Events -->
@@ -1300,8 +1378,21 @@
         <span class="event-badge">Archives &amp; Highlights</span>
         <h3>Past Events</h3>
         <p>Browse archives, highlights, and milestones from past Central Command AWWA conferences, outreach visits, and celebrations.</p>
-        <a href="https://awwa.org.in/regional-awwa/ccawwa/past_events.html" target="_blank" rel="noopener noreferrer"
-          class="event-btn">Explore Past Events &rarr;</a>
+        <a href="past_events.html" class="event-btn">Explore Past Events &rarr;</a>
+      </div>
+    </section>
+
+    <!-- In-Page Upcoming Events PDF Viewer (100% Default Zoom) -->
+    <section class="upcoming-viewer" id="upcomingViewer" aria-live="polite">
+      <div class="viewer-topbar">
+        <h3>&#10022; Upcoming Events &amp; Lectures Schedule (FY 2026&ndash;27)</h3>
+        <div class="viewer-controls">
+          <a href="files/Events/List%20of%20Upcoming%20event%20lecture%20all%20fmns%20FY%202026-27.pdf" class="viewer-btn" download>&#11015; Download PDF</a>
+          <button type="button" id="closeUpcomingViewer" class="viewer-btn viewer-btn-close">&times; Close</button>
+        </div>
+      </div>
+      <div class="viewer-frame-wrap">
+        <iframe id="upcomingFrame" title="Upcoming Events Schedule FY 2026-27"></iframe>
       </div>
     </section>
 
@@ -1497,6 +1588,27 @@
           applyTheme(btn.getAttribute("data-theme-choice"));
         });
       });
+
+      /* In-Page Upcoming Events PDF Viewer (100% Default Zoom) */
+      var openUpcomingBtn = document.getElementById("openUpcomingPdf");
+      var upcomingViewer = document.getElementById("upcomingViewer");
+      var upcomingFrame = document.getElementById("upcomingFrame");
+      var closeUpcomingBtn = document.getElementById("closeUpcomingViewer");
+      var upcomingPdfUrl = "files/Events/List%20of%20Upcoming%20event%20lecture%20all%20fmns%20FY%202026-27.pdf";
+
+      if (openUpcomingBtn && upcomingViewer && upcomingFrame) {
+        openUpcomingBtn.addEventListener("click", function () {
+          upcomingFrame.setAttribute("src", upcomingPdfUrl + "#toolbar=1&navpanes=0&zoom=100");
+          upcomingViewer.classList.add("open");
+          upcomingViewer.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      }
+      if (closeUpcomingBtn && upcomingViewer && upcomingFrame) {
+        closeUpcomingBtn.addEventListener("click", function () {
+          upcomingViewer.classList.remove("open");
+          upcomingFrame.setAttribute("src", "");
+        });
+      }
     })();
   </script>
 </body>
