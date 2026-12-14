@@ -494,23 +494,23 @@
       }
     }
 
-    /* 4. PAST EVENTS CALENDAR LAYOUT */
-    .past-layout {
+    /* 4. REGIONAL AWARD OF EXCELLENCE IN-SITE PDF VIEWER */
+    .awards-layout {
       max-width: 100%;
       margin: 20px auto 38px;
       padding: 0 18px;
     }
 
-    .past-panel {
+    .awards-panel {
       background: linear-gradient(180deg, var(--surface) 0%, var(--surface-soft) 100%);
       border: 1.5px solid var(--border);
       border-top: 4px solid var(--accent);
       border-radius: 16px;
-      padding: 26px 28px 30px;
+      padding: 24px 26px 26px;
       box-shadow: 0 8px 24px rgba(var(--shadow-rgb), 0.08);
     }
 
-    .past-header {
+    .awards-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -522,28 +522,28 @@
       position: relative;
     }
 
-    .past-header::after {
+    .awards-header::after {
       content: "";
       position: absolute;
       left: 0;
       bottom: -2px;
-      width: 165px;
+      width: 170px;
       height: 3.5px;
       background: linear-gradient(90deg, var(--primary-mid) 0%, var(--accent) 100%);
       border-radius: 999px;
     }
 
-    .past-title-group h2 {
+    .awards-title-group h2 {
       font-family: Georgia, "Times New Roman", serif;
       color: var(--primary);
-      font-size: clamp(21px, 2vw, 27px);
+      font-size: clamp(20px, 2vw, 27px);
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.7px;
       margin-bottom: 4px;
     }
 
-    .past-title-group p {
+    .awards-title-group p {
       font-size: 13.5px;
       font-weight: 600;
       color: var(--text-muted);
@@ -553,6 +553,36 @@
       color: var(--accent);
       font-size: 16px;
       margin-right: 8px;
+    }
+
+    .awards-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-outline-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface);
+      color: var(--primary);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      box-shadow: 0 3px 10px rgba(var(--shadow-rgb), 0.08);
+      transition: all 0.22s ease;
+    }
+
+    .btn-outline-pill:hover {
+      background: var(--tint-pill);
+      border-color: var(--accent);
+      transform: translateY(-2px);
     }
 
     .back-button {
@@ -577,23 +607,64 @@
       transform: translateY(-2px);
     }
 
-    /* Filter & Search Toolbar */
-    .past-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 18px;
+    .awards-viewer-wrap {
+      width: 100%;
+      height: 80vh;
+      min-height: 580px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid var(--border-strong);
+      background: var(--surface-soft);
+      box-shadow: 0 8px 22px rgba(var(--shadow-rgb), 0.10);
     }
 
-    .zone-tabs {
+    .awards-viewer-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    .video-stage {
+      width: 100%;
+      background: #141216;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid var(--accent);
+      box-shadow: 0 10px 26px rgba(var(--shadow-rgb), 0.14);
+      display: none;
+    }
+
+    .video-stage video {
+      width: 100%;
+      max-height: 76vh;
+      display: block;
+    }
+
+    .circular-switch-bar {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1.5px dashed var(--border);
+    }
+
+    .circular-switch-bar h4 {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .circular-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
 
-    .zone-tab {
+    .c-pill {
+      display: inline-flex;
+      align-items: center;
       padding: 7px 14px;
       border-radius: 999px;
       font-size: 12px;
@@ -601,178 +672,28 @@
       color: var(--primary);
       background: var(--tint-bg);
       border: 1.5px solid var(--border-strong);
-      cursor: pointer;
       transition: all 0.18s ease;
     }
 
-    .zone-tab:hover,
-    .zone-tab.active {
+    .c-pill:hover,
+    .c-pill.active {
       background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary-dark) 100%);
       color: #fffdf9;
       border-color: var(--accent);
     }
 
-    .search-box {
-      position: relative;
-      min-width: 240px;
-      flex: 0 1 340px;
-    }
-
-    .search-box input {
-      width: 100%;
-      padding: 9px 15px 9px 36px;
-      border-radius: 999px;
-      border: 1.5px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--text-main);
-      font-size: 13px;
-      font-weight: 600;
-      outline: none;
-    }
-
-    .search-box input:focus {
-      border-color: var(--primary-mid);
-      box-shadow: 0 0 0 3px rgba(var(--shadow-rgb), 0.12);
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 13px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 13px;
-      color: var(--text-muted);
-      pointer-events: none;
-    }
-
-    /* Calendar Table */
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      border-radius: 13px;
-      border: 1.5px solid var(--border);
-      background: var(--surface);
-      box-shadow: 0 4px 14px rgba(var(--shadow-rgb), 0.05);
-    }
-
-    .events-table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 680px;
-    }
-
-    .events-table thead th {
-      background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary-dark) 100%);
-      color: #fffdf9;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 13px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      padding: 13px 16px;
-      text-align: left;
-      border-bottom: 3px solid var(--accent);
-    }
-
-    .events-table thead th:first-child {
-      width: 72px;
-      text-align: center;
-    }
-
-    .events-table thead th:nth-child(2) {
-      width: 170px;
-    }
-
-    .events-table thead th:nth-child(4) {
-      width: 210px;
-    }
-
-    .zone-banner-row td {
-      background: var(--tint-bg-2);
-      color: var(--primary);
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 14.5px;
-      font-weight: 700;
-      letter-spacing: 0.7px;
-      text-transform: uppercase;
-      padding: 11px 16px;
-      border-top: 2px solid var(--accent);
-      border-bottom: 1.5px solid var(--border-strong);
-    }
-
-    .event-row {
-      border-bottom: 1px solid var(--border-soft);
-      transition: background-color 0.16s ease;
-    }
-
-    .event-row:nth-child(even) {
-      background: var(--surface-soft);
-    }
-
-    .event-row:hover {
-      background: var(--tint-bg);
-    }
-
-    .event-row td {
-      padding: 11px 16px;
-      vertical-align: top;
-      font-size: 13.8px;
-      line-height: 1.55;
-      color: var(--text-main);
-    }
-
-    .event-row td:first-child {
-      text-align: center;
-    }
-
-    .sno-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 28px;
-      height: 26px;
-      padding: 0 6px;
-      border-radius: 999px;
-      background: var(--tint-pill);
-      border: 1px solid var(--border-strong);
-      color: var(--primary);
-      font-size: 11.5px;
-      font-weight: 800;
-    }
-
-    .date-cell {
-      font-weight: 700;
-      color: var(--primary);
-      white-space: normal;
-    }
-
-    .topic-cell {
-      font-weight: 600;
-      color: var(--text-main);
-    }
-
-    .resp-cell {
-      font-size: 12.8px;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    .no-results {
-      display: none;
-      text-align: center;
-      padding: 24px 16px;
-      color: var(--text-muted);
-      font-weight: 600;
-      font-size: 14px;
-    }
-
     @media (max-width: 640px) {
-      .past-layout {
+      .awards-layout {
         padding: 0 12px;
       }
 
-      .past-panel {
-        padding: 18px 14px 22px;
+      .awards-panel {
+        padding: 18px 14px 20px;
+      }
+
+      .awards-viewer-wrap {
+        height: 70vh;
+        min-height: 460px;
       }
     }
     /* 5. FOOTER & VISITOR COUNTER */
@@ -1179,6 +1100,63 @@
       }
     }
 
+    .video-stage {
+      width: 100%;
+      background: #141216;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid var(--accent);
+      box-shadow: 0 10px 26px rgba(var(--shadow-rgb), 0.14);
+      display: none;
+    }
+
+    .video-stage video {
+      width: 100%;
+      max-height: 76vh;
+      display: block;
+    }
+
+    .circular-switch-bar {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1.5px dashed var(--border);
+    }
+
+    .circular-switch-bar h4 {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .circular-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .c-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--tint-bg);
+      border: 1.5px solid var(--border-strong);
+      transition: all 0.18s ease;
+    }
+
+    .c-pill:hover,
+    .c-pill.active {
+      background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary-dark) 100%);
+      color: #fffdf9;
+      border-color: var(--accent);
+    }
+
     @media (max-width: 640px) {
       .header-inner {
         grid-template-columns: 1fr;
@@ -1341,7 +1319,7 @@
       <div class="nav-item"><a href="ccawwa__Key_Results.html">Key Result Areas</a></div>
       <div class="nav-item"><a href="ccawwa_%20Regional%20Team.html">Organisation</a></div>
       <div class="nav-item"><a href="ccawwa_Committe.html">Committee</a></div>
-      <div class="nav-item active"><a href="ccawwa_events.html">Events</a></div>
+      <div class="nav-item"><a href="ccawwa_events.html">Events</a></div>
       <div class="nav-item"><a href="regional_awards.html">Regional Award of Excellence</a></div>
       <div class="theme-switcher" role="group" aria-label="Choose Colour Theme">
         <span class="theme-switcher-label">Theme</span>
@@ -1384,129 +1362,31 @@
     </div>
   </div>
 
-  <!-- MAIN PAST EVENTS CALENDAR -->
-  <main class="past-layout">
-    <section class="past-panel">
-      <div class="past-header">
-        <div class="past-title-group">
-          <h2><span class="heading-ornament">&#10022;</span>AWWA Calendar &mdash; Past Events</h2>
-          <p>Archive of Central Command &amp; Zonal AWWA events, lectures, workshops, and outreach activities</p>
+  <!-- MAIN WHAT'S NEW VIEWER CONTENT -->
+  <main class="awards-layout">
+    <section class="awards-panel">
+      <div class="awards-header">
+        <div class="awards-title-group">
+          <h2><span class="heading-ornament">&#10022;</span><span id="wnTitle">What's New &amp; Circulars</span></h2>
+          <p id="wnDesc">Central Command AWWA Official Circulars &amp; Updates</p>
         </div>
-        <a href="ccawwa_events.html" class="back-button">&larr; Back to Events</a>
-      </div>
-
-      <div class="past-toolbar">
-        <div class="zone-tabs" id="zoneTabs">
-          <button type="button" class="zone-tab active" data-zone="all">All Zones (68)</button>
-          <button type="button" class="zone-tab" data-zone="z0">HQ CENTRAL COMMAND : LUCKNOW (24)</button>
-          <button type="button" class="zone-tab" data-zone="z1">HQ UB AREA : BAREILLY (10)</button>
-          <button type="button" class="zone-tab" data-zone="z2">HQ MB AREA: JABALPUR (5)</button>
-          <button type="button" class="zone-tab" data-zone="z3">HQ 14 INF DIV: DEHRADUN (3)</button>
-          <button type="button" class="zone-tab" data-zone="z4">HQ 50(I) PARA BDE: AGRA (2)</button>
-          <button type="button" class="zone-tab" data-zone="z5">HQ PURVA UP SUB AREA : MEERUT (3)</button>
-          <button type="button" class="zone-tab" data-zone="z6">HQ PURVA UP AND MP SUB AREA : PRAYAGRAJ (6)</button>
-          <button type="button" class="zone-tab" data-zone="z7">HQ 119 (I) INF BDE : PITHORAGARH (8)</button>
-          <button type="button" class="zone-tab" data-zone="z8">HQ 136 (I) INFANTRY BRIGADE : POOH (4)</button>
-          <button type="button" class="zone-tab" data-zone="z9">DEHRADUN STN (3)</button>
-        </div>
-        <div class="search-box">
-          <span class="search-icon" aria-hidden="true">&#128269;</span>
-          <input type="text" id="eventSearch" placeholder="Search event, date, or formation..." aria-label="Search Past Events">
+        <div class="awards-actions">
+          <a href="#" id="wnDownload" class="btn-outline-pill" download>&#11015; Download</a>
+          <a href="index.html" class="back-button">&larr; Back to Home</a>
         </div>
       </div>
 
-      <div class="table-wrap">
-        <table class="events-table" id="eventsTable">
-          <thead>
-            <tr>
-              <th>Ser No</th>
-              <th>Date</th>
-              <th>Topic / Event</th>
-              <th>Responsibility / Venue</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr class="zone-banner-row" data-zone="z0"><td colspan="4">&#10022; HQ CENTRAL COMMAND : LUCKNOW</td></tr>
-            <tr class="event-row" data-zone="z0"><td><span class="sno-badge">1</span></td><td class="date-cell">16 Oct 25</td><td class="topic-cell">Interaction of Regional President AWWA with Veer Naris/ Widows of Lucknow</td><td class="resp-cell">SSI</td></tr>
-            <tr class="event-row" data-zone="z0"><td><span class="sno-badge">2</span></td><td class="date-cell">17 Oct 25</td><td class="topic-cell">Diwali Celebration with FAFA Families</td><td class="resp-cell">FAFA Families Govt Accn, Lucknow</td></tr>
-            <tr class="event-row" data-zone="z0"><td><span class="sno-badge">3</span></td><td class="date-cell">13 Aug 25</td><td class="topic-cell">Lecture by Sister Swaranlata (Brahma Kumari) on ‘Harmony in relationship’</td><td class="resp-cell">HQ MUPSA/HQ 71 Mtn Bde</td></tr>
-            <tr class="event-row" data-zone="z0"><td><span class="sno-badge">4</span></td><td class="date-cell">14 Aug 25</td><td class="topic-cell">CCM</td><td class="resp-cell">Welfare Complex</td></tr>
-            <tr class="event-row" data-zone="z0"><td><span class="sno-badge">5</span></td><td class="date-cell">19 Aug 25</td><td class="topic-cell">Lecture on ‘Drone and its usage in Agriculture’</td><td class="resp-cell">Surya Auditorium</td></tr>
-            <tr class="event-row" data-zone="z0"><td><span class="sno-badge">6</span></td><td class="date-cell">23 Aug 25</td><td class="topic-cell">AWWA Day Celebration to be done at Fmn/Unit Level</td><td class="resp-cell">Fmn / Unit level</td></tr>
-            <tr class="event-row" data-zone="z0"><td><span class="sno-badge">7</span></td><td class="date-cell">25 Sep 25</td><td class="topic-cell">GARBH SANSKAR: The Art of parenting Dr Pushpa Pandey</td><td class="resp-cell">Surya Auditorium</td></tr>
-            <tr class="event-row" data-zone="z0"><td><span class="sno-badge">8</span></td><td class="date-cell">26 Sep 25</td><td class="topic-cell">Drone show for students of APSs lucknow Mr Milind Raj (Drone Men of India)</td><td class="resp-cell">Surya Auditorium</td></tr>
-            <tr class="event-row" data-zone="z0"><td><span class="sno-badge">9</span></td><td class="date-cell">02 MAR 2025</td><td class="topic-cell">PICNIC FOR LADIES AT UNIT LEVEL</td><td class="resp-cell">RESPECTIVE UNITS/FMNS</td></tr>
-            <tr class="event-row" data-zone="z0"><td><span class="sno-badge">10</span></td><td class="date-cell">03 MAR 2025</td><td class="topic-cell">VETERAN LADIES MEET</td><td class="resp-cell">SOI</td></tr>
-            <tr class="event-row" data-zone="z0"><td><span class="sno-badge">11</span></td><td class="date-cell">06 MAR 2025</td><td class="topic-cell">VISIT PRERNA CELL</td><td class="resp-cell">COMD HOSP, CC</td></tr>
-            <tr class="event-row" data-zone="z0"><td><span class="sno-badge">12</span></td><td class="date-cell">07 MAR 2025</td><td class="topic-cell">BLOOD DONATION CAMP FOR VOLUNTEER LADIES</td><td class="resp-cell">COMD HOSP, CC</td></tr>
-            <tr class="event-row" data-zone="z0"><td><span class="sno-badge">13</span></td><td class="date-cell">08 MAR 2025</td><td class="topic-cell">SCREENING OF MOVIE &quot;MARY KOM&quot;</td><td class="resp-cell">HQ 71 MTN BDE</td></tr>
-            <tr class="event-row" data-zone="z0"><td><span class="sno-badge">14</span></td><td class="date-cell">12 MAR 2025</td><td class="topic-cell">VISIT TO BS MARG, MANOJ PANDEY, RAB SS, RAB JCO &amp; RAB DD (JCOs/OR)<br>VISIT TO MGSF &amp; RAKSF (OFFICERS)</td><td class="resp-cell">STN HQ, MUPSA</td></tr>
-            <tr class="event-row" data-zone="z0"><td><span class="sno-badge">15</span></td><td class="date-cell">21 MAR 2025</td><td class="topic-cell">(i) TALK BY AN INSPIRATIONAL FIGURE (WOMEN)<br>(ii) KISSEY BAZZI<br>(iii) FELICITATION OF AWWA AWARD WINNERS</td><td class="resp-cell">SURYA AUDITORIUM</td></tr>
-            <tr class="event-row" data-zone="z0"><td><span class="sno-badge">16</span></td><td class="date-cell">22 MAR 2025</td><td class="topic-cell">INTERACTION WITH VEER NARIS/WIDOWS</td><td class="resp-cell">HQ MUPSA (VETERAN BR)</td></tr>
-            <tr class="event-row" data-zone="z0"><td><span class="sno-badge">17</span></td><td class="date-cell">Ist WEEK OF APR 25</td><td class="topic-cell">BD OF GOVERNORS BODY MEETING &amp; AWWA BI-ANNUAL CONF</td><td class="resp-cell">WELFARE COMPLEX</td></tr>
-            <tr class="event-row" data-zone="z0"><td><span class="sno-badge">18</span></td><td class="date-cell">01-07 APR 25</td><td class="topic-cell">WORLD HEALTH DAY</td><td class="resp-cell">RESPECTIVE UNITS/FMNS</td></tr>
-            <tr class="event-row" data-zone="z0"><td><span class="sno-badge">19</span></td><td class="date-cell">05 APR ONWARDS FOR THREE MONTHS</td><td class="topic-cell">ADV COURSE FOR SELF DEFENCE FOR GIRL CHILD</td><td class="resp-cell">HQ MUPSA/11 GRRC</td></tr>
-            <tr class="event-row" data-zone="z0"><td><span class="sno-badge">20</span></td><td class="date-cell">05 APR ONWARDS FOR THREE MONTHS</td><td class="topic-cell">BASIC COURSE FOR SELF DEFENCE FOR GIRLS &amp; BOYS</td><td class="resp-cell">HQ MUPSA/11 GRRC</td></tr>
-            <tr class="event-row" data-zone="z0"><td><span class="sno-badge">21</span></td><td class="date-cell">2nd WEEK OF APR 25</td><td class="topic-cell">LECTURE ON WATER CONSERVATION</td><td class="resp-cell">OL BRANCH/ HQ 71 MTN BDE</td></tr>
-            <tr class="event-row" data-zone="z0"><td><span class="sno-badge">22</span></td><td class="date-cell">2nd WEEK OF MAY ONWARDS</td><td class="topic-cell">SUMMER CAMP FOR CHILDREN</td><td class="resp-cell">HQ 71 MTN BDE</td></tr>
-            <tr class="event-row" data-zone="z0"><td><span class="sno-badge">23</span></td><td class="date-cell">21 JUN 25</td><td class="topic-cell">INTERNATIONAL YOGA DAY</td><td class="resp-cell">HQ 71 MTN BDE</td></tr>
-            <tr class="event-row" data-zone="z0"><td><span class="sno-badge">24</span></td><td class="date-cell">26 JUN 25</td><td class="topic-cell">LECTURE OF DRUG ABUSE ON THE OCCASION OF INTERNATIONAL DAY AGAINST DRUG ABUSE</td><td class="resp-cell">HQ 71 MTN BDE</td></tr>
-            <tr class="zone-banner-row" data-zone="z1"><td colspan="4">&#10022; HQ UB AREA : BAREILLY</td></tr>
-            <tr class="event-row" data-zone="z1"><td><span class="sno-badge">1</span></td><td class="date-cell">14 AUG 24/ 22 AUG 24</td><td class="topic-cell">LEC ON PREVENTION OF CANCER &amp; SCREENING FOR BREAST CANCER</td><td class="resp-cell">-</td></tr>
-            <tr class="event-row" data-zone="z1"><td><span class="sno-badge">2</span></td><td class="date-cell">17 AUG 24</td><td class="topic-cell">LEC ON BALANCED DIET &amp; LEC ON “PREVENTION FROM CYBER FRAUDS”</td><td class="resp-cell">-</td></tr>
-            <tr class="event-row" data-zone="z1"><td><span class="sno-badge">3</span></td><td class="date-cell">18 AUG 2024</td><td class="topic-cell">LEC ON “BENEFITS OF DSP ACCTS” AND “AFTER ME FOLDER”</td><td class="resp-cell">-</td></tr>
-            <tr class="event-row" data-zone="z1"><td><span class="sno-badge">4</span></td><td class="date-cell">19 Aug 24</td><td class="topic-cell">TREE PLANTATION</td><td class="resp-cell">-</td></tr>
-            <tr class="event-row" data-zone="z1"><td><span class="sno-badge">5</span></td><td class="date-cell">20 Aug 2024</td><td class="topic-cell">LEC ON MENTAL HEALTH</td><td class="resp-cell">-</td></tr>
-            <tr class="event-row" data-zone="z1"><td><span class="sno-badge">6</span></td><td class="date-cell">21 AUG 2024</td><td class="topic-cell">AWARENESS LEC ON FINANCIAL PLANNING/LEGAL RIGHTS</td><td class="resp-cell">-</td></tr>
-            <tr class="event-row" data-zone="z1"><td><span class="sno-badge">7</span></td><td class="date-cell">14 SEP 2024</td><td class="topic-cell">WORLD FIRST AID DAY: LECTURE “ROLE OF FIRST AID IN SAVING LIVES”</td><td class="resp-cell">-</td></tr>
-            <tr class="event-row" data-zone="z1"><td><span class="sno-badge">8</span></td><td class="date-cell">10 OCT 2024</td><td class="topic-cell">WORLD MENTAL HEALTH DAY: LECTURE “GOOD MENTAL HEALTH IS THE MOST PRECIOUS WEALTH”</td><td class="resp-cell">-</td></tr>
-            <tr class="event-row" data-zone="z1"><td><span class="sno-badge">9</span></td><td class="date-cell">16 Oct 2024</td><td class="topic-cell">WORLD FOOD DAY: LECTURE “MAGIC OF MILLETS”</td><td class="resp-cell">-</td></tr>
-            <tr class="event-row" data-zone="z1"><td><span class="sno-badge">10</span></td><td class="date-cell">OCT 2024</td><td class="topic-cell">ENTREPRENEURS WORKSHOP WITH DR ARCHANA BHATNAGAR PRESIDENT MADHYA PRADESH ASSOCIATION OF WOMEN ENTREPRENEURS (MAWE) AND TEAM</td><td class="resp-cell">-</td></tr>
-            <tr class="zone-banner-row" data-zone="z2"><td colspan="4">&#10022; HQ MB AREA: JABALPUR</td></tr>
-            <tr class="event-row" data-zone="z2"><td><span class="sno-badge">1</span></td><td class="date-cell">20 AUG 2024</td><td class="topic-cell">CENTRAL LEC ON TECH ABSORPTION WRT MODERN BAKING TECH &amp; PREVENTION OF FIN FRAUDS</td><td class="resp-cell">-</td></tr>
-            <tr class="event-row" data-zone="z2"><td><span class="sno-badge">2</span></td><td class="date-cell">SEP 2024</td><td class="topic-cell">PLANNING NEW COURSES FOR ASTC AND VTC</td><td class="resp-cell">-</td></tr>
-            <tr class="event-row" data-zone="z2"><td><span class="sno-badge">3</span></td><td class="date-cell">SEP 2024</td><td class="topic-cell">CAREER COUNSELLING FOR APS SCHOOL CHILDREN BY THE RENOWNED AGENCY ‘ENERGETICS CONSULTING’</td><td class="resp-cell">-</td></tr>
-            <tr class="event-row" data-zone="z2"><td><span class="sno-badge">4</span></td><td class="date-cell">SEP 2024</td><td class="topic-cell">SPECIAL COACHING FOR APS SCHOOL CHILDREN FOR ARMY AND MILITARY SCHOOLS ENTRANCE EXAMS</td><td class="resp-cell">-</td></tr>
-            <tr class="event-row" data-zone="z2"><td><span class="sno-badge">5</span></td><td class="date-cell">OCT 2024</td><td class="topic-cell">ENTREPRENEURS WORKSHOP WITH DR ARCHANA BHATNAGAR PRESIDENT MADHYA PRADESH ASSOCIATION OF WOMEN ENTREPRENEURS (MAWE) AND TEAM</td><td class="resp-cell">-</td></tr>
-            <tr class="zone-banner-row" data-zone="z3"><td colspan="4">&#10022; HQ 14 INF DIV: DEHRADUN</td></tr>
-            <tr class="event-row" data-zone="z3"><td><span class="sno-badge">1</span></td><td class="date-cell">16 AUG 24</td><td class="topic-cell">LEC ON &#39;ONLINE BANKING &amp; USAGE OF DEBIT &amp; CREDIT CARDS&#39;</td><td class="resp-cell">-</td></tr>
-            <tr class="event-row" data-zone="z3"><td><span class="sno-badge">2</span></td><td class="date-cell">17 AUG 24</td><td class="topic-cell">INTERACTIVE SESSION FOR PARENTS &amp; CHILDREN OF ASHA SCHOOL TO SENSITISE THEM OF VARIOUS ISSUES CONCERNING THE DISABILITIES OF CHILDREN OF ASHA SCHOOL &amp; AWARENESS LEC ON ENTITLEMENT, BENEFITS AND EDN</td><td class="resp-cell">-</td></tr>
-            <tr class="event-row" data-zone="z3"><td><span class="sno-badge">3</span></td><td class="date-cell">20 AUG 24</td><td class="topic-cell">AWARENESS LEC ON &#39;HEALTH WEARABLES&#39;</td><td class="resp-cell">-</td></tr>
-            <tr class="zone-banner-row" data-zone="z4"><td colspan="4">&#10022; HQ 50(I) PARA BDE: AGRA</td></tr>
-            <tr class="event-row" data-zone="z4"><td><span class="sno-badge">1</span></td><td class="date-cell">01 Aug - 15 AUG 24</td><td class="topic-cell">MED CHECKUP</td><td class="resp-cell">-</td></tr>
-            <tr class="event-row" data-zone="z4"><td><span class="sno-badge">2</span></td><td class="date-cell">24 AUG 24</td><td class="topic-cell">LEC ON TECH /DIGITAL LITERACY</td><td class="resp-cell">-</td></tr>
-            <tr class="zone-banner-row" data-zone="z5"><td colspan="4">&#10022; HQ PURVA UP SUB AREA : MEERUT</td></tr>
-            <tr class="event-row" data-zone="z5"><td><span class="sno-badge">1</span></td><td class="date-cell">13 Aug 24</td><td class="topic-cell">MEDICAL CAMP INCL LAB CHECK-UPS, DENTAL &amp; EYE CAMP</td><td class="resp-cell">-</td></tr>
-            <tr class="event-row" data-zone="z5"><td><span class="sno-badge">2</span></td><td class="date-cell">SEP 2024</td><td class="topic-cell">BAKING DEMO / WORKSHOP TALK ON FINANCIAL PLANNING</td><td class="resp-cell">-</td></tr>
-            <tr class="event-row" data-zone="z5"><td><span class="sno-badge">3</span></td><td class="date-cell">OCT 2024</td><td class="topic-cell">TALK ON EMPHASIZING ENVIRONMENT SUSTAINABILITY, ACTIVITY ON FESTIVALS</td><td class="resp-cell">-</td></tr>
-            <tr class="zone-banner-row" data-zone="z6"><td colspan="4">&#10022; HQ PURVA UP AND MP SUB AREA : PRAYAGRAJ</td></tr>
-            <tr class="event-row" data-zone="z6"><td><span class="sno-badge">1</span></td><td class="date-cell">17 AUG 21 AUG 24</td><td class="topic-cell">MED CAMP</td><td class="resp-cell">-</td></tr>
-            <tr class="event-row" data-zone="z6"><td><span class="sno-badge">2</span></td><td class="date-cell">18 AUG 24</td><td class="topic-cell">WALKATHON</td><td class="resp-cell">-</td></tr>
-            <tr class="event-row" data-zone="z6"><td><span class="sno-badge">3</span></td><td class="date-cell">21 AUG 24</td><td class="topic-cell">TREE PLANTATION</td><td class="resp-cell">-</td></tr>
-            <tr class="event-row" data-zone="z6"><td><span class="sno-badge">4</span></td><td class="date-cell">SEP 24</td><td class="topic-cell">BAKING DEMO/ WORKSHOP</td><td class="resp-cell">-</td></tr>
-            <tr class="event-row" data-zone="z6"><td><span class="sno-badge">5</span></td><td class="date-cell">SEP 24</td><td class="topic-cell">TALK ON FINANCIAL PLANNING</td><td class="resp-cell">-</td></tr>
-            <tr class="event-row" data-zone="z6"><td><span class="sno-badge">6</span></td><td class="date-cell">OCT 24</td><td class="topic-cell">TALK ON EMPHASIZING ENVIRONMENT SUSTAINABILITY</td><td class="resp-cell">-</td></tr>
-            <tr class="zone-banner-row" data-zone="z7"><td colspan="4">&#10022; HQ 119 (I) INF BDE : PITHORAGARH</td></tr>
-            <tr class="event-row" data-zone="z7"><td><span class="sno-badge">1</span></td><td class="date-cell">21 AUG 2024</td><td class="topic-cell">CARNIVAL (DISPLAY OF WELFARE ITEMS FOR SALE)</td><td class="resp-cell">-</td></tr>
-            <tr class="event-row" data-zone="z7"><td><span class="sno-badge">2</span></td><td class="date-cell">23 AUG 2024</td><td class="topic-cell">SHORT SKITS BY FAMILIES – ON TECHNOLOGY ABSORPTION</td><td class="resp-cell">-</td></tr>
-            <tr class="event-row" data-zone="z7"><td><span class="sno-badge">3</span></td><td class="date-cell">19 AUG - 22 Aug 24</td><td class="topic-cell">MEDICAL CAMP</td><td class="resp-cell">-</td></tr>
-            <tr class="event-row" data-zone="z7"><td><span class="sno-badge">4</span></td><td class="date-cell">SEP 2024</td><td class="topic-cell">AWARENESS OF ORGAN DONATION AND ITS IMPORTANCE</td><td class="resp-cell">-</td></tr>
-            <tr class="event-row" data-zone="z7"><td><span class="sno-badge">5</span></td><td class="date-cell">SEP 2024</td><td class="topic-cell">DUET DANCE COMPETITION (MOTHER &amp; CHILD)</td><td class="resp-cell">-</td></tr>
-            <tr class="event-row" data-zone="z7"><td><span class="sno-badge">6</span></td><td class="date-cell">OCT 2024</td><td class="topic-cell">TALK ON EFFECTIVE PARENTING (HANDLING TEENS)</td><td class="resp-cell">-</td></tr>
-            <tr class="event-row" data-zone="z7"><td><span class="sno-badge">7</span></td><td class="date-cell">OCT 2024</td><td class="topic-cell">GIFT WRAPPING COMPETITION</td><td class="resp-cell">-</td></tr>
-            <tr class="event-row" data-zone="z7"><td><span class="sno-badge">8</span></td><td class="date-cell">OCT 2024</td><td class="topic-cell">DIWALI MELA</td><td class="resp-cell">-</td></tr>
-            <tr class="zone-banner-row" data-zone="z8"><td colspan="4">&#10022; HQ 136 (I) INFANTRY BRIGADE : POOH</td></tr>
-            <tr class="event-row" data-zone="z8"><td><span class="sno-badge">1</span></td><td class="date-cell">12 AUG 2024</td><td class="topic-cell">MEDICAL/DENTAL CHECKUP</td><td class="resp-cell">-</td></tr>
-            <tr class="event-row" data-zone="z8"><td><span class="sno-badge">2</span></td><td class="date-cell">17 AUG 2024</td><td class="topic-cell">LEC ON ONLINE BANKING OPERATION AND BENEFITS OF DSP ACCT &amp; PREVENTION OF CYBER FRAUD</td><td class="resp-cell">-</td></tr>
-            <tr class="event-row" data-zone="z8"><td><span class="sno-badge">3</span></td><td class="date-cell">SEP 2024</td><td class="topic-cell">USP AND SECRETS OF STARTUPS</td><td class="resp-cell">-</td></tr>
-            <tr class="event-row" data-zone="z8"><td><span class="sno-badge">4</span></td><td class="date-cell">OCT 2024</td><td class="topic-cell">IMPORTANCE OF READING/ DEVELOPING SKILL SETS IN LIFE</td><td class="resp-cell">-</td></tr>
-            <tr class="zone-banner-row" data-zone="z9"><td colspan="4">&#10022; DEHRADUN STN</td></tr>
-            <tr class="event-row" data-zone="z9"><td><span class="sno-badge">1</span></td><td class="date-cell">16 Aug 24</td><td class="topic-cell">Lec on &#39;Online Banking &amp; Usage of Debit &amp; Credit Cards&#39;.</td><td class="resp-cell"></td></tr>
-            <tr class="event-row" data-zone="z9"><td><span class="sno-badge">1</span></td><td class="date-cell">01 to 15 Aug 24</td><td class="topic-cell">Med Checkup</td><td class="resp-cell"></td></tr>
-            <tr class="event-row" data-zone="z9"><td><span class="sno-badge">1</span></td><td class="date-cell">17 to 21 Aug 24</td><td class="topic-cell">Med Camp</td><td class="resp-cell"></td></tr>
-          </tbody>
-        </table>
-        <div class="no-results" id="noEventsFound">No matching past events found. Try another keyword or zone.</div>
+      <div class="awards-viewer-wrap" id="wnPdfWrap">
+        <iframe id="wnPdfFrame" title="AWWA Circular Document"></iframe>
+      </div>
+
+      <div class="video-stage" id="wnVideoWrap">
+        <video id="wnVideo" controls playsinline></video>
+      </div>
+
+      <div class="circular-switch-bar">
+        <h4>Browse All Circulars &amp; Notices</h4>
+        <div class="circular-pills" id="wnPills"></div>
       </div>
     </section>
   </main>
@@ -1697,51 +1577,47 @@
         });
       });
 
-      /* Zone Filter & Live Search for Past Events Calendar */
-      var activeZone = "all";
-      var zoneTabs = document.querySelectorAll(".zone-tab");
-      var searchInput = document.getElementById("eventSearch");
-      var eventRows = Array.prototype.slice.call(document.querySelectorAll(".event-row"));
-      var bannerRows = Array.prototype.slice.call(document.querySelectorAll(".zone-banner-row"));
-      var noEvents = document.getElementById("noEventsFound");
+      /* What's New In-Site Viewer */
+      var WN_DOCS = {"up-neet-ug":{"title":"Wards of Ex-Servicemen Seats in UP Medical Colleges (UP NEET-UG)","desc":"Seat matrix \u0026 admission details for Uttar Pradesh medical colleges.","type":"pdf","src":"files/WhatsNew/up_neet_ug_seats.pdf"},"aakash-scholarship":{"title":"Scholarship for Army Personnel and their Families by AAKASH Education Services Ltd","desc":"Scholarship scheme details for wards \u0026 families of Army personnel.","type":"pdf","src":"files/WhatsNew/aakash_scholarship.pdf"},"summerfield-school":{"title":"Concession in Fees \u0026 Seat Reservation by Summerfield School, Dehradun","desc":"For wards of serving \u0026 retired Army personnel including battle casualties.","type":"pdf","src":"files/WhatsNew/summerfield_school.pdf"},"financial-assistance":{"title":"Revision of Financial Assistance Amount","desc":"Updated guidelines \u0026 revised financial assistance circular.","type":"pdf","src":"files/WhatsNew/financial_assistance.pdf"},"andhra-university":{"title":"Andhra University Online Courses Information","desc":"Online degree \u0026 certification course details for Army families.","type":"pdf","src":"files/WhatsNew/andhra_university.pdf"},"hdfc-vacancies":{"title":"Vacancies for Widows\u0027 Wards and Dependents in HDFC","desc":"Placement opportunity \u0026 eligibility details for widows\u0027 wards and dependents.","type":"pdf","src":"files/WhatsNew/hdfc_vacancies.pdf"},"lawrence-school":{"title":"Concession in Fees for Wards of Serving and Retd Army Personnel","desc":"Lawrence School, Lovedale, Ootacamund, The Nilgiris, Tamil Nadu.","type":"pdf","src":"files/WhatsNew/lawrence_school.pdf"},"iitm-pravartak":{"title":"Finishing School Programme by IITM Pravartak","desc":"Skill \u0026 career readiness programme for wards of Army personnel.","type":"pdf","src":"files/WhatsNew/iitm_pravartak.pdf"},"garbh-sanskar":{"title":"GARBH SANSKAR (गर्भ संस्कार)","desc":"Health, wellness \u0026 maternity awareness video initiative.","type":"video","src":"files/WhatsNew/garbh_sanskar.mp4"},"rkgit-concession":{"title":"Concession in Tuition Fees by Raj Kumar Goel Institute of Technology","desc":"Tuition fee concession circular for wards of Defence personnel.","type":"pdf","src":"files/WhatsNew/rkgit_concession.pdf"}};
+      var keys = Object.keys(WN_DOCS);
+      var params = new URLSearchParams(window.location.search);
+      var slug = params.get("doc") || keys[0];
+      var item = WN_DOCS[slug] || WN_DOCS[keys[0]];
 
-      function filterEvents() {
-        var q = searchInput ? searchInput.value.trim().toLowerCase() : "";
-        var visibleByZone = {};
-        var totalVisible = 0;
+      var titleEl = document.getElementById("wnTitle");
+      var descEl = document.getElementById("wnDesc");
+      var dlEl = document.getElementById("wnDownload");
+      var pdfWrap = document.getElementById("wnPdfWrap");
+      var pdfFrame = document.getElementById("wnPdfFrame");
+      var vidWrap = document.getElementById("wnVideoWrap");
+      var vidEl = document.getElementById("wnVideo");
+      var pillsEl = document.getElementById("wnPills");
 
-        eventRows.forEach(function (row) {
-          var z = row.getAttribute("data-zone");
-          var matchZone = (activeZone === "all" || z === activeZone);
-          var matchQuery = (!q || row.textContent.toLowerCase().indexOf(q) !== -1);
-          var show = matchZone && matchQuery;
-          row.style.display = show ? "" : "none";
-          if (show) {
-            totalVisible++;
-            visibleByZone[z] = (visibleByZone[z] || 0) + 1;
-          }
-        });
+      if (item) {
+        document.title = "CC AWWA | " + item.title;
+        if (titleEl) titleEl.textContent = item.title;
+        if (descEl) descEl.textContent = item.desc;
+        if (dlEl) dlEl.setAttribute("href", item.src);
 
-        bannerRows.forEach(function (b) {
-          var z = b.getAttribute("data-zone");
-          b.style.display = (visibleByZone[z] > 0) ? "" : "none";
-        });
-
-        if (noEvents) {
-          noEvents.style.display = totalVisible === 0 ? "block" : "none";
+        if (item.type === "video") {
+          if (pdfWrap) pdfWrap.style.display = "none";
+          if (vidWrap) vidWrap.style.display = "block";
+          if (vidEl) vidEl.setAttribute("src", item.src);
+        } else {
+          if (vidWrap) vidWrap.style.display = "none";
+          if (pdfWrap) pdfWrap.style.display = "block";
+          if (pdfFrame) pdfFrame.setAttribute("src", item.src + "#toolbar=1&navpanes=0&zoom=100");
         }
       }
 
-      zoneTabs.forEach(function (tab) {
-        tab.addEventListener("click", function () {
-          activeZone = tab.getAttribute("data-zone");
-          zoneTabs.forEach(function (t) { t.classList.toggle("active", t === tab); });
-          filterEvents();
+      if (pillsEl) {
+        keys.forEach(function (k) {
+          var a = document.createElement("a");
+          a.href = "whatsnew.html?doc=" + k;
+          a.className = "c-pill" + (k === slug ? " active" : "");
+          a.textContent = WN_DOCS[k].title;
+          pillsEl.appendChild(a);
         });
-      });
-
-      if (searchInput) {
-        searchInput.addEventListener("input", filterEvents);
       }
     })();
   </script>

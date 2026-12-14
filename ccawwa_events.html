@@ -1378,16 +1378,16 @@
         <span class="event-badge">Archives &amp; Highlights</span>
         <h3>Past Events</h3>
         <p>Browse archives, highlights, and milestones from past Central Command AWWA conferences, outreach visits, and celebrations.</p>
-        <a href="past_events.html" class="event-btn">Explore Past Events &rarr;</a>
+        <button type="button" id="openPastPdf" class="event-btn" style="cursor:pointer;">Explore Past Events &darr;</button>
       </div>
     </section>
 
     <!-- In-Page Upcoming Events PDF Viewer (100% Default Zoom) -->
     <section class="upcoming-viewer" id="upcomingViewer" aria-live="polite">
       <div class="viewer-topbar">
-        <h3>&#10022; Upcoming Events &amp; Lectures Schedule (FY 2026&ndash;27)</h3>
+        <h3 id="eventViewerTitle">&#10022; Upcoming Events &amp; Lectures Schedule (FY 2026&ndash;27)</h3>
         <div class="viewer-controls">
-          <a href="files/Events/List%20of%20Upcoming%20event%20lecture%20all%20fmns%20FY%202026-27.pdf" class="viewer-btn" download>&#11015; Download PDF</a>
+          <a href="files/Events/List%20of%20Upcoming%20event%20lecture%20all%20fmns%20FY%202026-27.pdf" id="eventViewerDownload" class="viewer-btn" download>&#11015; Download PDF</a>
           <button type="button" id="closeUpcomingViewer" class="viewer-btn viewer-btn-close">&times; Close</button>
         </div>
       </div>
@@ -1589,18 +1589,35 @@
         });
       });
 
-      /* In-Page Upcoming Events PDF Viewer (100% Default Zoom) */
+      /* In-Page Events PDF Viewer (Upcoming & Past Events, 100% Default Zoom) */
       var openUpcomingBtn = document.getElementById("openUpcomingPdf");
+      var openPastBtn = document.getElementById("openPastPdf");
       var upcomingViewer = document.getElementById("upcomingViewer");
       var upcomingFrame = document.getElementById("upcomingFrame");
       var closeUpcomingBtn = document.getElementById("closeUpcomingViewer");
-      var upcomingPdfUrl = "files/Events/List%20of%20Upcoming%20event%20lecture%20all%20fmns%20FY%202026-27.pdf";
+      var viewerTitle = document.getElementById("eventViewerTitle");
+      var viewerDownload = document.getElementById("eventViewerDownload");
 
-      if (openUpcomingBtn && upcomingViewer && upcomingFrame) {
+      var upcomingPdfUrl = "files/Events/List%20of%20Upcoming%20event%20lecture%20all%20fmns%20FY%202026-27.pdf";
+      var pastPdfUrl = "files/Events/List%20of%20Past%20Events.pdf";
+
+      function openEventsPdf(url, title) {
+        if (!upcomingViewer || !upcomingFrame) return;
+        if (viewerTitle) viewerTitle.innerHTML = "&#10022; " + title;
+        if (viewerDownload) viewerDownload.setAttribute("href", url);
+        upcomingFrame.setAttribute("src", url + "#toolbar=1&navpanes=0&zoom=100");
+        upcomingViewer.classList.add("open");
+        upcomingViewer.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      if (openUpcomingBtn) {
         openUpcomingBtn.addEventListener("click", function () {
-          upcomingFrame.setAttribute("src", upcomingPdfUrl + "#toolbar=1&navpanes=0&zoom=100");
-          upcomingViewer.classList.add("open");
-          upcomingViewer.scrollIntoView({ behavior: "smooth", block: "start" });
+          openEventsPdf(upcomingPdfUrl, "Upcoming Events &amp; Lectures Schedule (FY 2026&ndash;27)");
+        });
+      }
+      if (openPastBtn) {
+        openPastBtn.addEventListener("click", function () {
+          openEventsPdf(pastPdfUrl, "List of Past Events &mdash; Central Command AWWA");
         });
       }
       if (closeUpcomingBtn && upcomingViewer && upcomingFrame) {

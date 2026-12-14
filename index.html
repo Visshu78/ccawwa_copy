@@ -1254,7 +1254,7 @@
       display: flex;
       flex-direction: column;
       will-change: transform;
-      animation: whatsNewScroll 18s linear infinite;
+      animation: whatsNewScroll 58s linear infinite;
     }
 
     .whatsnew-viewport:hover .whatsnew-track,
@@ -1265,6 +1265,49 @@
     .whatsnew-group {
       display: flex;
       flex-direction: column;
+    }
+
+    .whatsnew-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--primary);
+      background: var(--tint-pill);
+      border: 1.5px solid var(--border-strong);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .whatsnew-toggle-btn:hover,
+    .whatsnew-toggle-btn.active {
+      background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary-dark) 100%);
+      color: #fffdf9;
+      border-color: var(--accent);
+    }
+
+    .whatsnew-viewport.list-mode {
+      height: 360px;
+      overflow-y: auto;
+      padding-right: 6px;
+      -webkit-mask-image: none;
+      mask-image: none;
+      scrollbar-width: thin;
+    }
+
+    .whatsnew-viewport.list-mode .whatsnew-track {
+      animation: none;
+      transform: none;
+    }
+
+    .whatsnew-viewport.list-mode .whatsnew-group[aria-hidden="true"] {
+      display: none;
     }
 
     .whatsnew-group .circular-item:last-of-type {
@@ -2839,100 +2882,249 @@
       <div class="content-panel">
         <h3 class="section-heading">
           <span><span class="heading-ornament">&#10022;</span>What's New &amp; Circulars</span>
+          <button type="button" id="whatsNewToggle" class="whatsnew-toggle-btn" aria-expanded="false">View All List (17)</button>
         </h3>
-        <div class="whatsnew-viewport">
+        <div class="whatsnew-viewport" id="whatsNewViewport">
           <div class="whatsnew-track">
             <div class="whatsnew-group">
               <div class="circular-item">
-                <div class="badge-tag badge-new">NEW<br>PDF</div>
+                <div class="badge-tag badge-new">NEW<br>AWARD</div>
                 <div class="circular-text">
-                  <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/whatsnew/REVISION%20OF%20FINANCIAL%20ASSISTANCE%20AMOUNT.pdf"
-                    target="_blank" rel="noopener noreferrer">Revision of Financial Assistance Amount</a>
-                  <p>Updated guidelines &amp; revised financial assistance circular.</p>
+                  <a href="regional_awards.html">Regional Award of Excellence &mdash; AWWA Day Celebration</a>
+                  <p>View the Regional AWWA Award of Excellence circular inside the portal.</p>
+                </div>
+              </div>
+              <div class="circular-item">
+                <div class="badge-tag badge-new">NEW<br>EVENTS</div>
+                <div class="circular-text">
+                  <a href="ccawwa_events.html">Upcoming Events &amp; Lectures Schedule (FY 2026&ndash;27)</a>
+                  <p>Explore upcoming lectures, meets &amp; past events calendar across Central Command.</p>
+                </div>
+              </div>
+              <div class="circular-item">
+                <div class="badge-tag badge-new">NEW<br>HONOUR</div>
+                <div class="circular-text">
+                  <a href="achievers.html">AWWA Achievers &mdash; Vijay Diwas 2026</a>
+                  <p>Celebrating Central Command AWWA Achievers for Vijay Diwas 2026.</p>
+                </div>
+              </div>
+              <div class="circular-item">
+                <div class="badge-tag badge-new">NEW<br>TEAM</div>
+                <div class="circular-text">
+                  <a href="ccawwa_Committe.html">AWWA Executive Committee (20 Chairpersons &amp; Functionaries)</a>
+                  <p>Updated Central Command Executive Committee members &amp; project portfolios.</p>
+                </div>
+              </div>
+              <div class="circular-item">
+                <div class="badge-tag badge-new">NEW<br>GALLERY</div>
+                <div class="circular-text">
+                  <a href="PHOTO%20GALLERY.html">Photo Gallery &mdash; Visits, Schools, Seminars &amp; Misc (16 Albums)</a>
+                  <p>Browse all 16 photo albums with fullscreen lightbox viewer.</p>
+                </div>
+              </div>
+              <div class="circular-item">
+                <div class="badge-tag badge-new">NEW<br>ASHA</div>
+                <div class="circular-text">
+                  <a href="asha.html">Asha Schools &amp; Early Intervention Centres (EIC)</a>
+                  <p>Updated profiles, facilities, activities &amp; products for all 6 Asha Schools and 3 EICs.</p>
                 </div>
               </div>
               <div class="circular-item">
                 <div class="badge-tag badge-new">NEW<br>PDF</div>
                 <div class="circular-text">
-                  <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/whatsnew/SCHOLARSHIP%20FOR%20ARMY%20PERSONNEL%20AND%20THEIR%20FAMILIES%20BY%20AAKASH%20EDUCATION%20SERVICES%20LTD.pdf"
-                    target="_blank" rel="noopener noreferrer">Scholarship for Army Personnel and their Families by
-                    AAKASH
-                    Education Services Ltd</a>
-                  <p>Scholarship scheme details for wards &amp; families of Army personnel.</p>
+                  <a href="whatsnew.html?doc=financial-assistance">Revision of Financial Assistance Amount</a>
+                  <p>Updated guidelines & revised financial assistance circular.</p>
+                </div>
+              </div>
+              <div class="circular-item">
+                <div class="badge-tag badge-new">NEW<br>PDF</div>
+                <div class="circular-text">
+                  <a href="whatsnew.html?doc=aakash-scholarship">Scholarship for Army Personnel and their Families by AAKASH Education Services Ltd</a>
+                  <p>Scholarship scheme details for wards & families of Army personnel.</p>
+                </div>
+              </div>
+              <div class="circular-item">
+                <div class="badge-tag badge-new">NEW<br>PDF</div>
+                <div class="circular-text">
+                  <a href="whatsnew.html?doc=up-neet-ug">Wards of Ex-Servicemen Seats in UP Medical Colleges (UP NEET-UG)</a>
+                  <p>Seat matrix & admission details for Uttar Pradesh medical colleges.</p>
                 </div>
               </div>
               <div class="circular-item">
                 <div class="badge-tag badge-new">NEW<br>VIDEO</div>
                 <div class="circular-text">
-                  <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/whatsnew/GARBHSANSKAR.mp4" target="_blank"
-                    rel="noopener noreferrer">GARBH
-                    SANSKAR (गर्भ संस्कार)</a>
-                  <p>Health, wellness &amp; maternity awareness video initiative.</p>
+                  <a href="whatsnew.html?doc=garbh-sanskar">GARBH SANSKAR (गर्भ संस्कार)</a>
+                  <p>Health, wellness & maternity awareness video initiative.</p>
                 </div>
               </div>
               <div class="circular-item">
                 <div class="badge-tag badge-new">NEW<br>PDF</div>
                 <div class="circular-text">
-                  <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/whatsnew/Vacancies%20for%20Widows.pdf"
-                    target="_blank" rel="noopener noreferrer">Vacancies for Widows' Wards and Dependents in HDFC</a>
-                  <p>Placement opportunity &amp; eligibility details for widows' wards and dependents.</p>
+                  <a href="whatsnew.html?doc=hdfc-vacancies">Vacancies for Widows' Wards and Dependents in HDFC</a>
+                  <p>Placement opportunity & eligibility details for widows' wards and dependents.</p>
                 </div>
               </div>
               <div class="circular-item">
                 <div class="badge-tag badge-new">NEW<br>PDF</div>
                 <div class="circular-text">
-                  <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/whatsnew/CONCESSION%20IN%20FEES%20FOR%20WARDS%20OF%20SERVING%20AND%20RETD%20ARMY%20PERSONNEL%20BY%20LAWRENCE%20SCHOOL,%20LOVEDALE,%20OOTACAMUND,%20THE%20NILGIRIS,%20TAMILNADU.pdf"
-                    target="_blank" rel="noopener noreferrer">Concession in Fees for Wards of Serving and Retd Army
-                    Personnel</a>
+                  <a href="whatsnew.html?doc=lawrence-school">Concession in Fees for Wards of Serving and Retd Army Personnel</a>
                   <p>Lawrence School, Lovedale, Ootacamund, The Nilgiris, Tamil Nadu.</p>
+                </div>
+              </div>
+              <div class="circular-item">
+                <div class="badge-tag badge-new">NEW<br>PDF</div>
+                <div class="circular-text">
+                  <a href="whatsnew.html?doc=rkgit-concession">Concession in Tuition Fees by Raj Kumar Goel Institute of Technology</a>
+                  <p>Tuition fee concession circular for wards of Defence personnel.</p>
+                </div>
+              </div>
+              <div class="circular-item">
+                <div class="badge-tag badge-new">NEW<br>PDF</div>
+                <div class="circular-text">
+                  <a href="whatsnew.html?doc=summerfield-school">Concession in Fees & Seat Reservation by Summerfield School, Dehradun</a>
+                  <p>For wards of serving & retired Army personnel including battle casualties.</p>
+                </div>
+              </div>
+              <div class="circular-item">
+                <div class="badge-tag badge-new">NEW<br>PDF</div>
+                <div class="circular-text">
+                  <a href="whatsnew.html?doc=andhra-university">Andhra University Online Courses Information</a>
+                  <p>Online degree & certification course details for Army families.</p>
+                </div>
+              </div>
+              <div class="circular-item">
+                <div class="badge-tag badge-new">NEW<br>PDF</div>
+                <div class="circular-text">
+                  <a href="whatsnew.html?doc=iitm-pravartak">Finishing School Programme by IITM Pravartak</a>
+                  <p>Skill & career readiness programme for wards of Army personnel.</p>
+                </div>
+              </div>
+              <div class="circular-item">
+                <div class="badge-tag badge-new">NEW<br>WEB</div>
+                <div class="circular-text">
+                  <a href="https://awwa.org.in/regional-awwa/ccawwa/Abhivyakati_E%20Brochure/card-carousel/dist/index.html" target="_blank" rel="noopener noreferrer">Abhivyakti E-Brochure</a>
+                  <p>Interactive digital showcase &amp; e-brochure of Abhivyakti initiatives.</p>
                 </div>
               </div>
             </div>
             <div class="whatsnew-group" aria-hidden="true">
               <div class="circular-item">
-                <div class="badge-tag badge-new">NEW<br>PDF</div>
+                <div class="badge-tag badge-new">NEW<br>AWARD</div>
                 <div class="circular-text">
-                  <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/whatsnew/REVISION%20OF%20FINANCIAL%20ASSISTANCE%20AMOUNT.pdf"
-                    target="_blank" rel="noopener noreferrer" tabindex="-1">Revision of Financial Assistance Amount</a>
-                  <p>Updated guidelines &amp; revised financial assistance circular.</p>
+                  <a href="regional_awards.html" tabindex="-1">Regional Award of Excellence &mdash; AWWA Day Celebration</a>
+                  <p>View the Regional AWWA Award of Excellence circular inside the portal.</p>
+                </div>
+              </div>
+              <div class="circular-item">
+                <div class="badge-tag badge-new">NEW<br>EVENTS</div>
+                <div class="circular-text">
+                  <a href="ccawwa_events.html" tabindex="-1">Upcoming Events &amp; Lectures Schedule (FY 2026&ndash;27)</a>
+                  <p>Explore upcoming lectures, meets &amp; past events calendar across Central Command.</p>
+                </div>
+              </div>
+              <div class="circular-item">
+                <div class="badge-tag badge-new">NEW<br>HONOUR</div>
+                <div class="circular-text">
+                  <a href="achievers.html" tabindex="-1">AWWA Achievers &mdash; Vijay Diwas 2026</a>
+                  <p>Celebrating Central Command AWWA Achievers for Vijay Diwas 2026.</p>
+                </div>
+              </div>
+              <div class="circular-item">
+                <div class="badge-tag badge-new">NEW<br>TEAM</div>
+                <div class="circular-text">
+                  <a href="ccawwa_Committe.html" tabindex="-1">AWWA Executive Committee (20 Chairpersons &amp; Functionaries)</a>
+                  <p>Updated Central Command Executive Committee members &amp; project portfolios.</p>
+                </div>
+              </div>
+              <div class="circular-item">
+                <div class="badge-tag badge-new">NEW<br>GALLERY</div>
+                <div class="circular-text">
+                  <a href="PHOTO%20GALLERY.html" tabindex="-1">Photo Gallery &mdash; Visits, Schools, Seminars &amp; Misc (16 Albums)</a>
+                  <p>Browse all 16 photo albums with fullscreen lightbox viewer.</p>
+                </div>
+              </div>
+              <div class="circular-item">
+                <div class="badge-tag badge-new">NEW<br>ASHA</div>
+                <div class="circular-text">
+                  <a href="asha.html" tabindex="-1">Asha Schools &amp; Early Intervention Centres (EIC)</a>
+                  <p>Updated profiles, facilities, activities &amp; products for all 6 Asha Schools and 3 EICs.</p>
                 </div>
               </div>
               <div class="circular-item">
                 <div class="badge-tag badge-new">NEW<br>PDF</div>
                 <div class="circular-text">
-                  <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/whatsnew/SCHOLARSHIP%20FOR%20ARMY%20PERSONNEL%20AND%20THEIR%20FAMILIES%20BY%20AAKASH%20EDUCATION%20SERVICES%20LTD.pdf"
-                    target="_blank" rel="noopener noreferrer" tabindex="-1">Scholarship for Army Personnel and their
-                    Families by AAKASH
-                    Education Services Ltd</a>
-                  <p>Scholarship scheme details for wards &amp; families of Army personnel.</p>
+                  <a href="whatsnew.html?doc=financial-assistance" tabindex="-1">Revision of Financial Assistance Amount</a>
+                  <p>Updated guidelines & revised financial assistance circular.</p>
+                </div>
+              </div>
+              <div class="circular-item">
+                <div class="badge-tag badge-new">NEW<br>PDF</div>
+                <div class="circular-text">
+                  <a href="whatsnew.html?doc=aakash-scholarship" tabindex="-1">Scholarship for Army Personnel and their Families by AAKASH Education Services Ltd</a>
+                  <p>Scholarship scheme details for wards & families of Army personnel.</p>
+                </div>
+              </div>
+              <div class="circular-item">
+                <div class="badge-tag badge-new">NEW<br>PDF</div>
+                <div class="circular-text">
+                  <a href="whatsnew.html?doc=up-neet-ug" tabindex="-1">Wards of Ex-Servicemen Seats in UP Medical Colleges (UP NEET-UG)</a>
+                  <p>Seat matrix & admission details for Uttar Pradesh medical colleges.</p>
                 </div>
               </div>
               <div class="circular-item">
                 <div class="badge-tag badge-new">NEW<br>VIDEO</div>
                 <div class="circular-text">
-                  <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/whatsnew/GARBHSANSKAR.mp4" target="_blank"
-                    rel="noopener noreferrer" tabindex="-1">GARBH
-                    SANSKAR (गर्भ संस्कार)</a>
-                  <p>Health, wellness &amp; maternity awareness video initiative.</p>
+                  <a href="whatsnew.html?doc=garbh-sanskar" tabindex="-1">GARBH SANSKAR (गर्भ संस्कार)</a>
+                  <p>Health, wellness & maternity awareness video initiative.</p>
                 </div>
               </div>
               <div class="circular-item">
                 <div class="badge-tag badge-new">NEW<br>PDF</div>
                 <div class="circular-text">
-                  <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/whatsnew/Vacancies%20for%20Widows.pdf"
-                    target="_blank" rel="noopener noreferrer" tabindex="-1">Vacancies for Widows' Wards and Dependents
-                    in HDFC</a>
-                  <p>Placement opportunity &amp; eligibility details for widows' wards and dependents.</p>
+                  <a href="whatsnew.html?doc=hdfc-vacancies" tabindex="-1">Vacancies for Widows' Wards and Dependents in HDFC</a>
+                  <p>Placement opportunity & eligibility details for widows' wards and dependents.</p>
                 </div>
               </div>
               <div class="circular-item">
                 <div class="badge-tag badge-new">NEW<br>PDF</div>
                 <div class="circular-text">
-                  <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/whatsnew/CONCESSION%20IN%20FEES%20FOR%20WARDS%20OF%20SERVING%20AND%20RETD%20ARMY%20PERSONNEL%20BY%20LAWRENCE%20SCHOOL,%20LOVEDALE,%20OOTACAMUND,%20THE%20NILGIRIS,%20TAMILNADU.pdf"
-                    target="_blank" rel="noopener noreferrer" tabindex="-1">Concession in Fees for Wards of Serving and
-                    Retd Army
-                    Personnel</a>
+                  <a href="whatsnew.html?doc=lawrence-school" tabindex="-1">Concession in Fees for Wards of Serving and Retd Army Personnel</a>
                   <p>Lawrence School, Lovedale, Ootacamund, The Nilgiris, Tamil Nadu.</p>
+                </div>
+              </div>
+              <div class="circular-item">
+                <div class="badge-tag badge-new">NEW<br>PDF</div>
+                <div class="circular-text">
+                  <a href="whatsnew.html?doc=rkgit-concession" tabindex="-1">Concession in Tuition Fees by Raj Kumar Goel Institute of Technology</a>
+                  <p>Tuition fee concession circular for wards of Defence personnel.</p>
+                </div>
+              </div>
+              <div class="circular-item">
+                <div class="badge-tag badge-new">NEW<br>PDF</div>
+                <div class="circular-text">
+                  <a href="whatsnew.html?doc=summerfield-school" tabindex="-1">Concession in Fees & Seat Reservation by Summerfield School, Dehradun</a>
+                  <p>For wards of serving & retired Army personnel including battle casualties.</p>
+                </div>
+              </div>
+              <div class="circular-item">
+                <div class="badge-tag badge-new">NEW<br>PDF</div>
+                <div class="circular-text">
+                  <a href="whatsnew.html?doc=andhra-university" tabindex="-1">Andhra University Online Courses Information</a>
+                  <p>Online degree & certification course details for Army families.</p>
+                </div>
+              </div>
+              <div class="circular-item">
+                <div class="badge-tag badge-new">NEW<br>PDF</div>
+                <div class="circular-text">
+                  <a href="whatsnew.html?doc=iitm-pravartak" tabindex="-1">Finishing School Programme by IITM Pravartak</a>
+                  <p>Skill & career readiness programme for wards of Army personnel.</p>
+                </div>
+              </div>
+              <div class="circular-item">
+                <div class="badge-tag badge-new">NEW<br>WEB</div>
+                <div class="circular-text">
+                  <a href="https://awwa.org.in/regional-awwa/ccawwa/Abhivyakati_E%20Brochure/card-carousel/dist/index.html" target="_blank" rel="noopener noreferrer" tabindex="-1">Abhivyakti E-Brochure</a>
+                  <p>Interactive digital showcase &amp; e-brochure of Abhivyakti initiatives.</p>
                 </div>
               </div>
             </div>
@@ -3233,6 +3425,19 @@
           applyTheme(btn.getAttribute("data-theme-choice"));
         });
       });
+
+      /* What's New: Toggle between Animated Scroll & Full Scrollable List */
+      var wnToggle = document.getElementById("whatsNewToggle");
+      var wnViewport = document.getElementById("whatsNewViewport");
+      if (wnToggle && wnViewport) {
+        wnToggle.addEventListener("click", function () {
+          var isList = wnViewport.classList.toggle("list-mode");
+          wnToggle.classList.toggle("active", isList);
+          wnToggle.setAttribute("aria-expanded", String(isList));
+          wnToggle.textContent = isList ? "Resume Scroll" : "View All List (17)";
+          if (isList) wnViewport.scrollTop = 0;
+        });
+      }
     })();
   </script>
 </body>
