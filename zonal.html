@@ -1454,8 +1454,10 @@
 
       <div class="ventures-grid">
         <!-- 1. Bareilly -->
-        <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/UB%20Area%20Feedback%20Monthly%20AWWA%20Activities%20-%20Nov%202026.pdf"
-          target="_blank" rel="noopener noreferrer" class="venture-card">
+        <button type="button" class="venture-card venture-card-btn"
+          data-pdf="files/Zonal%20Awwa/bareilly.pdf"
+          data-title="Bareilly — Zonal AWWA Report"
+          data-area="UB Area">
           <div class="venture-img-wrap">
             <img src="Images/ventures/Bareilly.jpg" alt="Bareilly - UB Area Zonal AWWA">
             <span class="venture-area-badge">UB Area</span>
@@ -1463,13 +1465,15 @@
           <div class="venture-body">
             <h3>Bareilly</h3>
             <p>Monthly AWWA activities &amp; welfare feedback report under HQ UB Area.</p>
-            <span class="venture-cta">View Zonal Report &rarr;</span>
+            <span class="venture-cta">View Report Here &darr;</span>
           </div>
-        </a>
+        </button>
 
         <!-- 2. Jabalpur -->
-        <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/HQ%20MB%20AREA%20MONTHLY%20REPORT%20Nov%202026.pdf"
-          target="_blank" rel="noopener noreferrer" class="venture-card">
+        <button type="button" class="venture-card venture-card-btn"
+          data-pdf="files/Zonal%20Awwa/jabalpur.pdf"
+          data-title="Jabalpur — Zonal AWWA Report"
+          data-area="MB Area">
           <div class="venture-img-wrap">
             <img src="Images/ventures/Jabalpur.jpg" alt="Jabalpur - MB Area Zonal AWWA">
             <span class="venture-area-badge">MB Area</span>
@@ -1477,13 +1481,15 @@
           <div class="venture-body">
             <h3>Jabalpur</h3>
             <p>Monthly Zonal AWWA activities &amp; initiatives report under HQ MB Area.</p>
-            <span class="venture-cta">View Zonal Report &rarr;</span>
+            <span class="venture-cta">View Report Here &darr;</span>
           </div>
-        </a>
+        </button>
 
         <!-- 3. Lucknow -->
-        <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/MUPSA%20AWWA%20ACTIVITIES%20NOV%202024-merged.pdf"
-          target="_blank" rel="noopener noreferrer" class="venture-card">
+        <button type="button" class="venture-card venture-card-btn"
+          data-pdf="files/Zonal%20Awwa/Lucknow.pdf"
+          data-title="Lucknow — Zonal AWWA Report"
+          data-area="MUPSA • Lucknow">
           <div class="venture-img-wrap">
             <img src="Images/ventures/Lucknow.jpg" alt="Lucknow - MUPSA Zonal AWWA">
             <span class="venture-area-badge">MUPSA &bull; Lucknow</span>
@@ -1491,13 +1497,15 @@
           <div class="venture-body">
             <h3>Lucknow</h3>
             <p>MUPSA AWWA welfare activities, outreach &amp; community highlights in Lucknow.</p>
-            <span class="venture-cta">View Zonal Report &rarr;</span>
+            <span class="venture-cta">View Report Here &darr;</span>
           </div>
-        </a>
+        </button>
 
         <!-- 4. Agra -->
-        <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/50%20Para%20Bde%20AWWA%20Feedback%20Dec%2024%20to%20Feb%2025-merged.pdf"
-          target="_blank" rel="noopener noreferrer" class="venture-card">
+        <button type="button" class="venture-card venture-card-btn"
+          data-pdf="files/Zonal%20Awwa/arga.pdf"
+          data-title="Agra — Zonal AWWA Report"
+          data-area="50 (I) Para Bde">
           <div class="venture-img-wrap">
             <img src="Images/ventures/tajmahal.jpg" alt="Agra - 50 (I) Para Bde Zonal AWWA">
             <span class="venture-area-badge">50 (I) Para Bde</span>
@@ -1505,9 +1513,26 @@
           <div class="venture-body">
             <h3>Agra</h3>
             <p>50 (I) Para Brigade AWWA activities &amp; welfare feedback report.</p>
-            <span class="venture-cta">View Zonal Report &rarr;</span>
+            <span class="venture-cta">View Report Here &darr;</span>
           </div>
-        </a>
+        </button>
+      </div>
+
+      <!-- In-Page Zonal Report Viewer (100% Default Zoom, Stays inside CC AWWA portal) -->
+      <div class="venture-viewer" id="ventureViewer" aria-live="polite">
+        <div class="viewer-topbar">
+          <div class="viewer-title-group">
+            <h3 id="viewerTitle">Zonal AWWA Report</h3>
+            <span class="viewer-badge" id="viewerArea">Central Command</span>
+          </div>
+          <div class="viewer-controls">
+            <a href="#" id="viewerDownload" class="viewer-btn" download>&#11015; Download PDF</a>
+            <button type="button" id="viewerClose" class="viewer-btn viewer-btn-close">&times; Close</button>
+          </div>
+        </div>
+        <div class="viewer-frame-wrap">
+          <iframe id="viewerFrame" title="Zonal AWWA Report Document"></iframe>
+        </div>
       </div>
     </section>
   </main>
@@ -1697,6 +1722,43 @@
           applyTheme(btn.getAttribute("data-theme-choice"));
         });
       });
+
+      /* In-Page Zonal PDF Viewer (100% Default Zoom) */
+      var ventureCards = document.querySelectorAll(".venture-card-btn");
+      var viewer = document.getElementById("ventureViewer");
+      var viewerTitle = document.getElementById("viewerTitle");
+      var viewerArea = document.getElementById("viewerArea");
+      var viewerFrame = document.getElementById("viewerFrame");
+      var viewerDownload = document.getElementById("viewerDownload");
+      var viewerClose = document.getElementById("viewerClose");
+
+      if (viewer && viewerFrame && ventureCards.length) {
+        ventureCards.forEach(function (card) {
+          card.addEventListener("click", function () {
+            var pdfUrl = card.getAttribute("data-pdf");
+            var title = card.getAttribute("data-title");
+            var area = card.getAttribute("data-area");
+
+            ventureCards.forEach(function (c) { c.classList.remove("active-venture"); });
+            card.classList.add("active-venture");
+
+            viewerTitle.textContent = title;
+            viewerArea.textContent = area;
+            viewerDownload.setAttribute("href", pdfUrl);
+            viewerFrame.setAttribute("src", pdfUrl + "#toolbar=1&navpanes=0&zoom=100");
+            viewer.classList.add("open");
+            viewer.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        });
+
+        if (viewerClose) {
+          viewerClose.addEventListener("click", function () {
+            viewer.classList.remove("open");
+            viewerFrame.setAttribute("src", "");
+            ventureCards.forEach(function (c) { c.classList.remove("active-venture"); });
+          });
+        }
+      }
     })();
   </script>
 </body>
