@@ -760,7 +760,7 @@
       margin-bottom: 2px;
     }
 
-    .resource-card span {
+    .resource-card > div span {
       display: block;
       font-size: 11px;
       font-weight: 700;
@@ -769,18 +769,19 @@
       letter-spacing: 0.5px;
     }
 
-    .resource-arrow {
-      width: 30px;
-      height: 30px;
+    .resource-card .resource-arrow {
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary-dark) 100%);
       color: #fffdf9;
-      border: 1px solid var(--accent);
+      border: 1.5px solid var(--accent);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 14px;
+      font-size: 16px;
       font-weight: 700;
+      line-height: 1;
       flex-shrink: 0;
     }
 
@@ -823,6 +824,100 @@
       background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary-dark) 100%);
       color: #fffdf9;
       border-color: var(--accent);
+    }
+
+    .resource-card-btn {
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .resource-card.active-resource {
+      border-color: var(--accent);
+      border-bottom-color: var(--accent);
+      box-shadow: 0 8px 20px rgba(var(--shadow-rgb), 0.18);
+    }
+
+    /* In-Page School Brochure PDF Viewer (100% Default Zoom) */
+    .school-pdf-viewer {
+      display: none;
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      border-top: 4px solid var(--primary-mid);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(var(--shadow-rgb), 0.12);
+    }
+
+    .school-pdf-viewer.open {
+      display: block;
+    }
+
+    .viewer-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 20px;
+      background: var(--tint-bg);
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .viewer-topbar h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--primary);
+      font-size: 17.5px;
+      font-weight: 700;
+    }
+
+    .viewer-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .viewer-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--primary);
+      transition: all 0.18s ease;
+    }
+
+    .viewer-btn:hover {
+      background: var(--tint-pill);
+      border-color: var(--accent);
+    }
+
+    .viewer-btn-close {
+      background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary-dark) 100%);
+      color: #fffdf9;
+      border-color: var(--accent);
+    }
+
+    .viewer-frame-wrap {
+      width: 100%;
+      height: 78vh;
+      min-height: 540px;
+      background: var(--surface-soft);
+    }
+
+    .viewer-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
     }
 
     @media (max-width: 1060px) {
@@ -1494,27 +1589,27 @@
 
         <div class="resource-heading">School Brochures &amp; Showcase (PDF)</div>
         <div class="resource-grid">
-          <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/Fac_Bareilly.pdf" target="_blank" rel="noopener noreferrer" class="resource-card">
+          <button type="button" class="resource-card resource-card-btn" data-pdf="files/Asha_School/Bareilly/Fac_Bareilly.pdf" data-label="Asha School Bareilly — Facilities">
             <div>
               <strong>Facilities</strong>
-              <span>View PDF</span>
+              <span>View PDF Here</span>
             </div>
-            <span class="resource-arrow">&rarr;</span>
-          </a>
-          <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/Act_Bareilly.pdf" target="_blank" rel="noopener noreferrer" class="resource-card">
+            <span class="resource-arrow">&darr;</span>
+          </button>
+          <button type="button" class="resource-card resource-card-btn" data-pdf="files/Asha_School/Bareilly/Act_Bareilly.pdf" data-label="Asha School Bareilly — Activities">
             <div>
               <strong>Activities</strong>
-              <span>View PDF</span>
+              <span>View PDF Here</span>
             </div>
-            <span class="resource-arrow">&rarr;</span>
-          </a>
-          <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/Pro_Bareilly.pdf" target="_blank" rel="noopener noreferrer" class="resource-card">
+            <span class="resource-arrow">&darr;</span>
+          </button>
+          <button type="button" class="resource-card resource-card-btn" data-pdf="files/Asha_School/Bareilly/Pro_Bareilly.pdf" data-label="Asha School Bareilly — Products">
             <div>
               <strong>Products</strong>
-              <span>View PDF</span>
+              <span>View PDF Here</span>
             </div>
-            <span class="resource-arrow">&rarr;</span>
-          </a>
+            <span class="resource-arrow">&darr;</span>
+          </button>
         </div>
 
         <div class="other-schools-bar">
@@ -1530,6 +1625,20 @@
           </div>
         </div>
       </article>
+    </section>
+
+    <!-- In-Page School Brochure PDF Viewer (100% Default Zoom) -->
+    <section class="school-pdf-viewer" id="schoolPdfViewer" aria-live="polite">
+      <div class="viewer-topbar">
+        <h3 id="schoolPdfTitle">School Brochure</h3>
+        <div class="viewer-controls">
+          <a href="#" id="schoolPdfDownload" class="viewer-btn" download>&#11015; Download PDF</a>
+          <button type="button" id="schoolPdfClose" class="viewer-btn viewer-btn-close">&times; Close</button>
+        </div>
+      </div>
+      <div class="viewer-frame-wrap">
+        <iframe id="schoolPdfFrame" title="Asha School Brochure PDF"></iframe>
+      </div>
     </section>
   </main>
   <!-- LIGHT INSTITUTIONAL FOOTER -->
@@ -1718,6 +1827,38 @@
           applyTheme(btn.getAttribute("data-theme-choice"));
         });
       });
+
+      /* In-Page School Brochure PDF Viewer (100% Default Zoom) */
+      var resCards = document.querySelectorAll(".resource-card-btn");
+      var pdfViewer = document.getElementById("schoolPdfViewer");
+      var pdfTitle = document.getElementById("schoolPdfTitle");
+      var pdfFrame = document.getElementById("schoolPdfFrame");
+      var pdfDownload = document.getElementById("schoolPdfDownload");
+      var pdfClose = document.getElementById("schoolPdfClose");
+
+      if (pdfViewer && pdfFrame && resCards.length) {
+        resCards.forEach(function (card) {
+          card.addEventListener("click", function () {
+            var url = card.getAttribute("data-pdf");
+            var label = card.getAttribute("data-label");
+            resCards.forEach(function (c) { c.classList.remove("active-resource"); });
+            card.classList.add("active-resource");
+            if (pdfTitle) pdfTitle.textContent = label;
+            if (pdfDownload) pdfDownload.setAttribute("href", url);
+            pdfFrame.setAttribute("src", url + "#toolbar=1&navpanes=0&zoom=100");
+            pdfViewer.classList.add("open");
+            pdfViewer.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        });
+
+        if (pdfClose) {
+          pdfClose.addEventListener("click", function () {
+            pdfViewer.classList.remove("open");
+            pdfFrame.setAttribute("src", "");
+            resCards.forEach(function (c) { c.classList.remove("active-resource"); });
+          });
+        }
+      }
     })();
   </script>
 </body>

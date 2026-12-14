@@ -837,6 +837,87 @@
       word-break: break-word;
     }
 
+    /* In-Page Brochure PDF Viewer (100% Default Zoom) */
+    .astha-pdf-viewer {
+      display: none;
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      border-top: 4px solid var(--primary-mid);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(var(--shadow-rgb), 0.12);
+    }
+
+    .astha-pdf-viewer.open {
+      display: block;
+    }
+
+    .viewer-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 20px;
+      background: var(--tint-bg);
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .viewer-topbar h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--primary);
+      font-size: 17.5px;
+      font-weight: 700;
+    }
+
+    .viewer-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .viewer-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--primary);
+      transition: all 0.18s ease;
+    }
+
+    .viewer-btn:hover {
+      background: var(--tint-pill);
+      border-color: var(--accent);
+    }
+
+    .viewer-btn-close {
+      background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary-dark) 100%);
+      color: #fffdf9;
+      border-color: var(--accent);
+    }
+
+    .viewer-frame-wrap {
+      width: 100%;
+      height: 78vh;
+      min-height: 540px;
+      background: var(--surface-soft);
+    }
+
+    .viewer-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
     @media (max-width: 1020px) {
       .astha-grid {
         grid-template-columns: 1fr;
@@ -1480,8 +1561,7 @@
 
       <!-- Left: Aastha Cell Photo, Chairperson & Official Documents -->
       <aside class="astha-media-panel">
-        <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/asthacell.pdf" target="_blank" rel="noopener noreferrer"
-          class="astha-photo-link" title="Click to view Aastha &amp; Brave Heart Cell Brochure (PDF)">
+        <a href="#asthaPdfViewer" id="asthaPhotoTrigger" class="astha-photo-link" title="Click to view Aastha &amp; Brave Heart Cell Brochure (PDF)">
           <img src="Images/astha_cell/Aastha.jpg" alt="Aastha &amp; Brave Heart Cell - Integrated Welfare Complex">
         </a>
 
@@ -1492,8 +1572,7 @@
         </div>
 
         <div class="astha-actions">
-          <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/asthacell.pdf" target="_blank" rel="noopener noreferrer"
-            class="astha-pdf-btn">&#128196; View Aastha Cell Brochure (PDF)</a>
+          <button type="button" id="asthaBrochureBtn" class="astha-pdf-btn" style="cursor:pointer;">&#128196; View Aastha Cell Brochure (PDF) &darr;</button>
           <a href="index.html" class="back-button">&larr; Back to Home</a>
         </div>
       </aside>
@@ -1570,6 +1649,20 @@
         </div>
       </article>
 
+    </section>
+
+    <!-- In-Page Aastha Cell Brochure Viewer (100% Default Zoom) -->
+    <section class="astha-pdf-viewer" id="asthaPdfViewer" aria-live="polite">
+      <div class="viewer-topbar">
+        <h3>&#10022; Aastha &amp; Brave Heart Cell &mdash; Official Brochure</h3>
+        <div class="viewer-controls">
+          <a href="files/Astha_Cell/asthacell.pdf" class="viewer-btn" download>&#11015; Download PDF</a>
+          <button type="button" id="asthaPdfClose" class="viewer-btn viewer-btn-close">&times; Close</button>
+        </div>
+      </div>
+      <div class="viewer-frame-wrap">
+        <iframe id="asthaPdfFrame" title="Aastha &amp; Brave Heart Cell Brochure PDF"></iframe>
+      </div>
     </section>
   </main>
   <!-- LIGHT INSTITUTIONAL FOOTER -->
@@ -1758,6 +1851,31 @@
           applyTheme(btn.getAttribute("data-theme-choice"));
         });
       });
+
+      /* In-Page Aastha Cell Brochure Viewer (100% Default Zoom) */
+      var asthaBtn = document.getElementById("asthaBrochureBtn");
+      var asthaPhoto = document.getElementById("asthaPhotoTrigger");
+      var asthaViewer = document.getElementById("asthaPdfViewer");
+      var asthaFrame = document.getElementById("asthaPdfFrame");
+      var asthaClose = document.getElementById("asthaPdfClose");
+      var asthaPdfUrl = "files/Astha_Cell/asthacell.pdf";
+
+      function openAsthaBrochure(e) {
+        if (e) e.preventDefault();
+        if (!asthaViewer || !asthaFrame) return;
+        asthaFrame.setAttribute("src", asthaPdfUrl + "#toolbar=1&navpanes=0&zoom=100");
+        asthaViewer.classList.add("open");
+        asthaViewer.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      if (asthaBtn) asthaBtn.addEventListener("click", openAsthaBrochure);
+      if (asthaPhoto) asthaPhoto.addEventListener("click", openAsthaBrochure);
+      if (asthaClose && asthaViewer && asthaFrame) {
+        asthaClose.addEventListener("click", function () {
+          asthaViewer.classList.remove("open");
+          asthaFrame.setAttribute("src", "");
+        });
+      }
     })();
   </script>
 </body>
