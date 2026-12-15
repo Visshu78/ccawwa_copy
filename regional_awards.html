@@ -1401,7 +1401,7 @@
           alreadyCounted = !!sessionStorage.getItem(SESSION_KEY);
         } catch (e) {}
 
-        var apiUrl = alreadyCounted ? "/api/visitors?peek=1" : "/api/visitors";
+        var apiUrl = "/api/visitors";
         fetch(apiUrl, { cache: "no-store" })
           .then(function (r) {
             if (!r.ok) throw new Error("API unavailable");
