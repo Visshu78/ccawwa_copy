@@ -1,9 +1,9 @@
-const BASE_COUNT = 1;
+const BASE_COUNT = 0;
 const NAMESPACE = "ccawwa-central-command-visshu78";
-const KEY = "visits_v2";
+const KEY = "visits_v3";
 
 async function getRedisCount(url, token, peek) {
-  const endpoint = peek ? `${url}/get/ccawwa_visits_v2` : `${url}/incr/ccawwa_visits_v2`;
+  const endpoint = peek ? `${url}/get/ccawwa_visits_v3` : `${url}/incr/ccawwa_visits_v3`;
   const resp = await fetch(endpoint, {
     method: "POST",
     headers: { Authorization: `Bearer ${token}` },
@@ -11,7 +11,7 @@ async function getRedisCount(url, token, peek) {
   if (!resp.ok) throw new Error("Redis error");
   const data = await resp.json();
   const raw = parseInt(data.result, 10) || 0;
-  return BASE_COUNT + Math.max(0, raw - 1);
+  return BASE_COUNT + raw;
 }
 
 async function getAbacusCount(peek) {
@@ -23,7 +23,7 @@ async function getAbacusCount(peek) {
   if (!resp.ok) throw new Error("Counter service error");
   const data = await resp.json();
   const raw = typeof data.value === "number" ? data.value : 0;
-  return BASE_COUNT + Math.max(0, raw - 1);
+  return BASE_COUNT + raw;
 }
 
 export default async function handler(req, res) {
