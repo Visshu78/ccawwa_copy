@@ -1786,6 +1786,25 @@
         } catch (e) {}
 
         var apiUrl = "/api/visitors";
+        var LAST_HIT_KEY = "ccawwa_last_hit_v3";
+        try {
+          var lastHit = parseInt(localStorage.getItem(LAST_HIT_KEY), 10);
+          var nowTs = Date.now();
+          if (document.prerendering || (!isNaN(lastHit) && nowTs - lastHit < 5000)) {
+            apiUrl = "/api/visitors?peek=1";
+          } else {
+            localStorage.setItem(LAST_HIT_KEY, String(nowTs));
+          }
+        } catch (e) {}
+        if (document.prerendering) {
+          document.addEventListener("prerenderingchange", function () {
+            try { localStorage.setItem(LAST_HIT_KEY, String(Date.now())); } catch (e) {}
+            fetch("/api/visitors", { cache: "no-store" })
+              .then(function (r) { return r.ok ? r.json() : null; })
+              .then(function (d) { if (d && typeof d.count === "number") renderVisitorCount(d.count); })
+              .catch(function () {});
+          }, { once: true });
+        }
         fetch(apiUrl, { cache: "no-store" })
           .then(function (r) {
             if (!r.ok) throw new Error("API unavailable");
