@@ -1,9 +1,9 @@
-const BASE_COUNT = 2342;
+const BASE_COUNT = 1;
 const NAMESPACE = "ccawwa-central-command-visshu78";
-const KEY = "visits";
+const KEY = "visits_v2";
 
 async function getRedisCount(url, token, peek) {
-  const endpoint = peek ? `${url}/get/ccawwa_visits` : `${url}/incr/ccawwa_visits`;
+  const endpoint = peek ? `${url}/get/ccawwa_visits_v2` : `${url}/incr/ccawwa_visits_v2`;
   const resp = await fetch(endpoint, {
     method: "POST",
     headers: { Authorization: `Bearer ${token}` },

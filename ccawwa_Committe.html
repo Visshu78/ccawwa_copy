@@ -1743,10 +1743,10 @@
       <div class="visitor-counter" aria-label="Total Visitors Count">
         <span class="visitor-label">Total Visitors</span>
         <span class="visitor-digits" id="visitor-digits">
-          <span class="visitor-digit">2</span>
-          <span class="visitor-digit">3</span>
-          <span class="visitor-digit">4</span>
-          <span class="visitor-digit">2</span>
+          <span class="visitor-digit">0</span>
+          <span class="visitor-digit">0</span>
+          <span class="visitor-digit">0</span>
+          <span class="visitor-digit">1</span>
         </span>
       </div>
       <span>&copy; 2026 Army Women's Welfare Association (Central Command). All Rights Reserved.</span>
@@ -1755,14 +1755,14 @@
 
   <script>
     (function () {
-      var BASE_COUNT = 2342;
-      var STORAGE_KEY = "ccawwa_visitor_count";
-      var SESSION_KEY = "ccawwa_visitor_counted_global";
+      var BASE_COUNT = 1;
+      var STORAGE_KEY = "ccawwa_visitor_count_v2";
+      var SESSION_KEY = "ccawwa_visitor_counted_v2";
       var container = document.getElementById("visitor-digits");
 
       function renderVisitorCount(num) {
         if (!container) return;
-        container.innerHTML = String(num)
+        container.innerHTML = String(num).padStart(4, "0")
           .split("")
           .map(function (ch) {
             return '<span class="visitor-digit">' + ch + "</span>";
