@@ -494,56 +494,56 @@
       }
     }
 
-    /* 4. REGIONAL AWARD OF EXCELLENCE IN-SITE PDF VIEWER */
-    .awards-layout {
+    /* 4. AWWA VENTURES HUB CONTENT */
+    .ventures-layout {
       max-width: 100%;
       margin: 20px auto 38px;
       padding: 0 18px;
     }
 
-    .awards-panel {
+    .ventures-panel {
       background: linear-gradient(180deg, var(--surface) 0%, var(--surface-soft) 100%);
       border: 1.5px solid var(--border);
       border-top: 4px solid var(--accent);
       border-radius: 16px;
-      padding: 24px 26px 26px;
+      padding: 26px 28px 32px;
       box-shadow: 0 8px 24px rgba(var(--shadow-rgb), 0.08);
     }
 
-    .awards-header {
+    .ventures-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 14px;
       padding-bottom: 16px;
-      margin-bottom: 20px;
+      margin-bottom: 24px;
       border-bottom: 2px solid var(--border);
       position: relative;
     }
 
-    .awards-header::after {
+    .ventures-header::after {
       content: "";
       position: absolute;
       left: 0;
       bottom: -2px;
-      width: 170px;
+      width: 150px;
       height: 3.5px;
       background: linear-gradient(90deg, var(--primary-mid) 0%, var(--accent) 100%);
       border-radius: 999px;
     }
 
-    .awards-title-group h2 {
+    .ventures-title-group h2 {
       font-family: Georgia, "Times New Roman", serif;
       color: var(--primary);
-      font-size: clamp(20px, 2vw, 27px);
+      font-size: clamp(21px, 2vw, 27px);
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.7px;
       margin-bottom: 4px;
     }
 
-    .awards-title-group p {
+    .ventures-title-group p {
       font-size: 13.5px;
       font-weight: 600;
       color: var(--text-muted);
@@ -553,36 +553,6 @@
       color: var(--accent);
       font-size: 16px;
       margin-right: 8px;
-    }
-
-    .awards-actions {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .btn-outline-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: var(--surface);
-      color: var(--primary);
-      font-size: 12.5px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      padding: 10px 20px;
-      border-radius: 999px;
-      border: 1.5px solid var(--border-strong);
-      box-shadow: 0 3px 10px rgba(var(--shadow-rgb), 0.08);
-      transition: all 0.22s ease;
-    }
-
-    .btn-outline-pill:hover {
-      background: var(--tint-pill);
-      border-color: var(--accent);
-      transform: translateY(-2px);
     }
 
     .back-button {
@@ -605,38 +575,259 @@
     .back-button:hover {
       background: linear-gradient(135deg, var(--primary-hover) 0%, var(--primary) 100%);
       transform: translateY(-2px);
+      box-shadow: 0 7px 18px rgba(var(--shadow-rgb), 0.28);
     }
 
-    .awards-viewer-wrap {
-      width: 100%;
-      height: 80vh;
-      min-height: 580px;
-      border-radius: 14px;
+    /* 4-Station Ventures Grid */
+    .ventures-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .venture-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-bottom: 4px solid var(--primary-light);
+      border-radius: 16px;
       overflow: hidden;
-      border: 2px solid var(--border-strong);
-      background: var(--surface-soft);
-      box-shadow: 0 8px 22px rgba(var(--shadow-rgb), 0.10);
+      box-shadow: 0 6px 18px rgba(var(--shadow-rgb), 0.07);
+      transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
     }
 
-    .awards-viewer-wrap iframe {
+    .venture-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-strong);
+      border-bottom-color: var(--accent);
+      box-shadow: 0 14px 30px rgba(var(--shadow-rgb), 0.16);
+    }
+
+    .venture-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--surface-soft);
+      border-bottom: 2px solid var(--accent);
+    }
+
+    .venture-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .venture-card:hover .venture-img-wrap img {
+      transform: scale(1.06);
+    }
+
+    .venture-area-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--primary);
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--accent);
+      padding: 4px 11px;
+      border-radius: 999px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+    }
+
+    .venture-body {
+      padding: 18px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      flex: 1;
+    }
+
+    .venture-body h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--primary);
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .venture-body p {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.48;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .venture-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary-dark) 100%);
+      color: #fffdf9;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      border: 1.5px solid var(--accent);
+      box-shadow: 0 4px 12px rgba(var(--shadow-rgb), 0.18);
+      transition: all 0.2s ease;
+    }
+
+    .venture-card:hover .venture-cta {
+      background: linear-gradient(135deg, var(--primary-hover) 0%, var(--primary) 100%);
+      box-shadow: 0 6px 16px rgba(var(--shadow-rgb), 0.26);
+    }
+
+    .venture-card.active-venture {
+      border-color: var(--accent);
+      border-bottom-color: var(--accent);
+      box-shadow: 0 12px 28px rgba(var(--shadow-rgb), 0.20);
+      transform: translateY(-4px);
+    }
+
+    .venture-card-btn {
+      width: 100%;
+      text-align: inherit;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* In-Page Themed Venture Viewer */
+    .venture-viewer {
+      display: none;
+      margin-top: 26px;
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      border-top: 4px solid var(--primary-mid);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(var(--shadow-rgb), 0.12);
+    }
+
+    .venture-viewer.open {
+      display: block;
+    }
+
+    .viewer-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 20px;
+      background: var(--tint-bg);
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .viewer-title-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .viewer-title-group h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--primary);
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .viewer-badge {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--primary);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      padding: 3px 11px;
+      border-radius: 999px;
+    }
+
+    .viewer-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .viewer-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--primary);
+      transition: all 0.18s ease;
+    }
+
+    .viewer-btn:hover {
+      background: var(--tint-pill);
+      border-color: var(--accent);
+    }
+
+    .viewer-btn-close {
+      background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary-dark) 100%);
+      color: #fffdf9;
+      border-color: var(--accent);
+    }
+
+    .viewer-btn-close:hover {
+      background: linear-gradient(135deg, var(--primary-hover) 0%, var(--primary) 100%);
+    }
+
+    .viewer-frame-wrap {
+      width: 100%;
+      height: 78vh;
+      min-height: 540px;
+      background: var(--surface-soft);
+    }
+
+    .viewer-frame-wrap iframe {
       width: 100%;
       height: 100%;
       border: none;
       display: block;
     }
 
+    @media (max-width: 1120px) {
+      .ventures-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
     @media (max-width: 640px) {
-      .awards-layout {
+      .ventures-layout {
         padding: 0 12px;
       }
 
-      .awards-panel {
-        padding: 18px 14px 20px;
+      .ventures-panel {
+        padding: 18px 14px 24px;
       }
 
-      .awards-viewer-wrap {
-        height: 70vh;
-        min-height: 460px;
+      .ventures-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
       }
     }
     /* 5. FOOTER & VISITOR COUNTER */
@@ -1248,22 +1439,93 @@
     </div>
   </div>
 
-  <!-- MAIN REGIONAL AWARD OF EXCELLENCE CONTENT -->
-  <main class="awards-layout">
-    <section class="awards-panel">
-      <div class="awards-header">
-        <div class="awards-title-group">
+  <!-- MAIN ZONAL AWWA CONTENT -->
+  <main class="ventures-layout">
+    <section class="ventures-panel">
+      <div class="ventures-header">
+        <div class="ventures-title-group">
           <h2><span class="heading-ornament">&#10022;</span>Zonal AWWA</h2>
-          <p>Sub-Area &amp; Station-Level Welfare Updates &mdash; Central Command AWWA</p>
         </div>
-        <div class="awards-actions">
-          <a href="files/Zonal%20Awwa/coming_soon.pdf" class="btn-outline-pill" download>&#11015; Download PDF</a>
-          <a href="index.html" class="back-button">&larr; Back to Home</a>
-        </div>
+        <a href="index.html" class="back-button">&larr; Back to Home</a>
       </div>
 
-      <div class="awards-viewer-wrap">
-        <iframe src="files/Zonal%20Awwa/coming_soon.pdf#toolbar=1&navpanes=0&zoom=100" title="Zonal AWWA - Central Command"></iframe>
+      <div class="ventures-grid">
+        <!-- 1. Bareilly -->
+        <button type="button" class="venture-card venture-card-btn"
+          data-pdf="files/Zonal%20Awwa/coming_soon.pdf"
+          data-title="Bareilly — Zonal AWWA"
+          data-area="UB Area">
+          <div class="venture-img-wrap">
+            <img src="Images/ventures/Bareilly.jpg" alt="Bareilly - UB Area AWWA Activities">
+            <span class="venture-area-badge">UB Area</span>
+          </div>
+          <div class="venture-body">
+            <h3>Bareilly</h3>
+            <span class="venture-cta">View Activities Here &darr;</span>
+          </div>
+        </button>
+
+        <!-- 2. Jabalpur -->
+        <button type="button" class="venture-card venture-card-btn"
+          data-pdf="files/Zonal%20Awwa/coming_soon.pdf"
+          data-title="Jabalpur — Zonal AWWA"
+          data-area="MB Area">
+          <div class="venture-img-wrap">
+            <img src="Images/ventures/Jabalpur.jpg" alt="Jabalpur - MB Area AWWA Activities">
+            <span class="venture-area-badge">MB Area</span>
+          </div>
+          <div class="venture-body">
+            <h3>Jabalpur</h3>
+            <span class="venture-cta">View Activities Here &darr;</span>
+          </div>
+        </button>
+
+        <!-- 3. Lucknow -->
+        <button type="button" class="venture-card venture-card-btn"
+          data-pdf="files/Zonal%20Awwa/coming_soon.pdf"
+          data-title="Lucknow — Zonal AWWA"
+          data-area="MUPSA • Lucknow">
+          <div class="venture-img-wrap">
+            <img src="Images/ventures/Lucknow.jpg" alt="Lucknow - MUPSA AWWA Activities">
+            <span class="venture-area-badge">MUPSA &bull; Lucknow</span>
+          </div>
+          <div class="venture-body">
+            <h3>Lucknow</h3>
+            <span class="venture-cta">View Activities Here &darr;</span>
+          </div>
+        </button>
+
+        <!-- 4. Agra -->
+        <button type="button" class="venture-card venture-card-btn"
+          data-pdf="files/Zonal%20Awwa/coming_soon.pdf"
+          data-title="Agra — Zonal AWWA"
+          data-area="50 (I) Para Bde">
+          <div class="venture-img-wrap">
+            <img src="Images/ventures/tajmahal.jpg" alt="Agra - 50 (I) Para Bde AWWA Activities">
+            <span class="venture-area-badge">50 (I) Para Bde</span>
+          </div>
+          <div class="venture-body">
+            <h3>Agra</h3>
+            <span class="venture-cta">View Activities Here &darr;</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- In-Page Zonal Report Viewer (100% Default Zoom, Stays inside CC AWWA portal) -->
+      <div class="venture-viewer" id="ventureViewer" aria-live="polite">
+        <div class="viewer-topbar">
+          <div class="viewer-title-group">
+            <h3 id="viewerTitle">Zonal AWWA</h3>
+            <span class="viewer-badge" id="viewerArea">Central Command</span>
+          </div>
+          <div class="viewer-controls">
+            <a href="#" id="viewerDownload" class="viewer-btn" download>&#11015; Download PDF</a>
+            <button type="button" id="viewerClose" class="viewer-btn viewer-btn-close">&times; Close</button>
+          </div>
+        </div>
+        <div class="viewer-frame-wrap">
+          <iframe id="viewerFrame" title="Zonal AWWA Document"></iframe>
+        </div>
       </div>
     </section>
   </main>
@@ -1472,6 +1734,43 @@
           applyTheme(btn.getAttribute("data-theme-choice"));
         });
       });
+
+      /* In-Page Zonal PDF Viewer (100% Default Zoom) */
+      var ventureCards = document.querySelectorAll(".venture-card-btn");
+      var viewer = document.getElementById("ventureViewer");
+      var viewerTitle = document.getElementById("viewerTitle");
+      var viewerArea = document.getElementById("viewerArea");
+      var viewerFrame = document.getElementById("viewerFrame");
+      var viewerDownload = document.getElementById("viewerDownload");
+      var viewerClose = document.getElementById("viewerClose");
+
+      if (viewer && viewerFrame && ventureCards.length) {
+        ventureCards.forEach(function (card) {
+          card.addEventListener("click", function () {
+            var pdfUrl = card.getAttribute("data-pdf");
+            var title = card.getAttribute("data-title");
+            var area = card.getAttribute("data-area");
+
+            ventureCards.forEach(function (c) { c.classList.remove("active-venture"); });
+            card.classList.add("active-venture");
+
+            viewerTitle.textContent = title;
+            viewerArea.textContent = area;
+            viewerDownload.setAttribute("href", pdfUrl);
+            viewerFrame.setAttribute("src", pdfUrl + "#toolbar=1&navpanes=0&zoom=100");
+            viewer.classList.add("open");
+            viewer.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        });
+
+        if (viewerClose) {
+          viewerClose.addEventListener("click", function () {
+            viewer.classList.remove("open");
+            viewerFrame.setAttribute("src", "");
+            ventureCards.forEach(function (c) { c.classList.remove("active-venture"); });
+          });
+        }
+      }
     })();
   </script>
   <script src="js/image-magnifier.js" defer></script>
