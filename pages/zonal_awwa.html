@@ -578,10 +578,10 @@
       box-shadow: 0 7px 18px rgba(var(--shadow-rgb), 0.28);
     }
 
-    /* 4-Station Ventures Grid */
+    /* 3-Station Zonal AWWA Grid */
     .ventures-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 22px;
     }
 
@@ -828,6 +828,198 @@
       .ventures-grid {
         grid-template-columns: 1fr;
         gap: 16px;
+      }
+    }
+    /* In-Page Zonal Organisation Chart Panel */
+    .zonal-org-panel {
+      display: none;
+      margin-top: 26px;
+      background: linear-gradient(180deg, var(--surface) 0%, var(--surface-soft) 100%);
+      border: 1.5px solid var(--border-strong);
+      border-top: 4px solid var(--primary-mid);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(var(--shadow-rgb), 0.12);
+    }
+
+    .zonal-org-panel.open {
+      display: block;
+    }
+
+    .org-body {
+      padding: 26px 22px 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .org-tier {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .org-tier-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--primary);
+      background: var(--tint-pill);
+      border: 1px solid var(--border-strong);
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .org-stem {
+      width: 2.5px;
+      height: 24px;
+      background: linear-gradient(180deg, var(--accent) 0%, var(--primary-light) 100%);
+      margin: 8px 0;
+      border-radius: 999px;
+    }
+
+    .org-leader-card {
+      width: 100%;
+      max-width: 310px;
+      background: linear-gradient(180deg, var(--surface) 0%, var(--tint-bg) 100%);
+      border: 2px solid var(--accent);
+      border-radius: 16px;
+      padding: 20px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(var(--shadow-rgb), 0.14);
+    }
+
+    .org-leader-card .org-avatar {
+      width: 118px;
+      height: 142px;
+    }
+
+    .org-leader-card h4 {
+      font-size: 17px;
+    }
+
+    .org-grid {
+      width: 100%;
+      display: grid;
+      gap: 18px;
+      justify-content: center;
+    }
+
+    .org-grid-2 {
+      max-width: 640px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .org-grid-3 {
+      max-width: 940px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .org-grid-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .org-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-bottom: 3.5px solid var(--primary-light);
+      border-radius: 14px;
+      padding: 16px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(var(--shadow-rgb), 0.06);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .org-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+      border-bottom-color: var(--accent);
+      box-shadow: 0 10px 22px rgba(var(--shadow-rgb), 0.14);
+    }
+
+    .org-avatar {
+      width: 100px;
+      height: 120px;
+      padding: 3px;
+      border-radius: 50%;
+      background: linear-gradient(150deg, var(--primary-dark) 0%, var(--primary-light) 50%, var(--accent) 100%);
+      box-shadow: 0 5px 14px rgba(var(--shadow-rgb), 0.14);
+      margin-bottom: 12px;
+      flex-shrink: 0;
+    }
+
+    .org-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 50%;
+      border: 2.5px solid #ffffff;
+      display: block;
+      background: #ffffff;
+    }
+
+    .org-card h4,
+    .org-leader-card h4 {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--primary);
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .org-role {
+      width: 100%;
+      flex: 1;
+      padding: 8px 10px;
+      background: var(--tint-bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 11.8px;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.45;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      text-align: center;
+    }
+
+    .org-role .org-role-title {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    @media (max-width: 1060px) {
+      .org-grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .org-grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .org-body {
+        padding: 18px 12px 22px;
+      }
+      .org-grid-2,
+      .org-grid-3,
+      .org-grid-4 {
+        grid-template-columns: 1fr;
       }
     }
     /* 5. FOOTER & VISITOR COUNTER */
@@ -1452,7 +1644,7 @@
       <div class="ventures-grid">
         <!-- 1. Bareilly -->
         <button type="button" class="venture-card venture-card-btn"
-          data-pdf="../data/files/zonal_awwa/zonal_awwa_bareilly.pdf"
+          data-org="bareilly"
           data-title="Bareilly — Zonal AWWA"
           data-area="UB Area">
           <div class="venture-img-wrap">
@@ -1461,13 +1653,13 @@
           </div>
           <div class="venture-body">
             <h3>Bareilly</h3>
-            <span class="venture-cta">View Activities Here &darr;</span>
+            <span class="venture-cta">View Organisation &darr;</span>
           </div>
         </button>
 
         <!-- 2. Jabalpur -->
         <button type="button" class="venture-card venture-card-btn"
-          data-pdf="../data/files/zonal_awwa/zonal_awwa_jabalpur.pdf"
+          data-org="jabalpur"
           data-title="Jabalpur — Zonal AWWA"
           data-area="MB Area">
           <div class="venture-img-wrap">
@@ -1476,26 +1668,11 @@
           </div>
           <div class="venture-body">
             <h3>Jabalpur</h3>
-            <span class="venture-cta">View Activities Here &darr;</span>
+            <span class="venture-cta">View Organisation &darr;</span>
           </div>
         </button>
 
-        <!-- 3. Lucknow -->
-        <button type="button" class="venture-card venture-card-btn"
-          data-pdf="../data/files/zonal_awwa/zonal_awwa_lucknow.pdf"
-          data-title="Lucknow — Zonal AWWA"
-          data-area="MUPSA • Lucknow">
-          <div class="venture-img-wrap">
-            <img src="../data/Images/activities_and_ventures/Lucknow.jpg" alt="Lucknow - MUPSA AWWA Activities">
-            <span class="venture-area-badge">MUPSA &bull; Lucknow</span>
-          </div>
-          <div class="venture-body">
-            <h3>Lucknow</h3>
-            <span class="venture-cta">View Activities Here &darr;</span>
-          </div>
-        </button>
-
-        <!-- 4. Agra -->
+        <!-- 3. Agra -->
         <button type="button" class="venture-card venture-card-btn"
           data-pdf="../data/files/zonal_awwa/zonal_awwa_agra.pdf"
           data-title="Agra — Zonal AWWA"
@@ -1506,11 +1683,24 @@
           </div>
           <div class="venture-body">
             <h3>Agra</h3>
-            <span class="venture-cta">View Activities Here &darr;</span>
+            <span class="venture-cta">View Organisation &darr;</span>
           </div>
         </button>
       </div>
 
+      <!-- In-Page Zonal Organisation Chart Panel -->
+      <div class="zonal-org-panel" id="zonalOrgPanel" aria-live="polite">
+        <div class="viewer-topbar">
+          <div class="viewer-title-group">
+            <h3 id="orgPanelTitle">Zonal AWWA Organisation</h3>
+            <span class="viewer-badge" id="orgPanelBadge">Central Command</span>
+          </div>
+          <div class="viewer-controls">
+            <button type="button" id="orgCloseBtn" class="viewer-btn viewer-btn-close">&times; Close</button>
+          </div>
+        </div>
+        <div class="org-body" id="orgPanelBody"></div>
+      </div>
       <!-- In-Page Zonal Report Viewer (100% Default Zoom, Stays inside CC AWWA portal) -->
       <div class="venture-viewer" id="ventureViewer" aria-live="polite">
         <div class="viewer-topbar">
@@ -1734,7 +1924,172 @@
         });
       });
 
-      /* In-Page Zonal PDF Viewer (100% Default Zoom) */
+      /* In-Page Zonal Organisation Chart & PDF Viewer */
+      var ZONAL_ORGS = {
+        bareilly: {
+          title: "Organisation — HQ Uttar Bharat (Bareilly)",
+          badge: "UB Area • 12 Members",
+          leader: {
+            name: "Mrs Navjeet Kaur",
+            img: "../data/Images/organisation_and_committee/blank_face.jpg",
+            lines: ["Zonal President AWWA", "Uttar Bharat"]
+          },
+          tiers: [
+            {
+              label: "Zonal Office Bearers",
+              cols: 3,
+              members: [
+                {
+                  name: "Mrs Rajbir Gill",
+                  img: "../data/Images/zonal_awwa/bareilly/Mrs%20Rajbir%20Gill.jpg",
+                  lines: ["Zonal Vice President AWWA", "HQ Uttar Bharat"]
+                },
+                {
+                  name: "Mrs Veenu Bhadoria",
+                  img: "../data/Images/zonal_awwa/bareilly/Mrs%20Veenu%20Bhadoria.jpg",
+                  lines: ["Gen Secy AWWA", "HQ Uttar Bharat"]
+                },
+                {
+                  name: "Mrs Shilpi Baswan",
+                  img: "../data/Images/zonal_awwa/bareilly/Mrs%20Shilpi%20Baswan.jpg",
+                  lines: ["Secy AWWA", "HQ Uttar Bharat"]
+                }
+              ]
+            },
+            {
+              label: "Chairpersons & Directors FWO",
+              cols: 4,
+              members: [
+                {
+                  name: "Mrs Neelam Jha",
+                  img: "../data/Images/zonal_awwa/bareilly/Mrs%20Neelam%20Jha.jpg",
+                  lines: ["Chairperson", "FWO 14 Inf Div"]
+                },
+                {
+                  name: "—",
+                  img: "../data/Images/organisation_and_committee/blank_face.jpg",
+                  lines: ["Chairperson", "FWO HQ UKSA"]
+                },
+                {
+                  name: "Mrs Sonia Thakur",
+                  img: "../data/Images/zonal_awwa/bareilly/Mrs%20Sonia%20Thakur.jpg",
+                  lines: ["Chairperson", "FWO HQ PUPSA"]
+                },
+                {
+                  name: "Mrs Priyanka Batra",
+                  img: "../data/Images/zonal_awwa/bareilly/Mrs%20Priyanka%20Batra.jpg",
+                  lines: ["Director", "FWO HQ 9 (I) Mtn Bde Gp"]
+                },
+                {
+                  name: "Mrs Tulika Shahaney",
+                  img: "../data/Images/zonal_awwa/bareilly/Mrs%20Tulika%20Shahaney.jpg",
+                  lines: ["Director", "FWO HQ 119 (I) Inf Bde Gp"]
+                },
+                {
+                  name: "Mrs Shubham Kanodia",
+                  img: "../data/Images/zonal_awwa/bareilly/Mrs%20Shubham%20Kanodia.jpg",
+                  lines: ["Director", "FWO HQ 136 (I) Inf Bde Gp"]
+                },
+                {
+                  name: "Mrs Ruchita Maheshwari",
+                  img: "../data/Images/zonal_awwa/bareilly/Mrs%20Ruchita%20Maheshwari.jpg",
+                  lines: ["Director", "FWO HQ 23 Arty Bde"]
+                },
+                {
+                  name: "Mrs Aparna Beecham",
+                  img: "../data/Images/zonal_awwa/bareilly/Mrs%20Aparna%20Beecham.jpg",
+                  lines: ["Director", "FWO HQ 621 (I) AD Bde"]
+                }
+              ]
+            }
+          ]
+        },
+        jabalpur: {
+          title: "Zonal AWWA Team — HQ MB Area (Jabalpur)",
+          badge: "MB Area • 5 Members",
+          leader: {
+            name: "Mrs Harpreet Kaur Vandra",
+            img: "../data/Images/organisation_and_committee/Mrs_Harpreet_Kaur_Vandra.png",
+            lines: ["Zonal President AWWA", "MB Area"]
+          },
+          tiers: [
+            {
+              label: "Zonal Office Bearers",
+              cols: 2,
+              members: [
+                {
+                  name: "Mrs Anika Gautam",
+                  img: "../data/Images/zonal_awwa/jabalpur/Mrs%20Anika%20Gautam.jpg",
+                  lines: ["Zonal Vice President AWWA", "MB Area"]
+                },
+                {
+                  name: "Mrs Rashmi Malhotra",
+                  img: "../data/Images/zonal_awwa/jabalpur/Mrs%20Rashmi%20Malhotra.jpg",
+                  lines: ["General Secretary AWWA", "MB Area"]
+                }
+              ]
+            },
+            {
+              label: "Chairpersons FWO — Sub Areas",
+              cols: 2,
+              members: [
+                {
+                  name: "Mrs Deepika Dagar",
+                  img: "../data/Images/zonal_awwa/jabalpur/Mrs%20Deepika%20Dagar.jpg",
+                  lines: ["Offg Chairperson FWO", "Purva UP & MP Sub Area"]
+                },
+                {
+                  name: "Mrs Padmaja Shankar",
+                  img: "../data/Images/zonal_awwa/jabalpur/Mrs%20Padmaja%20Shankar.png",
+                  lines: ["Chairperson FWO", "Chhattisgarh & Odisha Sub Area"]
+                }
+              ]
+            }
+          ]
+        }
+      };
+
+      function buildRoleHtml(lines) {
+        return lines.map(function (ln, idx) {
+          return '<span' + (idx === 0 ? ' class="org-role-title"' : '') + '>' + ln + '</span>';
+        }).join("");
+      }
+
+      function renderOrgChart(orgKey) {
+        var data = ZONAL_ORGS[orgKey];
+        if (!data || !orgPanel || !orgBody) return;
+        orgTitle.textContent = data.title;
+        orgBadge.textContent = data.badge;
+
+        var html = [];
+        html.push('<div class="org-tier">');
+        html.push('<span class="org-tier-label">Zonal President</span>');
+        html.push('<div class="org-leader-card">');
+        html.push('<div class="org-avatar"><img src="' + data.leader.img + '" alt="' + data.leader.name + '"></div>');
+        html.push('<h4>' + data.leader.name + '</h4>');
+        html.push('<p class="org-role">' + buildRoleHtml(data.leader.lines) + '</p>');
+        html.push('</div></div>');
+
+        data.tiers.forEach(function (tier) {
+          html.push('<div class="org-stem" aria-hidden="true"></div>');
+          html.push('<div class="org-tier">');
+          html.push('<span class="org-tier-label">' + tier.label + '</span>');
+          html.push('<div class="org-grid org-grid-' + tier.cols + '">');
+          tier.members.forEach(function (m) {
+            html.push('<div class="org-card">');
+            html.push('<div class="org-avatar"><img src="' + m.img + '" alt="' + m.name + '"></div>');
+            html.push('<h4>' + m.name + '</h4>');
+            html.push('<p class="org-role">' + buildRoleHtml(m.lines) + '</p>');
+            html.push('</div>');
+          });
+          html.push('</div></div>');
+        });
+
+        orgBody.innerHTML = html.join("");
+        orgPanel.classList.add("open");
+        orgPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
       var ventureCards = document.querySelectorAll(".venture-card-btn");
       var viewer = document.getElementById("ventureViewer");
       var viewerTitle = document.getElementById("viewerTitle");
@@ -1742,10 +2097,16 @@
       var viewerFrame = document.getElementById("viewerFrame");
       var viewerDownload = document.getElementById("viewerDownload");
       var viewerClose = document.getElementById("viewerClose");
+      var orgPanel = document.getElementById("zonalOrgPanel");
+      var orgTitle = document.getElementById("orgPanelTitle");
+      var orgBadge = document.getElementById("orgPanelBadge");
+      var orgBody = document.getElementById("orgPanelBody");
+      var orgClose = document.getElementById("orgCloseBtn");
 
-      if (viewer && viewerFrame && ventureCards.length) {
+      if (ventureCards.length) {
         ventureCards.forEach(function (card) {
           card.addEventListener("click", function () {
+            var orgKey = card.getAttribute("data-org");
             var pdfUrl = card.getAttribute("data-pdf");
             var title = card.getAttribute("data-title");
             var area = card.getAttribute("data-area");
@@ -1753,12 +2114,21 @@
             ventureCards.forEach(function (c) { c.classList.remove("active-venture"); });
             card.classList.add("active-venture");
 
-            viewerTitle.textContent = title;
-            viewerArea.textContent = area;
-            viewerDownload.setAttribute("href", pdfUrl);
-            viewerFrame.setAttribute("src", pdfUrl + "#toolbar=1&navpanes=0&zoom=100");
-            viewer.classList.add("open");
-            viewer.scrollIntoView({ behavior: "smooth", block: "start" });
+            if (orgKey && ZONAL_ORGS[orgKey]) {
+              if (viewer) {
+                viewer.classList.remove("open");
+                if (viewerFrame) viewerFrame.setAttribute("src", "");
+              }
+              renderOrgChart(orgKey);
+            } else if (pdfUrl && viewer && viewerFrame) {
+              if (orgPanel) orgPanel.classList.remove("open");
+              viewerTitle.textContent = title;
+              viewerArea.textContent = area;
+              viewerDownload.setAttribute("href", pdfUrl);
+              viewerFrame.setAttribute("src", pdfUrl + "#toolbar=1&navpanes=0&zoom=100");
+              viewer.classList.add("open");
+              viewer.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
           });
         });
 
@@ -1766,6 +2136,13 @@
           viewerClose.addEventListener("click", function () {
             viewer.classList.remove("open");
             viewerFrame.setAttribute("src", "");
+            ventureCards.forEach(function (c) { c.classList.remove("active-venture"); });
+          });
+        }
+
+        if (orgClose) {
+          orgClose.addEventListener("click", function () {
+            orgPanel.classList.remove("open");
             ventureCards.forEach(function (c) { c.classList.remove("active-venture"); });
           });
         }
