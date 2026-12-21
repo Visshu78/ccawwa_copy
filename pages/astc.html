@@ -1924,11 +1924,11 @@
         });
       });
 
-      var astcTimer = setInterval(function () { showAstcSlide(astcIndex + 1); }, 4200);
+      var astcTimer = setInterval(function () { showAstcSlide(astcIndex + 1); }, 7000);
       if (astcStage) {
         astcStage.addEventListener("mouseenter", function () { clearInterval(astcTimer); });
         astcStage.addEventListener("mouseleave", function () {
-          astcTimer = setInterval(function () { showAstcSlide(astcIndex + 1); }, 4200);
+          astcTimer = setInterval(function () { showAstcSlide(astcIndex + 1); }, 7000);
         });
       }
 

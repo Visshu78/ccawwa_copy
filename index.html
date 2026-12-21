@@ -527,7 +527,7 @@
       width: 100%;
     }
 
-    /* Pure-CSS Auto Right-to-Left 4-Card Slideshow (3.5s hold + 0.5s smooth slide = 16s cycle) */
+    /* Pure-CSS Auto Right-to-Left 4-Card Slideshow (6.44s hold + 0.56s smooth slide = 7s/slide, 28s cycle) */
     #slide-auto:checked~.slides .slide {
       display: flex;
       position: absolute;
@@ -536,7 +536,7 @@
       z-index: 1;
       pointer-events: none;
       transform: translateX(100%);
-      animation: autoSlideRTL 16s linear infinite;
+      animation: autoSlideRTL 28s linear infinite;
     }
 
     #slide-auto:checked~.slides .slide-1 {
@@ -546,15 +546,15 @@
     }
 
     #slide-auto:checked~.slides .slide-2 {
-      animation-delay: -12s;
+      animation-delay: -21s;
     }
 
     #slide-auto:checked~.slides .slide-3 {
-      animation-delay: -8s;
+      animation-delay: -14s;
     }
 
     #slide-auto:checked~.slides .slide-4 {
-      animation-delay: -4s;
+      animation-delay: -7s;
     }
 
     .hero-slider:hover .slide {
@@ -569,7 +569,7 @@
         pointer-events: auto;
       }
 
-      21.875% {
+      23% {
         transform: translateX(0%);
         opacity: 1;
         z-index: 5;
@@ -590,14 +590,14 @@
         pointer-events: none;
       }
 
-      96.8% {
+      97.9% {
         transform: translateX(100%);
         opacity: 0;
         z-index: 1;
         pointer-events: none;
       }
 
-      96.875% {
+      98% {
         transform: translateX(100%);
         opacity: 1;
         z-index: 6;

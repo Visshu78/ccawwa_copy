@@ -1,7 +1,14 @@
 (function () {
   "use strict";
 
-  /* Universal inline PDF.js viewer — runs consistently on Mobile, Mobile Desktop View, Tablet & Desktop */
+  /* Local file:// protocol blocks PDF.js XHR/fetch via browser CORS — keep native iframe locally */
+  if (window.location.protocol === "file:") return;
+
+  var ua = navigator.userAgent || "";
+  var isMobileUA = /Android|iPhone|iPad|iPod|Mobile|webOS|BlackBerry|IEMobile|Opera Mini/i.test(ua);
+  var canNativePdf = !isMobileUA && navigator.pdfViewerEnabled !== false;
+
+  /* Universal inline PDF.js viewer — runs on http(s) across Mobile, Mobile Desktop View, Tablet & Desktop */
 
   var PDFJS_URL = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
   var WORKER_URL = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
@@ -175,6 +182,12 @@
 
     function showFallback() {
       if (shell.dataset.renderToken !== renderToken) return;
+      /* If PDF.js CDN is blocked/unavailable on a browser with native inline PDF support, restore the iframe directly */
+      if (canNativePdf) {
+        shell.style.display = "none";
+        iframe.style.display = "";
+        return;
+      }
       if (infoEl) infoEl.textContent = "PDF Document";
       pagesEl.innerHTML =
         '<div class="mobile-pdf-fallback">' +
