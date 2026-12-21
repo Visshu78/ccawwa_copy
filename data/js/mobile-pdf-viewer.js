@@ -2,12 +2,19 @@
   "use strict";
 
   var ua = navigator.userAgent || "";
-  var isMobile =
-    /Android|iPhone|iPad|iPod|Mobile|webOS|BlackBerry|IEMobile|Opera Mini/i.test(ua) ||
-    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var isMobileUA = /Android|iPhone|iPad|iPod|Mobile|webOS|BlackBerry|IEMobile|Opera Mini/i.test(ua);
+  var isTouchDevice = (navigator.maxTouchPoints > 0) || ("ontouchstart" in window);
+  var hasCoarsePointer = false;
+  try {
+    hasCoarsePointer = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+  } catch (e) {}
+  /* Mobile browsers in "Desktop site" mode spoof the User-Agent, but still report
+     pdfViewerEnabled === false and coarse touch pointer — detect all of them! */
+  var noInlinePdf = (typeof navigator.pdfViewerEnabled === "boolean" && navigator.pdfViewerEnabled === false);
+  var usePdfJs = isMobileUA || noInlinePdf || (isTouchDevice && hasCoarsePointer);
 
-  /* Desktop browsers have native inline PDF viewers in iframes */
-  if (!isMobile) return;
+  /* Real desktop browsers with built-in inline PDF support keep their native iframe viewer */
+  if (!usePdfJs) return;
 
   var PDFJS_URL = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
   var WORKER_URL = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
