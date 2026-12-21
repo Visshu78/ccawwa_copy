@@ -1783,7 +1783,7 @@
         <span class="visitor-digits" id="visitor-digits">
           <span class="visitor-digit">0</span>
           <span class="visitor-digit">0</span>
-          <span class="visitor-digit">0</span>
+          <span class="visitor-digit">3</span>
           <span class="visitor-digit">0</span>
         </span>
       </div>
@@ -1793,8 +1793,8 @@
 
   <script>
     (function () {
-      var BASE_COUNT = 0;
-      var STORAGE_KEY = "ccawwa_visitor_count_v3";
+      var BASE_COUNT = 30;
+      var STORAGE_KEY = "ccawwa_visitor_count_live";
       var SESSION_KEY = "ccawwa_visitor_counted_v2";
       var container = document.getElementById("visitor-digits");
 
@@ -1819,19 +1819,17 @@
         renderVisitorCount(count);
       }
 
+            /* Global Direct Counter (works on any static server, no backend required) */
       if (window.location.protocol === "http:" || window.location.protocol === "https:") {
-        var alreadyCounted = false;
-        try {
-          alreadyCounted = !!sessionStorage.getItem(SESSION_KEY);
-        } catch (e) {}
-
-        var apiUrl = "/api/visitors";
-        var LAST_HIT_KEY = "ccawwa_last_hit_v3";
+        var COUNTER_HIT = "https://abacus.jasoncameron.dev/hit/ccawwa-central-command-visshu78/visits_live";
+        var COUNTER_PEEK = "https://abacus.jasoncameron.dev/get/ccawwa-central-command-visshu78/visits_live";
+        var apiUrl = COUNTER_HIT;
+        var LAST_HIT_KEY = "ccawwa_last_hit_live";
         try {
           var lastHit = parseInt(localStorage.getItem(LAST_HIT_KEY), 10);
           var nowTs = Date.now();
           if (document.prerendering || (!isNaN(lastHit) && nowTs - lastHit < 5000)) {
-            apiUrl = "/api/visitors?peek=1";
+            apiUrl = COUNTER_PEEK;
           } else {
             localStorage.setItem(LAST_HIT_KEY, String(nowTs));
           }
@@ -1839,9 +1837,9 @@
         if (document.prerendering) {
           document.addEventListener("prerenderingchange", function () {
             try { localStorage.setItem(LAST_HIT_KEY, String(Date.now())); } catch (e) {}
-            fetch("/api/visitors", { cache: "no-store" })
+            fetch(COUNTER_HIT, { cache: "no-store" })
               .then(function (r) { return r.ok ? r.json() : null; })
-              .then(function (d) { if (d && typeof d.count === "number") renderVisitorCount(d.count); })
+              .then(function (d) { if (d && typeof d.value === "number") renderVisitorCount(BASE_COUNT + d.value); })
               .catch(function () {});
           }, { once: true });
         }
@@ -1851,11 +1849,12 @@
             return r.json();
           })
           .then(function (data) {
-            if (data && typeof data.count === "number" && data.count >= BASE_COUNT) {
-              renderVisitorCount(data.count);
+            if (data && typeof data.value === "number") {
+              var countVal = BASE_COUNT + data.value;
+              renderVisitorCount(countVal);
               try {
                 sessionStorage.setItem(SESSION_KEY, "1");
-                localStorage.setItem(STORAGE_KEY, String(data.count));
+                localStorage.setItem(STORAGE_KEY, String(countVal));
               } catch (e) {}
             } else {
               runLocalFallback();
