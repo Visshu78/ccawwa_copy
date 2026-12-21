@@ -910,19 +910,36 @@
       display: grid;
       gap: 18px;
       justify-content: center;
+      position: relative;
+      padding-top: 14px;
+    }
+
+    .org-grid::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 12%;
+      right: 12%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent 0%, var(--accent) 15%, var(--accent) 85%, transparent 100%);
+      opacity: 0.75;
     }
 
     .org-grid-2 {
-      max-width: 640px;
+      max-width: 580px;
+      margin: 0 auto;
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .org-grid-3 {
-      max-width: 940px;
+      max-width: 860px;
+      margin: 0 auto;
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .org-grid-4 {
+      max-width: 1120px;
+      margin: 0 auto;
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
@@ -973,7 +990,7 @@
     .org-leader-card h4 {
       font-family: Georgia, "Times New Roman", serif;
       color: var(--primary);
-      font-size: 14.5px;
+      font-size: 15px;
       font-weight: 700;
       line-height: 1.3;
       margin-bottom: 8px;
@@ -986,7 +1003,7 @@
       background: var(--tint-bg);
       border: 1px solid var(--border);
       border-radius: 9px;
-      font-size: 11.8px;
+      font-size: 12.2px;
       font-weight: 600;
       color: var(--text-muted);
       line-height: 1.45;
@@ -1941,17 +1958,17 @@
               members: [
                 {
                   name: "Mrs Rajbir Gill",
-                  img: "../data/Images/zonal_awwa/bareilly/Mrs%20Rajbir%20Gill.jpg",
+                  img: "../data/Images/zonal_awwa/bareilly/Mrs_Rajbir_Gill.jpg",
                   lines: ["Zonal Vice President AWWA", "HQ Uttar Bharat"]
                 },
                 {
                   name: "Mrs Veenu Bhadoria",
-                  img: "../data/Images/zonal_awwa/bareilly/Mrs%20Veenu%20Bhadoria.jpg",
+                  img: "../data/Images/zonal_awwa/bareilly/Mrs_Veenu_Bhadoria.jpg",
                   lines: ["Gen Secy AWWA", "HQ Uttar Bharat"]
                 },
                 {
                   name: "Mrs Shilpi Baswan",
-                  img: "../data/Images/zonal_awwa/bareilly/Mrs%20Shilpi%20Baswan.jpg",
+                  img: "../data/Images/zonal_awwa/bareilly/Mrs_Shilpi_Baswan.jpg",
                   lines: ["Secy AWWA", "HQ Uttar Bharat"]
                 }
               ]
@@ -1962,7 +1979,7 @@
               members: [
                 {
                   name: "Mrs Neelam Jha",
-                  img: "../data/Images/zonal_awwa/bareilly/Mrs%20Neelam%20Jha.jpg",
+                  img: "../data/Images/zonal_awwa/bareilly/Mrs_Neelam_Jha.jpg",
                   lines: ["Chairperson", "FWO 14 Inf Div"]
                 },
                 {
@@ -1972,32 +1989,32 @@
                 },
                 {
                   name: "Mrs Sonia Thakur",
-                  img: "../data/Images/zonal_awwa/bareilly/Mrs%20Sonia%20Thakur.jpg",
+                  img: "../data/Images/zonal_awwa/bareilly/Mrs_Sonia_Thakur.jpg",
                   lines: ["Chairperson", "FWO HQ PUPSA"]
                 },
                 {
                   name: "Mrs Priyanka Batra",
-                  img: "../data/Images/zonal_awwa/bareilly/Mrs%20Priyanka%20Batra.jpg",
+                  img: "../data/Images/zonal_awwa/bareilly/Mrs_Priyanka_Batra.jpg",
                   lines: ["Director", "FWO HQ 9 (I) Mtn Bde Gp"]
                 },
                 {
                   name: "Mrs Tulika Shahaney",
-                  img: "../data/Images/zonal_awwa/bareilly/Mrs%20Tulika%20Shahaney.jpg",
+                  img: "../data/Images/zonal_awwa/bareilly/Mrs_Tulika_Shahaney.jpg",
                   lines: ["Director", "FWO HQ 119 (I) Inf Bde Gp"]
                 },
                 {
                   name: "Mrs Shubham Kanodia",
-                  img: "../data/Images/zonal_awwa/bareilly/Mrs%20Shubham%20Kanodia.jpg",
+                  img: "../data/Images/zonal_awwa/bareilly/Mrs_Shubham_Kanodia.jpg",
                   lines: ["Director", "FWO HQ 136 (I) Inf Bde Gp"]
                 },
                 {
                   name: "Mrs Ruchita Maheshwari",
-                  img: "../data/Images/zonal_awwa/bareilly/Mrs%20Ruchita%20Maheshwari.jpg",
+                  img: "../data/Images/zonal_awwa/bareilly/Mrs_Ruchita_Maheshwari.jpg",
                   lines: ["Director", "FWO HQ 23 Arty Bde"]
                 },
                 {
                   name: "Mrs Aparna Beecham",
-                  img: "../data/Images/zonal_awwa/bareilly/Mrs%20Aparna%20Beecham.jpg",
+                  img: "../data/Images/zonal_awwa/bareilly/Mrs_Aparna_Beecham.jpg",
                   lines: ["Director", "FWO HQ 621 (I) AD Bde"]
                 }
               ]
@@ -2019,12 +2036,12 @@
               members: [
                 {
                   name: "Mrs Anika Gautam",
-                  img: "../data/Images/zonal_awwa/jabalpur/Mrs%20Anika%20Gautam.jpg",
+                  img: "../data/Images/zonal_awwa/jabalpur/Mrs_Anika_Gautam.jpg",
                   lines: ["Zonal Vice President AWWA", "MB Area"]
                 },
                 {
                   name: "Mrs Rashmi Malhotra",
-                  img: "../data/Images/zonal_awwa/jabalpur/Mrs%20Rashmi%20Malhotra.jpg",
+                  img: "../data/Images/zonal_awwa/jabalpur/Mrs_Rashmi_Malhotra.jpg",
                   lines: ["General Secretary AWWA", "MB Area"]
                 }
               ]
@@ -2035,12 +2052,12 @@
               members: [
                 {
                   name: "Mrs Deepika Dagar",
-                  img: "../data/Images/zonal_awwa/jabalpur/Mrs%20Deepika%20Dagar.jpg",
+                  img: "../data/Images/zonal_awwa/jabalpur/Mrs_Deepika_Dagar.jpg",
                   lines: ["Offg Chairperson FWO", "Purva UP & MP Sub Area"]
                 },
                 {
                   name: "Mrs Padmaja Shankar",
-                  img: "../data/Images/zonal_awwa/jabalpur/Mrs%20Padmaja%20Shankar.png",
+                  img: "../data/Images/zonal_awwa/jabalpur/Mrs_Padmaja_Shankar.png",
                   lines: ["Chairperson FWO", "Chhattisgarh & Odisha Sub Area"]
                 }
               ]
