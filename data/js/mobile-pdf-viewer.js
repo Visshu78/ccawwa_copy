@@ -140,12 +140,12 @@
       shell.className = "mobile-pdf-shell";
       shell.innerHTML =
         '<div class="mobile-pdf-bar">' +
-          '<span class="mobile-pdf-info">Loading PDF&hellip;</span>' +
-          '<div class="mobile-pdf-controls">' +
-            '<button type="button" class="mobile-pdf-btn" data-act="zoom-out" aria-label="Zoom Out">&minus;</button>' +
-            '<button type="button" class="mobile-pdf-btn" data-act="zoom-in" aria-label="Zoom In">+</button>' +
-            '<a class="mobile-pdf-btn mobile-pdf-btn-primary" data-act="open" target="_blank" rel="noopener noreferrer">Open Full</a>' +
-          "</div>" +
+        '<span class="mobile-pdf-info">Loading PDF&hellip;</span>' +
+        '<div class="mobile-pdf-controls">' +
+        '<button type="button" class="mobile-pdf-btn" data-act="zoom-out" aria-label="Zoom Out">&minus;</button>' +
+        '<button type="button" class="mobile-pdf-btn" data-act="zoom-in" aria-label="Zoom In">+</button>' +
+        '<a class="mobile-pdf-btn mobile-pdf-btn-primary" data-act="open" target="_blank" rel="noopener noreferrer">Open Full</a>' +
+        "</div>" +
         "</div>" +
         '<div class="mobile-pdf-pages"><div class="mobile-pdf-status">Loading document&hellip;</div></div>';
       parent.appendChild(shell);
@@ -178,11 +178,11 @@
       if (infoEl) infoEl.textContent = "PDF Document";
       pagesEl.innerHTML =
         '<div class="mobile-pdf-fallback">' +
-          "<p>Tap below to view or download this PDF document on your device.</p>" +
-          '<div class="mobile-pdf-controls">' +
-            '<a class="mobile-pdf-btn mobile-pdf-btn-primary" href="' + pdfUrl + '" target="_blank" rel="noopener noreferrer">Open PDF</a>' +
-            '<a class="mobile-pdf-btn" href="' + pdfUrl + '" download>Download PDF</a>' +
-          "</div>" +
+        "<p>Tap below to view or download this PDF document on your device.</p>" +
+        '<div class="mobile-pdf-controls">' +
+        '<a class="mobile-pdf-btn mobile-pdf-btn-primary" href="' + pdfUrl + '" target="_blank" rel="noopener noreferrer">Open PDF</a>' +
+        '<a class="mobile-pdf-btn" href="' + pdfUrl + '" download>Download PDF</a>' +
+        "</div>" +
         "</div>";
     }
 
