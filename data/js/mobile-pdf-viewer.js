@@ -1,20 +1,7 @@
 (function () {
   "use strict";
 
-  var ua = navigator.userAgent || "";
-  var isMobileUA = /Android|iPhone|iPad|iPod|Mobile|webOS|BlackBerry|IEMobile|Opera Mini/i.test(ua);
-  var isTouchDevice = (navigator.maxTouchPoints > 0) || ("ontouchstart" in window);
-  var hasCoarsePointer = false;
-  try {
-    hasCoarsePointer = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
-  } catch (e) {}
-  /* Mobile browsers in "Desktop site" mode spoof the User-Agent, but still report
-     pdfViewerEnabled === false and coarse touch pointer — detect all of them! */
-  var noInlinePdf = (typeof navigator.pdfViewerEnabled === "boolean" && navigator.pdfViewerEnabled === false);
-  var usePdfJs = isMobileUA || noInlinePdf || (isTouchDevice && hasCoarsePointer);
-
-  /* Real desktop browsers with built-in inline PDF support keep their native iframe viewer */
-  if (!usePdfJs) return;
+  /* Universal inline PDF.js viewer — runs consistently on Mobile, Mobile Desktop View, Tablet & Desktop */
 
   var PDFJS_URL = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
   var WORKER_URL = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
@@ -204,8 +191,11 @@
       pagesEl.innerHTML = "";
       pagesEl.classList.toggle("zoomed", zoomMultiplier > 1);
 
-      var containerWidth = Math.max((pagesEl.clientWidth || window.innerWidth || 340) - 20, 260);
-      var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+      var rawWidth = Math.max((pagesEl.clientWidth || window.innerWidth || 340) - 24, 260);
+      var containerWidth = Math.min(rawWidth, 920);
+      /* Cap canvas DPR on wide viewports so multi-page PDFs never exceed mobile GPU memory */
+      var maxDpr = containerWidth > 620 ? 1.4 : 1.8;
+      var dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
       var total = pdfDoc.numPages;
       if (infoEl) {
         infoEl.textContent = total + (total === 1 ? " Page" : " Pages") + " (" + Math.round(zoomMultiplier * 100) + "%)";
