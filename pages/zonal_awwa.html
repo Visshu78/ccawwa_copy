@@ -578,10 +578,10 @@
       box-shadow: 0 7px 18px rgba(var(--shadow-rgb), 0.28);
     }
 
-    /* 3-Station Zonal AWWA Grid */
+    /* 4-Station Zonal AWWA Grid */
     .ventures-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 22px;
     }
 
@@ -934,7 +934,7 @@
     .org-grid-3 {
       max-width: 860px;
       margin: 0 auto;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
     .org-grid-4 {
@@ -1689,9 +1689,24 @@
           </div>
         </button>
 
-        <!-- 3. Agra -->
+        <!-- 3. MUPSA (Lucknow) -->
         <button type="button" class="venture-card venture-card-btn"
-          data-pdf="../data/files/zonal_awwa/zonal_awwa_agra.pdf"
+          data-org="mupsa"
+          data-title="MUPSA — Zonal AWWA"
+          data-area="MUPSA • Lucknow">
+          <div class="venture-img-wrap">
+            <img src="../data/Images/activities_and_ventures/Lucknow.jpg" alt="MUPSA - Lucknow Zonal AWWA">
+            <span class="venture-area-badge">MUPSA &bull; Lucknow</span>
+          </div>
+          <div class="venture-body">
+            <h3>MUPSA</h3>
+            <span class="venture-cta">View Organisation &darr;</span>
+          </div>
+        </button>
+
+        <!-- 4. Agra -->
+        <button type="button" class="venture-card venture-card-btn"
+          data-org="agra"
           data-title="Agra — Zonal AWWA"
           data-area="50 (I) Para Bde">
           <div class="venture-img-wrap">
@@ -2063,6 +2078,62 @@
               ]
             }
           ]
+        },
+        mupsa: {
+          title: "FWO MUPSA Team — Lucknow",
+          badge: "MUPSA • 3 Members",
+          leaderLabel: "Chairperson FWO",
+          leader: {
+            name: "Mrs Sangeeta Kukrety",
+            img: "../data/Images/organisation_and_committee/Mrs_Sangeeta_Kukrety.jpg",
+            lines: ["Chairperson FWO", "MUPSA"]
+          },
+          tiers: [
+            {
+              label: "FWO Office Bearers",
+              cols: 2,
+              members: [
+                {
+                  name: "—",
+                  img: "../data/Images/organisation_and_committee/blank_face.jpg",
+                  lines: ["Vice Chairperson FWO", "MUPSA"]
+                },
+                {
+                  name: "Mrs Rashim Gangotia",
+                  img: "../data/Images/zonal_awwa/mupsa/Mrs_Rashim_Gangotia.jpeg",
+                  lines: ["Secretary FWO", "MUPSA"]
+                }
+              ]
+            }
+          ]
+        },
+        agra: {
+          title: "FWO 50 (I) Para Bde Team — Agra",
+          badge: "50 (I) Para Bde • 3 Members",
+          leaderLabel: "Director FWO",
+          leader: {
+            name: "Mrs Meenakshi Tyagi",
+            img: "../data/Images/zonal_awwa/agra/Mrs_Meenakshi_Tyagi.jpg",
+            lines: ["Director FWO", "50 (I) Para Bde"]
+          },
+          tiers: [
+            {
+              label: "FWO Office Bearers",
+              cols: 2,
+              members: [
+                {
+                  name: "Mrs Sangeeta Shekhawat",
+                  img: "../data/Images/zonal_awwa/agra/Mrs_Sangeeta_Shekhawat.jpeg",
+                  lines: ["Dy Director FWO", "50 (I) Para Bde"]
+                },
+                {
+                  name: "Mrs Swati Sinha",
+                  img: "../data/Images/zonal_awwa/agra/Mrs_Swati_Sinha.jpeg",
+                  lines: ["Secretary FWO", "50 (I) Para Bde"]
+                }
+              ]
+            }
+          ]
         }
       };
 
@@ -2080,7 +2151,7 @@
 
         var html = [];
         html.push('<div class="org-tier">');
-        html.push('<span class="org-tier-label">Zonal President</span>');
+        html.push('<span class="org-tier-label">' + (data.leaderLabel || "Zonal President") + '</span>');
         html.push('<div class="org-leader-card">');
         html.push('<div class="org-avatar"><img src="' + data.leader.img + '" alt="' + data.leader.name + '"></div>');
         html.push('<h4>' + data.leader.name + '</h4>');
