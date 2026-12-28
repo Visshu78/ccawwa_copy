@@ -1680,7 +1680,7 @@
         <button type="button" class="venture-card venture-card-btn" data-org="bareilly"
           data-title="Bareilly — Zonal AWWA" data-area="UB Area">
           <div class="venture-img-wrap">
-            <img src="../data/Images/activities_and_ventures/Bareilly.jpg" alt="Bareilly - UB Area AWWA Activities">
+            <img src="../data/Images/activities_and_ventures/Bareilly.jpg" alt="Bareilly - UB Area AWWA Activities" loading="lazy" decoding="async">
             <span class="venture-area-badge">UB Area</span>
           </div>
           <div class="venture-body">
@@ -1693,7 +1693,7 @@
         <button type="button" class="venture-card venture-card-btn" data-org="jabalpur"
           data-title="Jabalpur — Zonal AWWA" data-area="MB Area">
           <div class="venture-img-wrap">
-            <img src="../data/Images/activities_and_ventures/Jabalpur.jpg" alt="Jabalpur - MB Area AWWA Activities">
+            <img src="../data/Images/activities_and_ventures/Jabalpur.jpg" alt="Jabalpur - MB Area AWWA Activities" loading="lazy" decoding="async">
             <span class="venture-area-badge">MB Area</span>
           </div>
           <div class="venture-body">
@@ -1706,7 +1706,7 @@
         <button type="button" class="venture-card venture-card-btn" data-org="mupsa" data-title="MUPSA — Zonal AWWA"
           data-area="MUPSA • Lucknow">
           <div class="venture-img-wrap">
-            <img src="../data/Images/activities_and_ventures/Lucknow.jpg" alt="MUPSA - Lucknow Zonal AWWA">
+            <img src="../data/Images/activities_and_ventures/Lucknow.jpg" alt="MUPSA - Lucknow Zonal AWWA" loading="lazy" decoding="async">
             <span class="venture-area-badge">MUPSA &bull; Lucknow</span>
           </div>
           <div class="venture-body">
@@ -1719,7 +1719,7 @@
         <button type="button" class="venture-card venture-card-btn" data-org="agra" data-title="Agra — Zonal AWWA"
           data-area="50 (I) Para Bde">
           <div class="venture-img-wrap">
-            <img src="../data/Images/activities_and_ventures/Agra.jpg" alt="Agra - 50 (I) Para Bde AWWA Activities">
+            <img src="../data/Images/activities_and_ventures/Agra.jpg" alt="Agra - 50 (I) Para Bde AWWA Activities" loading="lazy" decoding="async">
             <span class="venture-area-badge">50 (I) Para Bde</span>
           </div>
           <div class="venture-body">
@@ -2168,7 +2168,7 @@
         html.push('<div class="org-tier">');
         html.push('<span class="org-tier-label">' + (data.leaderLabel || "Zonal President") + '</span>');
         html.push('<div class="org-leader-card">');
-        html.push('<div class="org-avatar"><img src="' + data.leader.img + '" alt="' + data.leader.name + '"></div>');
+        html.push('<div class="org-avatar"><img src="' + data.leader.img + '" alt="' + data.leader.name + '" loading="lazy" decoding="async"></div>');
         html.push('<h4>' + data.leader.name + '</h4>');
         html.push('<p class="org-role">' + buildRoleHtml(data.leader.lines) + '</p>');
         html.push('</div></div>');
@@ -2180,7 +2180,7 @@
           html.push('<div class="org-grid org-grid-' + tier.cols + '">');
           tier.members.forEach(function (m) {
             html.push('<div class="org-card">');
-            html.push('<div class="org-avatar"><img src="' + m.img + '" alt="' + m.name + '"></div>');
+            html.push('<div class="org-avatar"><img src="' + m.img + '" alt="' + m.name + '" loading="lazy" decoding="async"></div>');
             html.push('<h4>' + m.name + '</h4>');
             html.push('<p class="org-role">' + buildRoleHtml(m.lines) + '</p>');
             html.push('</div>');
@@ -2253,7 +2253,7 @@
     })();
   </script>
   <script src="../data/js/image-magnifier.js" defer></script>
-  <script src="../data/js/mobile-pdf-viewer.js?v=2" defer></script>
+  <script src="../data/js/mobile-pdf-viewer.js?v=3" defer></script>
   <script src="../data/js/smooth-ui.js" defer></script>
 </body>
 
