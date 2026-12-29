@@ -1497,7 +1497,7 @@
         <span class="visitor-digits" id="visitor-digits">
           <span class="visitor-digit">0</span>
           <span class="visitor-digit">0</span>
-          <span class="visitor-digit">3</span>
+          <span class="visitor-digit">5</span>
           <span class="visitor-digit">0</span>
         </span>
       </div>
@@ -1507,9 +1507,9 @@
 
   <script>
     (function () {
-      var BASE_COUNT = 30;
-      var STORAGE_KEY = "ccawwa_visitor_count_live";
-      var SESSION_KEY = "ccawwa_visitor_counted_v2";
+      var BASE_COUNT = 50;
+      var STORAGE_KEY = "ccawwa_visitor_count_v3";
+      var SESSION_KEY = "ccawwa_visitor_counted_v3";
       var container = document.getElementById("visitor-digits");
 
       function renderVisitorCount(num) {
@@ -1535,14 +1535,14 @@
 
             /* Global Direct Counter (works on any static server, no backend required) */
       if (window.location.protocol === "http:" || window.location.protocol === "https:") {
-        var COUNTER_HIT = "https://abacus.jasoncameron.dev/hit/ccawwa-central-command-visshu78/visits_live";
-        var COUNTER_PEEK = "https://abacus.jasoncameron.dev/get/ccawwa-central-command-visshu78/visits_live";
+        var COUNTER_HIT = "https://abacus.jasoncameron.dev/hit/ccawwa-central-command-visshu78/visits_live_v2";
+        var COUNTER_PEEK = "https://abacus.jasoncameron.dev/get/ccawwa-central-command-visshu78/visits_live_v2";
         var apiUrl = COUNTER_HIT;
         var LAST_HIT_KEY = "ccawwa_last_hit_live";
         try {
           var lastHit = parseInt(localStorage.getItem(LAST_HIT_KEY), 10);
           var nowTs = Date.now();
-          if (document.prerendering || (!isNaN(lastHit) && nowTs - lastHit < 5000)) {
+          if (document.prerendering || sessionStorage.getItem(SESSION_KEY) || (!isNaN(lastHit) && nowTs - lastHit < 5000)) {
             apiUrl = COUNTER_PEEK;
           } else {
             localStorage.setItem(LAST_HIT_KEY, String(nowTs));
