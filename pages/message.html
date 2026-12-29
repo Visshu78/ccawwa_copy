@@ -673,52 +673,23 @@
     }
 
     .message-body {
+      flex: 1;
+      display: flex;
+      align-items: center;
       background: var(--tint-bg);
       border: 1px solid var(--border);
       border-left: 4px solid var(--accent);
       border-radius: 12px;
-      padding: 26px 30px;
-      margin-bottom: 22px;
+      padding: 28px 32px;
+      margin-bottom: 20px;
     }
 
     .message-text {
-      font-size: 17px;
-      line-height: 1.92;
+      font-size: 17.5px;
+      line-height: 2;
       color: var(--text-main);
       text-align: left;
       margin: 0;
-    }
-
-    .message-pillars {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-bottom: 22px;
-    }
-
-    .pillar-chip {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--accent);
-      border-radius: 10px;
-      padding: 12px 14px;
-      text-align: center;
-      box-shadow: 0 3px 10px rgba(var(--shadow-rgb), 0.05);
-    }
-
-    .pillar-chip strong {
-      display: block;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 14px;
-      color: var(--primary);
-      margin-bottom: 4px;
-    }
-
-    .pillar-chip span {
-      display: block;
-      font-size: 12.5px;
-      color: var(--text-muted);
-      line-height: 1.4;
     }
 
     .message-footer-sign {
@@ -1230,11 +1201,6 @@
         line-height: 1.75;
       }
 
-      .message-pillars {
-        grid-template-columns: 1fr;
-        gap: 10px;
-      }
-
       .footer-brand {
         flex-direction: column;
         align-items: flex-start;
@@ -1439,21 +1405,6 @@
             Let us work together with compassion, commitment and a shared sense of purpose to transform challenges
             into opportunities, empower lives and strengthen the bonds that unite our AWWA family.
           </p>
-        </div>
-
-        <div class="message-pillars" aria-label="Core Focus Areas">
-          <div class="pillar-chip">
-            <strong>Women Empowerment</strong>
-            <span>Skill development, education &amp; entrepreneurship</span>
-          </div>
-          <div class="pillar-chip">
-            <strong>Welfare &amp; Care</strong>
-            <span>Sustained support for families, Veer Naris &amp; veterans</span>
-          </div>
-          <div class="pillar-chip">
-            <strong>Collective Purpose</strong>
-            <span>Inclusion, dignity &amp; mutual support across AWWA</span>
-          </div>
         </div>
 
         <div class="message-footer-sign">
