@@ -38,10 +38,10 @@
     /* Smooth image fade-in for not-yet-loaded images */
     "img.ccawwa-img-loading { opacity: 0; transition: opacity 0.34s ease; }",
     "img.ccawwa-img-loaded { opacity: 1; transition: opacity 0.34s ease; }",
-    /* Floating Back-to-Top Pill (bottom-left so it never overlaps right social dock) */
+    /* Floating Back-to-Top Pill (bottom-right standard web convention) */
     ".ccawwa-top-btn {",
     "  position: fixed;",
-    "  left: 18px;",
+    "  right: 18px;",
     "  bottom: 22px;",
     "  z-index: 998;",
     "  display: inline-flex;",
@@ -54,9 +54,8 @@
     "  border: 1.5px solid var(--accent, #d4a017);",
     "  font-family: inherit;",
     "  font-size: 12px;",
-    "  font-weight: 800;",
-    "  letter-spacing: 0.5px;",
-    "  text-transform: uppercase;",
+    "  font-weight: 700;",
+    "  letter-spacing: 0.3px;",
     "  cursor: pointer;",
     "  box-shadow: 0 6px 20px rgba(var(--shadow-rgb, 92, 54, 38), 0.28);",
     "  opacity: 0;",
@@ -74,7 +73,7 @@
     "  box-shadow: 0 8px 24px rgba(var(--shadow-rgb, 92, 54, 38), 0.36);",
     "}",
     "@media (max-width: 640px) {",
-    "  .ccawwa-top-btn { left: 12px; bottom: 14px; padding: 8px 12px; font-size: 11px; }",
+    "  .ccawwa-top-btn { right: 12px; bottom: 14px; padding: 8px 12px; font-size: 12px; }",
     "}",
     "@media print {",
     "  .ccawwa-top-btn { display: none !important; }",

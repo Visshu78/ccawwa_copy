@@ -278,12 +278,11 @@
 
     .header-center h1 {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(24px, 2.5vw, 38px);
+      font-size: clamp(24px, 2.4vw, 32px);
       font-weight: 900;
       -webkit-text-stroke: 0.45px #8b1b35;
       color: #8b1b35;
-      text-transform: uppercase;
-      letter-spacing: 1.1px;
+      letter-spacing: 0.6px;
       line-height: 1.2;
       text-align: center;
       text-shadow:
@@ -294,11 +293,11 @@
 
     .header-center p {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(16px, 1.65vw, 25px);
+      font-size: clamp(16px, 1.5vw, 24px);
       font-weight: 900;
       -webkit-text-stroke: 0.4px #351620;
       color: #351620;
-      letter-spacing: 3.6px;
+      letter-spacing: 3px;
       margin-top: 8px;
       text-align: center;
       text-shadow:
@@ -347,11 +346,10 @@
       display: inline-block;
       background: #fffdfb;
       color: #3b1723;
-      font-size: 12.2px;
+      font-size: 12px;
       font-weight: 700;
-      padding: 8px 20px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+      padding: 8px 18px;
+      letter-spacing: 0.25px;
       white-space: nowrap;
       border: 1.5px solid #e0bfc8;
       border-radius: 999px;
@@ -384,7 +382,7 @@
       display: flex;
       align-items: center;
       gap: 16px;
-      font-size: 13.5px;
+      font-size: 14px;
     }
 
     .strip-label {
@@ -392,8 +390,8 @@
       color: #fffdf9;
       padding: 4px 14px;
       font-weight: 700;
-      font-size: 11.5px;
-      letter-spacing: 0.7px;
+      font-size: 12px;
+      letter-spacing: 0.5px;
       border-radius: 999px;
       border: 1px solid #d2a65c;
       white-space: nowrap;
@@ -451,7 +449,7 @@
     /* 5. SPLIT HERO: REGIONAL PRESIDENT'S DESK (LEFT) + 4-IMAGE SHOWCASE CAROUSEL (RIGHT) */
     .hero-section {
       display: grid;
-      grid-template-columns: 410px 1fr;
+      grid-template-columns: 360px 1fr;
       gap: 18px;
       align-items: stretch;
       margin-bottom: 30px;
@@ -463,7 +461,7 @@
       border: 1.5px solid #e7d1d7;
       border-top: 4px solid #c79748;
       padding: 12px;
-      border-radius: 14px;
+      border-radius: 12px;
       box-shadow: 0 6px 22px rgba(145, 34, 61, 0.07);
       display: flex;
       flex-direction: column;
@@ -473,15 +471,22 @@
 
     .hero-slider input[type="radio"] {
       position: absolute;
-      opacity: 0;
-      pointer-events: none;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
     }
 
     .showcase-banner {
       background: linear-gradient(135deg, #a32644 0%, #7d1831 100%);
       color: #fffdf9;
       border: 1.5px solid #d2a65c;
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 6px 14px;
       margin-bottom: 10px;
       display: flex;
@@ -494,8 +499,7 @@
       font-family: Georgia, "Times New Roman", serif;
       font-size: 16px;
       font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
+      letter-spacing: 1px;
       text-align: center;
       flex: 1;
     }
@@ -508,7 +512,7 @@
     }
 
     .slides {
-      border-radius: 10px;
+      border-radius: 12px;
       overflow: hidden;
       flex: 1;
       display: flex;
@@ -646,7 +650,7 @@
     .showcase-card {
       background: #fffdfb;
       border: 1.5px solid #e6cbd3;
-      border-radius: 11px;
+      border-radius: 12px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -691,14 +695,13 @@
     .showcase-card-caption {
       background: linear-gradient(135deg, #9c2743 0%, #7d1831 100%);
       color: #fffdf9;
-      padding: 5px 8px;
-      font-size: 10.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
       text-align: center;
-      line-height: 1.25;
-      min-height: 32px;
+      line-height: 1.3;
+      min-height: 36px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -715,9 +718,9 @@
       background: linear-gradient(135deg, #a32644 0%, #7d1831 100%);
       border: 1.5px solid #d2a65c;
       color: #fffdf9;
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 700;
-      border-radius: 10px;
+      border-radius: 8px;
       cursor: pointer;
       user-select: none;
       box-shadow: 0 4px 12px rgba(60, 12, 24, 0.22);
@@ -735,7 +738,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding-top: 11px;
+      padding: 12px 6px 2px;
     }
 
     .slider-dots {
@@ -743,36 +746,41 @@
       justify-content: center;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
       flex: 1;
     }
 
     .slider-dot {
-      width: 10px;
-      height: 10px;
+      width: 14px;
+      height: 14px;
       border-radius: 999px;
-      background: #e5cfd5;
-      border: 1px solid #cfadb7;
+      background: var(--surface, #ffffff);
+      border: 2px solid var(--primary-mid, #6e422f);
       cursor: pointer;
       transition: all 0.25s ease;
+    }
+
+    .slider-dot:hover {
+      border-color: var(--accent, #d4a017);
+      transform: scale(1.12);
     }
 
     #slide-1:checked~.showcase-footer .slider-dots label[for="slide-1"],
     #slide-2:checked~.showcase-footer .slider-dots label[for="slide-2"],
     #slide-3:checked~.showcase-footer .slider-dots label[for="slide-3"],
     #slide-4:checked~.showcase-footer .slider-dots label[for="slide-4"] {
-      width: 26px;
+      width: 32px;
       background: linear-gradient(90deg, #9c2743 0%, #c79748 100%);
       border-color: #9c2743;
     }
 
     .slider-auto-btn {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       color: #91223d;
       background: #f6e7ec;
-      border: 1px solid #e1c3cb;
-      padding: 3px 11px;
+      border: 1.5px solid #e1c3cb;
+      padding: 6px 14px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -792,8 +800,8 @@
       background: linear-gradient(180deg, #fffdfb 0%, #fbf5f2 100%);
       border: 1.5px solid #e7d1d7;
       border-top: 4px solid #9c2743;
-      padding: 22px;
-      border-radius: 14px;
+      padding: 20px;
+      border-radius: 12px;
       box-shadow: 0 6px 22px rgba(145, 34, 61, 0.07);
       display: flex;
       flex-direction: column;
@@ -806,36 +814,35 @@
 
     .rp-badge {
       display: inline-block;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1.1px;
+      letter-spacing: 0.4px;
       color: #91223d;
       background: #f7e8ed;
       border: 1px solid #e2c4cc;
       padding: 4px 14px;
       border-radius: 999px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .rp-profile-row {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       text-align: center;
-      padding-bottom: 15px;
+      padding-bottom: 14px;
       border-bottom: 1.5px dashed #e5ccd3;
     }
 
     .rp-photo-ring {
-      width: 210px;
-      height: 254px;
-      padding: 5px;
+      width: 156px;
+      height: 188px;
+      padding: 4px;
       border-radius: 50%;
       background: linear-gradient(145deg, #c79748 0%, #b4435f 55%, #dbb674 100%);
       flex-shrink: 0;
-      box-shadow: 0 8px 20px rgba(145, 34, 61, 0.18);
+      box-shadow: 0 8px 20px rgba(145, 34, 61, 0.16);
     }
 
     .rp-photo-ring img {
@@ -848,33 +855,32 @@
       display: block;
     }
 
-    .rp-info h3 {
+    .rp-info h2 {
       font-family: Georgia, "Times New Roman", serif;
       color: #91223d;
-      font-size: 24px;
-      line-height: 1.2;
+      font-size: 20px;
+      line-height: 1.25;
     }
 
     .rp-info span {
       display: block;
-      font-size: 13.8px;
+      font-size: 14px;
       font-weight: 600;
       color: #42252e;
       margin-top: 4px;
-      line-height: 1.38;
+      line-height: 1.4;
     }
 
     .rp-quote {
-      font-size: 13.6px;
+      font-size: 14px;
       color: #2e1920;
-      margin: 16px 0 18px;
+      margin: 14px 0 16px;
       text-align: left;
       background: #faf2ef;
       border-left: 3.5px solid #c79748;
-      padding: 14px 16px;
-      border-radius: 0 10px 10px 0;
-      font-style: italic;
-      line-height: 1.58;
+      padding: 12px 14px;
+      border-radius: 12px;
+      line-height: 1.55;
     }
 
     .rp-actions {
@@ -887,8 +893,8 @@
       display: inline-block;
       background: linear-gradient(135deg, #a82a48 0%, #821d35 100%);
       color: #fffdf9;
-      padding: 11px 16px;
-      font-size: 13px;
+      padding: 10px 16px;
+      font-size: 14px;
       font-weight: 700;
       text-align: center;
       border-radius: 999px;
@@ -907,8 +913,8 @@
       display: inline-block;
       background: #fffdfb;
       color: #8f223b;
-      padding: 11px 16px;
-      font-size: 13px;
+      padding: 10px 16px;
+      font-size: 14px;
       font-weight: 700;
       text-align: center;
       border-radius: 999px;
@@ -925,7 +931,7 @@
     /* 6. SECTION HEADINGS */
     .section-heading {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 21px;
+      font-size: 20px;
       color: #91223d;
       border-bottom: 2px solid #e5ccd3;
       padding-bottom: 8px;
@@ -944,23 +950,23 @@
       width: 96px;
       height: 3px;
       background: linear-gradient(90deg, #9c2743 0%, #c79748 100%);
-      border-radius: 2px;
+      border-radius: 8px;
     }
 
     .heading-ornament {
       color: #c79748;
-      font-size: 15px;
+      font-size: 14px;
       margin-right: 8px;
     }
 
     .view-all-link {
       font-family: "Segoe UI", Arial, sans-serif;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       color: #91223d;
       background: #f9edf0;
-      border: 1px solid #e1c3cb;
-      padding: 5px 15px;
+      border: 1.5px solid #e1c3cb;
+      padding: 6px 14px;
       border-radius: 999px;
       transition: all 0.2s ease;
     }
@@ -983,42 +989,44 @@
     .resources-bar {
       background: linear-gradient(90deg, #faf0f3 0%, #fcf6ee 50%, #faf0f3 100%);
       border: 1.5px solid #e6cdd4;
-      border-radius: 13px;
-      padding: 15px 20px;
+      border-radius: 12px;
+      padding: 16px 20px;
       margin-bottom: 36px;
       box-shadow: 0 4px 14px rgba(145, 34, 61, 0.05);
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px 14px;
+      gap: 14px 16px;
     }
 
     .resources-label {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: bold;
       color: #91223d;
       white-space: nowrap;
-      padding-right: 12px;
+      padding-right: 14px;
       border-right: 1.5px solid #dfc1ca;
     }
 
     .resources-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px 12px;
       flex: 1;
     }
 
     .resource-pill {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
       background: #fffdfb;
       color: #3b1723;
       font-size: 12px;
       font-weight: 700;
-      padding: 6px 14px;
+      padding: 8px 18px;
       border-radius: 999px;
-      border: 1px solid #dfb9c4;
+      border: 1.5px solid #dfb9c4;
       transition: all 0.2s ease;
     }
 
@@ -1035,7 +1043,7 @@
       padding: 18px 22px;
       background: linear-gradient(90deg, #faf0f3 0%, #fcf7f2 50%, #faf0f3 100%);
       border: 1.5px solid #e6cdd4;
-      border-radius: 14px;
+      border-radius: 12px;
       box-shadow: 0 4px 14px rgba(145, 34, 61, 0.05);
     }
 
@@ -1064,7 +1072,7 @@
       background: #fffdfb;
       border: 1px solid #e7cfd6;
       border-top: 3px solid #c79748;
-      border-radius: 10px;
+      border-radius: 8px;
       padding: 10px 8px;
       font-size: 12px;
       font-weight: 600;
@@ -1076,11 +1084,11 @@
       background: #f7e6eb;
       color: #91223d;
       font-weight: 700;
-      font-size: 11px;
-      padding: 2px 9px;
+      font-size: 12px;
+      padding: 2px 10px;
       border-radius: 999px;
       white-space: nowrap;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
     }
 
     .initiative-tile {
@@ -1089,7 +1097,7 @@
       border-bottom: 3.5px solid #b04e65;
       padding: 20px 14px 18px;
       text-align: center;
-      border-radius: 13px;
+      border-radius: 12px;
       box-shadow: 0 4px 12px rgba(145, 34, 61, 0.05);
       transition: all 0.22s ease;
       display: flex;
@@ -1190,18 +1198,17 @@
       transform: scale(1.06);
     }
 
-    .initiative-tile h4 {
-      font-size: 13.2px;
+    .initiative-tile h3 {
+      font-size: 14px;
       color: #91223d;
       margin-bottom: 5px;
-      letter-spacing: 0.35px;
-      text-transform: uppercase;
+      letter-spacing: 0.15px;
     }
 
     .initiative-tile p {
-      font-size: 11.8px;
+      font-size: 12px;
       color: #3d242c;
-      line-height: 1.42;
+      line-height: 1.45;
     }
 
     /* 8. TWO-COLUMN UPDATES (Equal Height Cards) */
@@ -1217,10 +1224,47 @@
       background: #fffdfb;
       border: 1.5px solid #e7d1d7;
       padding: 22px 24px;
-      border-radius: 14px;
+      border-radius: 12px;
       box-shadow: 0 5px 18px rgba(145, 34, 61, 0.05);
       display: flex;
       flex-direction: column;
+    }
+
+    .whatsnew-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: -8px 0 12px;
+    }
+
+    .wn-filter-btn {
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--tint-pill);
+      border: 1.5px solid var(--border-strong);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .wn-filter-btn:hover,
+    .wn-filter-btn.active {
+      background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary-dark) 100%);
+      color: #fffdf9;
+      border-color: var(--accent);
+    }
+
+    .wn-more-wrap {
+      display: none;
+      justify-content: center;
+      padding-top: 12px;
+    }
+
+    .wn-more-wrap.visible {
+      display: flex;
     }
 
     .circular-item {
@@ -1229,7 +1273,7 @@
       padding: 12px 10px;
       border-bottom: 1px solid #f4e6ea;
       align-items: flex-start;
-      border-radius: 9px;
+      border-radius: 8px;
       transition: background-color 0.18s ease;
     }
 
@@ -1271,13 +1315,12 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 5px 13px;
+      padding: 6px 14px;
       border-radius: 999px;
       font-family: "Segoe UI", Arial, Helvetica, sans-serif;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
       color: var(--primary);
       background: var(--tint-pill);
       border: 1.5px solid var(--border-strong);
@@ -1329,15 +1372,15 @@
       border: 1px solid #e1c3cb;
       color: #91223d;
       font-weight: 700;
-      font-size: 10.5px;
+      font-size: 12px;
       padding: 6px 8px;
       text-align: center;
-      min-width: 72px;
+      min-width: 74px;
       border-radius: 8px;
-      line-height: 1.3;
+      line-height: 1.25;
       flex-shrink: 0;
       text-transform: uppercase;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
     }
 
     .badge-new {
@@ -1347,7 +1390,7 @@
     }
 
     .circular-text a {
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 700;
       color: #261319;
       line-height: 1.4;
@@ -1361,7 +1404,7 @@
     }
 
     .circular-text p {
-      font-size: 12.2px;
+      font-size: 12px;
       color: #3d242c;
       margin-top: 3px;
     }
@@ -1373,8 +1416,8 @@
       border-left: 4px solid #9c2743;
       padding: 14px 16px;
       margin-top: auto;
-      border-radius: 10px;
-      font-size: 13px;
+      border-radius: 12px;
+      font-size: 14px;
       color: #2f1820;
     }
 
@@ -1419,7 +1462,7 @@
     .photo-card {
       background: #fffdfb;
       border: 1.5px solid #e7d1d7;
-      border-radius: 13px;
+      border-radius: 12px;
       padding: 8px;
       box-shadow: 0 4px 14px rgba(145, 34, 61, 0.05);
       transition: all 0.22s ease;
@@ -1452,7 +1495,7 @@
 
     .photo-card span {
       display: block;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       color: #2f161f;
       padding: 9px 6px 4px;
@@ -1466,7 +1509,7 @@
       padding: 34px 18px 20px;
       border-top: 3px solid #c79748;
       box-shadow: inset 0 4px 12px rgba(145, 34, 61, 0.05);
-      font-size: 13px;
+      font-size: 14px;
     }
 
     .footer-grid {
@@ -1477,15 +1520,14 @@
       gap: 30px;
     }
 
-    .footer h5 {
+    .footer h2 {
       font-family: Georgia, "Times New Roman", serif;
       color: #91223d;
-      font-size: 15px;
+      font-size: 16px;
       margin-bottom: 12px;
       padding-bottom: 5px;
       border-bottom: 1.5px solid #e0c3cb;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.25px;
     }
 
     .footer-brand {
@@ -1510,7 +1552,7 @@
       padding: 4px 12px;
       border-radius: 999px;
       border: 1px solid #e0c3cb;
-      font-size: 12.5px;
+      font-size: 12px;
     }
 
     .footer ul {
@@ -1534,7 +1576,7 @@
     .footer-bottom {
       border-top: 1px solid #e1c4cc;
       padding-top: 18px;
-      font-size: 12.5px;
+      font-size: 12px;
       color: #472832;
       display: flex;
       flex-direction: column;
@@ -1556,7 +1598,7 @@
     }
 
     .visitor-label {
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 800;
       color: var(--primary);
       text-transform: uppercase;
@@ -1579,14 +1621,14 @@
       background: linear-gradient(135deg, var(--primary-mid) 0%, var(--primary-dark) 100%);
       color: #fffdf9;
       border: 1.5px solid var(--accent-light);
-      border-radius: 6px;
+      border-radius: 8px;
       font-family: "Consolas", "Courier New", monospace;
       font-size: 16px;
       font-weight: 800;
       box-shadow: 0 2px 6px rgba(var(--shadow-rgb), 0.18), inset 0 1px 2px rgba(255, 255, 255, 0.20);
     }
 
-    /* FLOATING SOCIAL MEDIA DOCK (Matches awwa.org.in + Theme-Enhanced) */
+    /* FLOATING SOCIAL MEDIA DOCK (Compact & Non-Intrusive) */
     .social-icons-bar {
       position: fixed;
       right: 0;
@@ -1595,27 +1637,33 @@
       z-index: 999;
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      background: rgba(255, 253, 251, 0.94);
+      gap: 5px;
+      background: rgba(255, 253, 251, 0.90);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       border: 1.5px solid #e2c4cc;
       border-right: none;
-      border-radius: 16px 0 0 16px;
-      padding: 9px 7px 9px 9px;
-      box-shadow: -4px 8px 24px rgba(145, 34, 61, 0.14);
+      border-radius: 12px 0 0 12px;
+      padding: 6px 5px 6px 6px;
+      box-shadow: -3px 6px 16px rgba(145, 34, 61, 0.11);
+      opacity: 0.88;
+      transition: opacity 0.2s ease;
+    }
+
+    .social-icons-bar:hover {
+      opacity: 1;
     }
 
     .social-icon {
       position: relative;
-      width: 40px;
-      height: 40px;
+      width: 32px;
+      height: 32px;
       display: flex;
       align-items: center;
       justify-content: center;
       color: #ffffff;
-      border-radius: 11px;
-      box-shadow: 0 3px 9px rgba(36, 19, 25, 0.18);
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(36, 19, 25, 0.16);
       transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
 
@@ -1628,9 +1676,9 @@
       background: linear-gradient(135deg, #9c2743 0%, #7d1831 100%);
       color: #fffdf9;
       border: 1px solid #d2a65c;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.2px;
       white-space: nowrap;
       padding: 5px 11px;
       border-radius: 999px;
@@ -1641,8 +1689,8 @@
     }
 
     .social-icon svg {
-      width: 19px;
-      height: 19px;
+      width: 15px;
+      height: 15px;
       fill: currentColor;
       display: block;
     }
@@ -1767,7 +1815,7 @@
       background: linear-gradient(135deg, #321620 0%, #1d0c12 100%);
       color: #fffdf9;
       border: 1.5px solid #c79748;
-      border-radius: 10px;
+      border-radius: 8px;
       box-shadow: 0 4px 12px rgba(36, 19, 25, 0.18);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
@@ -1790,15 +1838,14 @@
     }
 
     .footer-play-text small {
-      font-size: 9px;
-      letter-spacing: 0.7px;
-      text-transform: uppercase;
+      font-size: 12px;
+      letter-spacing: 0.4px;
       color: #e6c27a;
       font-weight: 600;
     }
 
     .footer-play-text strong {
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 700;
       color: #fffdf9;
     }
@@ -1817,10 +1864,8 @@
     }
 
     .theme-switcher-label {
-      font-size: 10.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
+      font-size: 12px;
+      font-weight: 700;
       color: var(--primary);
       white-space: nowrap;
     }
@@ -2021,14 +2066,14 @@
       box-shadow: 0 8px 20px rgba(var(--shadow-rgb), 0.18);
     }
 
-    .rp-info h3,
+    .rp-info h2,
     .section-heading,
     .resources-label,
     .days-title,
-    .initiative-tile h4,
+    .initiative-tile h3,
     .badge-tag,
     .helpline-box strong,
-    .footer h5,
+    .footer h2,
     .footer-motto,
     .visitor-label {
       color: var(--primary);
@@ -2159,7 +2204,7 @@
       border-top-color: var(--accent);
     }
 
-    .footer h5,
+    .footer h2,
     .footer-bottom {
       border-color: var(--border-strong);
     }
@@ -2392,19 +2437,19 @@
       }
 
       .social-icons-bar {
-        padding: 6px 5px 6px 6px;
-        gap: 5px;
+        padding: 5px 4px 5px 5px;
+        gap: 4px;
       }
 
       .social-icon {
-        width: 32px;
-        height: 32px;
+        width: 28px;
+        height: 28px;
         border-radius: 8px;
       }
 
       .social-icon svg {
-        width: 15px;
-        height: 15px;
+        width: 14px;
+        height: 14px;
       }
 
       .social-icon::before {
@@ -2591,7 +2636,7 @@
               <img src="data/Images/home/rp-president.jpg" alt="Mrs Rita Mitra">
             </div>
             <div class="rp-info">
-              <h3>Mrs Rita Mitra</h3>
+              <h2>Mrs Rita Mitra</h2>
               <span>Regional President AWWA,<br>Central Command</span>
             </div>
           </div>
@@ -2610,11 +2655,11 @@
 
       <!-- Right: 4-at-Once Pure HTML & CSS Photo Showcase Carousel -->
       <div class="hero-slider" aria-label="CC AWWA Photo Showcase">
-        <input type="radio" name="hero-slide" id="slide-auto" checked>
-        <input type="radio" name="hero-slide" id="slide-1">
-        <input type="radio" name="hero-slide" id="slide-2">
-        <input type="radio" name="hero-slide" id="slide-3">
-        <input type="radio" name="hero-slide" id="slide-4">
+        <input type="radio" name="hero-slide" id="slide-auto" aria-label="Auto slideshow" checked>
+        <input type="radio" name="hero-slide" id="slide-1" aria-label="Slide 1">
+        <input type="radio" name="hero-slide" id="slide-2" aria-label="Slide 2">
+        <input type="radio" name="hero-slide" id="slide-3" aria-label="Slide 3">
+        <input type="radio" name="hero-slide" id="slide-4" aria-label="Slide 4">
 
         <div class="showcase-banner">
           <span class="showcase-star" aria-hidden="true">&#10022;</span>
@@ -2781,7 +2826,7 @@
         <div class="tile-icon icon-rose">
           <img src="data/Images/icons/awwa-activities.png" alt="AWWA Activities">
         </div>
-        <h4>AWWA Activities</h4>
+        <h3>AWWA Activities</h3>
         <p>Welfare programmes, outreach &amp; family initiatives</p>
       </a>
 
@@ -2789,7 +2834,7 @@
         <div class="tile-icon icon-peach">
           <img src="data/Images/icons/astc-activities.png" alt="ASTC Activities">
         </div>
-        <h4>ASTC Activities</h4>
+        <h3>ASTC Activities</h3>
         <p>AWWA Skill Training Centres &amp; vocational courses</p>
       </a>
 
@@ -2797,7 +2842,7 @@
         <div class="tile-icon icon-sky">
           <img src="data/Images/icons/asha-school.png" alt="Asha School">
         </div>
-        <h4>Asha School</h4>
+        <h3>Asha School</h3>
         <p>Care, therapy &amp; education for differently-abled children</p>
       </a>
 
@@ -2805,7 +2850,7 @@
         <div class="tile-icon icon-mint">
           <img src="data/Images/icons/zonal-awwa.png" alt="Zonal AWWA">
         </div>
-        <h4>Zonal AWWA</h4>
+        <h3>Zonal AWWA</h3>
         <p>Sub-area &amp; station-level welfare updates</p>
       </a>
 
@@ -2813,7 +2858,7 @@
         <div class="tile-icon icon-lavender">
           <img src="data/Images/icons/photo-gallery.png" alt="Photo Gallery">
         </div>
-        <h4>Photo Gallery</h4>
+        <h3>Photo Gallery</h3>
         <p>Highlights &amp; memories from CC AWWA events</p>
       </a>
 
@@ -2821,7 +2866,7 @@
         <div class="tile-icon icon-gold">
           <img src="data/Images/icons/achievers.png" alt="Achievers">
         </div>
-        <h4>Achievers</h4>
+        <h3>Achievers</h3>
         <p>Honouring excellence in academics, sports &amp; arts</p>
       </a>
 
@@ -2829,7 +2874,7 @@
         <div class="tile-icon icon-coral">
           <img src="data/Images/icons/awwa-ventures.png" alt="AWWA Ventures">
         </div>
-        <h4>AWWA Ventures</h4>
+        <h3>AWWA Ventures</h3>
         <p>Entrepreneurship &amp; self-help outlets</p>
       </a>
 
@@ -2837,7 +2882,7 @@
         <div class="tile-icon icon-blush">
           <img src="data/Images/icons/aastha-cell.png" alt="Aastha Cell">
         </div>
-        <h4>Aastha Cell</h4>
+        <h3>Aastha Cell</h3>
         <p>Counselling, wellness &amp; family assistance</p>
       </a>
 
@@ -2845,7 +2890,7 @@
         <div class="tile-icon icon-emerald">
           <img src="data/Images/icons/mil-hosp.png" alt="Military Hospital Helpline">
         </div>
-        <h4>Military Hospital Helpline</h4>
+        <h3>Military Hospital Helpline</h3>
         <p>Medical assistance &amp; patient coordination</p>
       </a>
 
@@ -2853,7 +2898,7 @@
         <div class="tile-icon icon-indigo">
           <img src="data/Images/icons/contact-us.png" alt="Contact Us">
         </div>
-        <h4>Contact Us</h4>
+        <h3>Contact Us</h3>
         <p>Helplines, directory &amp; welfare assistance</p>
       </a>
     </section>
@@ -2884,67 +2929,73 @@
 
     <!-- WHAT'S NEW CIRCULARS & EVENTS / KEY PORTALS (Exact Live Data) -->
     <section class="updates-grid">
-      <!-- Left: What's New (Exact 5 Live Notices — Seamless Continuous Scroll) -->
+      <!-- Left: What's New (Categorized + View More) -->
       <div class="content-panel">
-        <h3 class="section-heading">
+        <h2 class="section-heading">
           <span><span class="heading-ornament">&#10022;</span>What's New &amp; Circulars</span>
           <button type="button" id="whatsNewToggle" class="whatsnew-toggle-btn" aria-expanded="false">View All List
             (17)</button>
-        </h3>
+        </h2>
+        <div class="whatsnew-filters" role="group" aria-label="Filter What's New by category">
+          <button type="button" class="wn-filter-btn active" data-wn-cat="all">All (17)</button>
+          <button type="button" class="wn-filter-btn" data-wn-cat="awwa">AWWA Updates</button>
+          <button type="button" class="wn-filter-btn" data-wn-cat="education">Education &amp; Scholarships</button>
+          <button type="button" class="wn-filter-btn" data-wn-cat="welfare">Welfare &amp; Careers</button>
+        </div>
         <div class="whatsnew-viewport" id="whatsNewViewport">
           <div class="whatsnew-track">
-            <div class="whatsnew-group">
-              <div class="circular-item">
+            <div class="whatsnew-group" id="whatsNewPrimaryGroup">
+              <div class="circular-item" data-wn-cat="awwa">
                 <div class="badge-tag badge-new">NEW<br>AWARD</div>
                 <div class="circular-text">
                   <a href="pages/regional_awards.html">Regional Award of Excellence &mdash; AWWA Day Celebration</a>
                   <p>View the Regional AWWA Award of Excellence circular inside the portal.</p>
                 </div>
               </div>
-              <div class="circular-item">
+              <div class="circular-item" data-wn-cat="awwa">
                 <div class="badge-tag badge-new">NEW<br>EVENTS</div>
                 <div class="circular-text">
                   <a href="pages/events.html">Upcoming Events &amp; Lectures Schedule (FY 2026&ndash;27)</a>
                   <p>Explore upcoming lectures, meets &amp; past events calendar across Central Command.</p>
                 </div>
               </div>
-              <div class="circular-item">
+              <div class="circular-item" data-wn-cat="awwa">
                 <div class="badge-tag badge-new">NEW<br>HONOUR</div>
                 <div class="circular-text">
                   <a href="pages/achievers.html">AWWA Achievers &mdash; Vijay Diwas 2026</a>
                   <p>Celebrating Central Command AWWA Achievers for Vijay Diwas 2026.</p>
                 </div>
               </div>
-              <div class="circular-item">
+              <div class="circular-item" data-wn-cat="awwa">
                 <div class="badge-tag badge-new">NEW<br>TEAM</div>
                 <div class="circular-text">
                   <a href="pages/committee.html">AWWA Executive Committee (20 Chairpersons &amp; Functionaries)</a>
                   <p>Updated Central Command Executive Committee members &amp; project portfolios.</p>
                 </div>
               </div>
-              <div class="circular-item">
+              <div class="circular-item" data-wn-cat="awwa">
                 <div class="badge-tag badge-new">NEW<br>GALLERY</div>
                 <div class="circular-text">
                   <a href="pages/photo_gallery.html">Photo Gallery &mdash; Visits, Schools, Seminars &amp; Misc (17
                     Albums)</a>
-                  <p>Browse all 16 photo albums with fullscreen lightbox viewer.</p>
+                  <p>Browse all 17 photo albums with fullscreen lightbox viewer.</p>
                 </div>
               </div>
-              <div class="circular-item">
+              <div class="circular-item" data-wn-cat="awwa">
                 <div class="badge-tag badge-new">NEW<br>ASHA</div>
                 <div class="circular-text">
                   <a href="pages/asha.html">Asha Schools &amp; Early Intervention Centres (EIC)</a>
                   <p>Updated profiles, facilities, activities &amp; products for all 6 Asha Schools and 3 EICs.</p>
                 </div>
               </div>
-              <div class="circular-item">
+              <div class="circular-item" data-wn-cat="welfare">
                 <div class="badge-tag badge-new">NEW<br>PDF</div>
                 <div class="circular-text">
                   <a href="pages/whatsnew.html?doc=financial-assistance">Revision of Financial Assistance Amount</a>
                   <p>Updated guidelines & revised financial assistance circular.</p>
                 </div>
               </div>
-              <div class="circular-item">
+              <div class="circular-item" data-wn-cat="education">
                 <div class="badge-tag badge-new">NEW<br>PDF</div>
                 <div class="circular-text">
                   <a href="pages/whatsnew.html?doc=aakash-scholarship">Scholarship for Army Personnel and their Families
@@ -2952,7 +3003,7 @@
                   <p>Scholarship scheme details for wards & families of Army personnel.</p>
                 </div>
               </div>
-              <div class="circular-item">
+              <div class="circular-item" data-wn-cat="education">
                 <div class="badge-tag badge-new">NEW<br>PDF</div>
                 <div class="circular-text">
                   <a href="pages/whatsnew.html?doc=up-neet-ug">Wards of Ex-Servicemen Seats in UP Medical Colleges (UP
@@ -2960,14 +3011,14 @@
                   <p>Seat matrix & admission details for Uttar Pradesh medical colleges.</p>
                 </div>
               </div>
-              <div class="circular-item">
+              <div class="circular-item" data-wn-cat="welfare">
                 <div class="badge-tag badge-new">NEW<br>VIDEO</div>
                 <div class="circular-text">
                   <a href="pages/whatsnew.html?doc=garbh-sanskar">GARBH SANSKAR (गर्भ संस्कार)</a>
                   <p>Health, wellness & maternity awareness video initiative.</p>
                 </div>
               </div>
-              <div class="circular-item">
+              <div class="circular-item" data-wn-cat="welfare">
                 <div class="badge-tag badge-new">NEW<br>PDF</div>
                 <div class="circular-text">
                   <a href="pages/whatsnew.html?doc=hdfc-vacancies">Vacancies for Widows' Wards and Dependents in
@@ -2975,7 +3026,7 @@
                   <p>Placement opportunity & eligibility details for widows' wards and dependents.</p>
                 </div>
               </div>
-              <div class="circular-item">
+              <div class="circular-item" data-wn-cat="education">
                 <div class="badge-tag badge-new">NEW<br>PDF</div>
                 <div class="circular-text">
                   <a href="pages/whatsnew.html?doc=lawrence-school">Concession in Fees for Wards of Serving and Retd
@@ -2983,7 +3034,7 @@
                   <p>Lawrence School, Lovedale, Ootacamund, The Nilgiris, Tamil Nadu.</p>
                 </div>
               </div>
-              <div class="circular-item">
+              <div class="circular-item" data-wn-cat="education">
                 <div class="badge-tag badge-new">NEW<br>PDF</div>
                 <div class="circular-text">
                   <a href="pages/whatsnew.html?doc=rkgit-concession">Concession in Tuition Fees by Raj Kumar Goel
@@ -2991,7 +3042,7 @@
                   <p>Tuition fee concession circular for wards of Defence personnel.</p>
                 </div>
               </div>
-              <div class="circular-item">
+              <div class="circular-item" data-wn-cat="education">
                 <div class="badge-tag badge-new">NEW<br>PDF</div>
                 <div class="circular-text">
                   <a href="pages/whatsnew.html?doc=summerfield-school">Concession in Fees & Seat Reservation by
@@ -2999,21 +3050,21 @@
                   <p>For wards of serving & retired Army personnel including battle casualties.</p>
                 </div>
               </div>
-              <div class="circular-item">
+              <div class="circular-item" data-wn-cat="education">
                 <div class="badge-tag badge-new">NEW<br>PDF</div>
                 <div class="circular-text">
                   <a href="pages/whatsnew.html?doc=andhra-university">Andhra University Online Courses Information</a>
                   <p>Online degree & certification course details for Army families.</p>
                 </div>
               </div>
-              <div class="circular-item">
+              <div class="circular-item" data-wn-cat="welfare">
                 <div class="badge-tag badge-new">NEW<br>PDF</div>
                 <div class="circular-text">
                   <a href="pages/whatsnew.html?doc=iitm-pravartak">Finishing School Programme by IITM Pravartak</a>
                   <p>Skill & career readiness programme for wards of Army personnel.</p>
                 </div>
               </div>
-              <div class="circular-item">
+              <div class="circular-item" data-wn-cat="awwa">
                 <div class="badge-tag badge-new">NEW<br>WEB</div>
                 <div class="circular-text">
                   <a href="https://awwa.org.in/regional-awwa/ccawwa/Abhivyakati_E%20Brochure/card-carousel/dist/index.html"
@@ -3159,13 +3210,16 @@
             </div>
           </div>
         </div>
+        <div class="wn-more-wrap" id="whatsNewMoreWrap">
+          <button type="button" id="whatsNewMoreBtn" class="whatsnew-toggle-btn">Show All Items</button>
+        </div>
       </div>
 
       <!-- Right: Key Announcements, Events & Organisation -->
       <div class="content-panel">
-        <h3 class="section-heading">
+        <h2 class="section-heading">
           <span><span class="heading-ornament">&#10022;</span>Events, Awards &amp; Organisation</span>
-        </h3>
+        </h2>
         <div class="circular-item">
           <div class="badge-tag">AWARDS<br>2026</div>
           <div class="circular-text">
@@ -3250,7 +3304,7 @@
   <footer class="footer">
     <div class="footer-grid">
       <div>
-        <h5>Central Command AWWA</h5>
+        <h2>Central Command AWWA</h2>
         <div class="footer-brand">
           <img src="data/Images/logos/Central_Command_(India).png" alt="HQ Central Command Surya Crest"
             class="footer-crest">
@@ -3262,7 +3316,7 @@
         </div>
       </div>
       <div>
-        <h5>Regional AWWA Portals</h5>
+        <h2>Regional AWWA Portals</h2>
         <ul>
           <li><a href="https://awwa.org.in/" target="_blank" rel="noopener noreferrer">Central AWWA Portal</a></li>
           <li><a href="https://sc.awwa.org.in/" target="_blank" rel="noopener noreferrer">Southern Command AWWA</a></li>
@@ -3283,7 +3337,7 @@
         </ul>
       </div>
       <div>
-        <h5>Support &amp; Connect</h5>
+        <h2>Support &amp; Connect</h2>
         <ul>
           <li><a href="pages/events.html">Events Updates</a></li>
           <li><a href="pages/astha_cell.html">Aastha Cell</a></li>
@@ -3472,22 +3526,79 @@
         });
       });
 
-      /* What's New: Toggle between Animated Scroll & Full Scrollable List */
+      /* What's New: Category Filtering + View More + Animated Scroll Toggle */
       var wnToggle = document.getElementById("whatsNewToggle");
       var wnViewport = document.getElementById("whatsNewViewport");
+      var wnGroup = document.getElementById("whatsNewPrimaryGroup");
+      var wnFilterBtns = document.querySelectorAll(".wn-filter-btn");
+      var wnMoreWrap = document.getElementById("whatsNewMoreWrap");
+      var wnMoreBtn = document.getElementById("whatsNewMoreBtn");
+      var wnActiveCat = "all";
+      var wnExpanded = false;
+      var WN_INITIAL_LIMIT = 5;
+
+      function applyWhatsNewView() {
+        if (!wnViewport || !wnGroup) return;
+        var items = Array.prototype.slice.call(wnGroup.querySelectorAll(".circular-item"));
+        var isList = wnViewport.classList.contains("list-mode");
+        var matching = [];
+        items.forEach(function (el) {
+          var match = wnActiveCat === "all" || el.getAttribute("data-wn-cat") === wnActiveCat;
+          if (match) matching.push(el);
+          el.style.display = match ? "" : "none";
+        });
+        if (isList && !wnExpanded && matching.length > WN_INITIAL_LIMIT) {
+          matching.forEach(function (el, idx) {
+            el.style.display = idx < WN_INITIAL_LIMIT ? "" : "none";
+          });
+          if (wnMoreWrap && wnMoreBtn) {
+            wnMoreWrap.classList.add("visible");
+            wnMoreBtn.textContent = "Show More (" + (matching.length - WN_INITIAL_LIMIT) + " more)";
+          }
+        } else if (wnMoreWrap) {
+          wnMoreWrap.classList.remove("visible");
+        }
+      }
+
       if (wnToggle && wnViewport) {
         wnToggle.addEventListener("click", function () {
           var isList = wnViewport.classList.toggle("list-mode");
+          wnExpanded = false;
           wnToggle.classList.toggle("active", isList);
           wnToggle.setAttribute("aria-expanded", String(isList));
           wnToggle.textContent = isList ? "Resume Scroll" : "View All List (17)";
           if (isList) wnViewport.scrollTop = 0;
+          applyWhatsNewView();
         });
       }
+
+      if (wnMoreBtn) {
+        wnMoreBtn.addEventListener("click", function () {
+          wnExpanded = true;
+          applyWhatsNewView();
+        });
+      }
+
+      wnFilterBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          wnActiveCat = btn.getAttribute("data-wn-cat") || "all";
+          wnExpanded = false;
+          wnFilterBtns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+          if (wnViewport && wnActiveCat !== "all" && !wnViewport.classList.contains("list-mode")) {
+            wnViewport.classList.add("list-mode");
+            if (wnToggle) {
+              wnToggle.classList.add("active");
+              wnToggle.setAttribute("aria-expanded", "true");
+              wnToggle.textContent = "Resume Scroll";
+            }
+          }
+          applyWhatsNewView();
+        });
+      });
     })();
   </script>
-  <script src="data/js/image-magnifier.js" defer></script>
-  <script src="data/js/smooth-ui.js" defer></script>
+  <script src="data/js/image-magnifier.js?v=2" defer></script>
+  <script src="data/js/smooth-ui.js?v=2" defer></script>
 </body>
 
 </html>

@@ -16,22 +16,21 @@
     "  position: fixed;",
     "  inset: 0;",
     "  z-index: 99999;",
-    "  display: flex;",
+    "  display: none;",
     "  align-items: center;",
     "  justify-content: center;",
     "  padding: 24px;",
     "  background: rgba(16, 12, 10, 0.78);",
     "  backdrop-filter: blur(6px);",
     "  -webkit-backdrop-filter: blur(6px);",
-    "  opacity: 0;",
-    "  visibility: hidden;",
-    "  pointer-events: none;",
-    "  transition: opacity 0.22s ease, visibility 0.22s ease;",
     "}",
     ".ccawwa-img-modal.open {",
-    "  opacity: 1;",
-    "  visibility: visible;",
-    "  pointer-events: auto;",
+    "  display: flex;",
+    "  animation: ccawwaModalFade 0.2s ease both;",
+    "}",
+    "@keyframes ccawwaModalFade {",
+    "  from { opacity: 0; }",
+    "  to { opacity: 1; }",
     "}",
     ".ccawwa-img-dialog {",
     "  position: relative;",
@@ -152,6 +151,7 @@
   modal.setAttribute("role", "dialog");
   modal.setAttribute("aria-modal", "true");
   modal.setAttribute("aria-label", "Enlarged Photo View");
+  modal.hidden = true;
   modal.innerHTML =
     '<div class="ccawwa-img-dialog">' +
       '<div class="ccawwa-img-stage" id="ccawwaImgStage">' +
@@ -201,12 +201,14 @@
     popupImg.alt = img.alt || "AWWA Central Command Photo";
     captionEl.textContent = img.alt || "Photo View";
     setZoomed(false);
+    modal.hidden = false;
     modal.classList.add("open");
     document.body.style.overflow = "hidden";
   }
 
   function closePopup() {
     modal.classList.remove("open");
+    modal.hidden = true;
     document.body.style.overflow = "";
     setZoomed(false);
   }

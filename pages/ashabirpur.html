@@ -282,7 +282,6 @@
       font-weight: 900;
       -webkit-text-stroke: 0.45px var(--primary);
       color: var(--primary);
-      text-transform: uppercase;
       letter-spacing: 1.1px;
       line-height: 1.2;
       text-align: center;
@@ -347,10 +346,9 @@
       display: inline-block;
       background: var(--surface);
       color: var(--text-main);
-      font-size: 12.2px;
+      font-size: 13px;
       font-weight: 700;
       padding: 8px 20px;
-      text-transform: uppercase;
       letter-spacing: 0.5px;
       white-space: nowrap;
       border: 1.5px solid var(--border-strong);
@@ -383,9 +381,8 @@
     }
 
     .theme-switcher-label {
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 800;
-      text-transform: uppercase;
       letter-spacing: 0.6px;
       color: var(--primary);
       white-space: nowrap;
@@ -562,7 +559,7 @@
       margin-bottom: 8px;
     }
 
-    .school-info-box h3 {
+    .school-info-box h2 {
       font-family: Georgia, "Times New Roman", serif;
       color: var(--primary);
       font-size: 20px;
@@ -791,7 +788,7 @@
       border-top: 1.5px dashed var(--border);
     }
 
-    .other-schools-bar h4 {
+    .other-schools-bar h3 {
       font-size: 12px;
       font-weight: 800;
       text-transform: uppercase;
@@ -963,14 +960,13 @@
       gap: 30px;
     }
 
-    .footer h5 {
+    .footer h2 {
       font-family: Georgia, "Times New Roman", serif;
       color: var(--primary);
-      font-size: 15px;
+      font-size: 16px;
       margin-bottom: 12px;
       padding-bottom: 5px;
       border-bottom: 1.5px solid var(--border-strong);
-      text-transform: uppercase;
       letter-spacing: 0.5px;
     }
 
@@ -1101,9 +1097,8 @@
     }
 
     .footer-play-text small {
-      font-size: 9px;
+      font-size: 12px;
       letter-spacing: 0.7px;
-      text-transform: uppercase;
       color: var(--accent-pale);
       font-weight: 600;
     }
@@ -1178,26 +1173,31 @@
       z-index: 999;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 5px;
       background: rgba(255, 253, 251, 0.94);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       border: 1.5px solid var(--border-strong);
       border-right: none;
-      border-radius: 16px 0 0 16px;
-      padding: 9px 7px 9px 9px;
+      border-radius: 12px 0 0 12px;
+      padding: 6px 5px 6px 6px;
+      opacity: 0.88;
       box-shadow: -4px 8px 24px rgba(var(--shadow-rgb), 0.14);
+    }
+
+    .social-icons-bar:hover {
+      opacity: 1;
     }
 
     .social-icon {
       position: relative;
-      width: 40px;
-      height: 40px;
+      width: 32px;
+      height: 32px;
       display: flex;
       align-items: center;
       justify-content: center;
       color: #ffffff;
-      border-radius: 11px;
+      border-radius: 8px;
       box-shadow: 0 3px 9px rgba(36, 19, 25, 0.18);
       transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
@@ -1211,7 +1211,7 @@
       background: linear-gradient(135deg, var(--primary-mid) 0%, var(--primary-dark) 100%);
       color: #fffdf9;
       border: 1px solid var(--accent-light);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.3px;
       white-space: nowrap;
@@ -1224,8 +1224,8 @@
     }
 
     .social-icon svg {
-      width: 19px;
-      height: 19px;
+      width: 16px;
+      height: 16px;
       fill: currentColor;
       display: block;
     }
@@ -1407,8 +1407,7 @@
       }
 
       .social-icons-bar {
-        padding: 6px 5px 6px 6px;
-        gap: 5px;
+        display: none;
       }
 
       .social-icon {
@@ -1563,7 +1562,7 @@
         </div>
         <div class="school-info-box">
           <span class="school-badge">Est. Nov 1994 &bull; Central Command</span>
-          <h3>ASHA SCHOOL, BIRPUR</h3>
+          <h2>ASHA SCHOOL, BIRPUR</h2>
           <p>
             <strong>Principal:</strong> Mrs Samrah Miza<br>
             <strong>Total Students:</strong> 50
@@ -1617,7 +1616,7 @@
         </div>
 
         <div class="other-schools-bar">
-          <h4>Explore Other Central Command Asha Schools</h4>
+          <h3>Explore Other Central Command Asha Schools</h3>
           <div class="school-switch-pills">
             <a href="ashalucknow.html" class="s-pill">Lucknow</a>
             <a href="ashameerut.html" class="s-pill">Meerut</a>
@@ -1649,7 +1648,7 @@
   <footer class="footer">
     <div class="footer-grid">
       <div>
-        <h5>Central Command AWWA</h5>
+        <h2>Central Command AWWA</h2>
         <div class="footer-brand">
           <img src="../data/Images/logos/Central_Command_(India).png" alt="HQ Central Command Surya Crest" class="footer-crest">
           <div>
@@ -1660,7 +1659,7 @@
         </div>
       </div>
       <div>
-        <h5>Regional AWWA Portals</h5>
+        <h2>Regional AWWA Portals</h2>
         <ul>
           <li><a href="https://awwa.org.in/" target="_blank" rel="noopener noreferrer">Central AWWA Portal</a></li>
           <li><a href="https://sc.awwa.org.in/" target="_blank" rel="noopener noreferrer">Southern Command AWWA</a></li>
@@ -1677,7 +1676,7 @@
         </ul>
       </div>
       <div>
-        <h5>Support &amp; Connect</h5>
+        <h2>Support &amp; Connect</h2>
         <ul>
           <li><a href="events.html">Events Updates</a></li>
           <li><a href="astha_cell.html">Aastha Cell</a></li>
@@ -1883,9 +1882,9 @@
       }
     })();
   </script>
-  <script src="../data/js/image-magnifier.js" defer></script>
+  <script src="../data/js/image-magnifier.js?v=2" defer></script>
   <script src="../data/js/mobile-pdf-viewer.js?v=3" defer></script>
-  <script src="../data/js/smooth-ui.js" defer></script>
+  <script src="../data/js/smooth-ui.js?v=2" defer></script>
 </body>
 
 </html>
