@@ -647,10 +647,9 @@
       font-size: clamp(19px, 1.8vw, 25px);
       font-weight: 700;
       text-align: center;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
+      letter-spacing: 0.4px;
       padding-bottom: 14px;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
       border-bottom: 2px solid var(--border);
       position: relative;
     }
@@ -673,45 +672,29 @@
       margin: 0 8px;
     }
 
-    .message-item {
-      display: grid;
-      grid-template-columns: 38px 1fr;
-      column-gap: 14px;
-      align-items: flex-start;
+    .message-body {
+      padding: 6px 8px 4px;
+    }
+
+    .message-greeting {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary);
       margin-bottom: 16px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.55);
-      border: 1px solid var(--border-soft);
-      transition: background-color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .message-item:hover {
-      background: var(--tint-bg);
-      border-color: var(--border);
-    }
-
-    .message-number {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary-dark) 100%);
-      color: #fffdf9;
-      border: 1.5px solid var(--accent-light);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      font-weight: 800;
-      margin-top: 2px;
-      flex-shrink: 0;
+      line-height: 1.5;
     }
 
     .message-text {
       font-size: 16px;
-      line-height: 1.68;
+      line-height: 1.78;
       color: var(--text-main);
-      text-align: justify;
+      text-align: left;
+      margin-bottom: 16px;
+    }
+
+    .message-text:last-of-type {
+      margin-bottom: 8px;
     }
 
     .jai-hind {
@@ -1207,20 +1190,13 @@
         padding: 18px 14px;
       }
 
-      .message-item {
-        grid-template-columns: 28px 1fr;
-        column-gap: 10px;
-        padding: 8px 10px;
-      }
-
-      .message-number {
-        width: 26px;
-        height: 26px;
-        font-size: 11.5px;
+      .message-greeting {
+        font-size: 16px;
       }
 
       .message-text {
         font-size: 14.5px;
+        line-height: 1.7;
       }
 
       .footer-brand {
@@ -1411,54 +1387,38 @@
           <span class="heading-ornament">&#10022;</span>Message from the Regional President AWWA &ndash; Central Command<span class="heading-ornament">&#10022;</span>
         </h2>
 
-        <div class="message-item">
-          <div class="message-number">1</div>
-          <p class="message-text">
+        <div class="message-body">
+          <p class="message-greeting">
             Heartiest greetings to the entire AWWA fraternity.
           </p>
-        </div>
 
-        <div class="message-item">
-          <div class="message-number">2</div>
           <p class="message-text">
             It is a privilege and honour to be a part of the Central Command AWWA family.
             Together, we endeavour to build an empowered, inclusive and resilient community
             founded on compassion, care and collective responsibility.
           </p>
-        </div>
 
-        <div class="message-item">
-          <div class="message-number">3</div>
           <p class="message-text">
             Our foremost focus will be on empowering women to realise their potential through
             meaningful opportunities in skill development, education, entrepreneurship and
             capacity building. We aspire to nurture confidence, encourage self-reliance and
             enable every woman to pursue her aspirations with dignity and purpose.
           </p>
-        </div>
 
-        <div class="message-item">
-          <div class="message-number">4</div>
           <p class="message-text">
             The welfare of our families will remain at the core of all our endeavours.
             We are equally committed to extending care, dignity and sustained support to
             our Veer Naris, widows, veterans and their families, ensuring that their needs
             and concerns remain our priority.
           </p>
-        </div>
 
-        <div class="message-item">
-          <div class="message-number">5</div>
           <p class="message-text">
             We envision AWWA as a vibrant platform that fosters opportunity, inclusion
             and mutual support, where every member feels valued and empowered. This vision
             can be realised through the dedication, enthusiasm and collective efforts
             of the entire AWWA fraternity.
           </p>
-        </div>
 
-        <div class="message-item">
-          <div class="message-number">6</div>
           <p class="message-text">
             Let us work together with compassion, commitment and a shared sense of purpose
             to transform challenges into opportunities, empower lives and strengthen
