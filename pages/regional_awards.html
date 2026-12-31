@@ -278,11 +278,11 @@
 
     .header-center h1 {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(24px, 2.5vw, 38px);
+      font-size: clamp(24px, 2.4vw, 32px);
       font-weight: 900;
       -webkit-text-stroke: 0.45px var(--primary);
       color: var(--primary);
-      letter-spacing: 1.1px;
+      letter-spacing: 0.6px;
       line-height: 1.2;
       text-align: center;
       text-shadow:
@@ -293,11 +293,11 @@
 
     .header-center p {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(16px, 1.65vw, 25px);
+      font-size: clamp(16px, 1.5vw, 24px);
       font-weight: 900;
       -webkit-text-stroke: 0.4px var(--text-main);
       color: var(--text-main);
-      letter-spacing: 3.6px;
+      letter-spacing: 3px;
       margin-top: 8px;
       text-align: center;
       text-shadow:
@@ -348,8 +348,8 @@
       color: var(--text-main);
       font-size: 13px;
       font-weight: 700;
-      padding: 8px 20px;
-      letter-spacing: 0.5px;
+      padding: 8px 18px;
+      letter-spacing: 0.25px;
       white-space: nowrap;
       border: 1.5px solid var(--border-strong);
       border-radius: 999px;
@@ -447,7 +447,7 @@
       display: flex;
       align-items: center;
       gap: 16px;
-      font-size: 13.5px;
+      font-size: 14px;
     }
 
     .ticker-wrap {
@@ -623,10 +623,23 @@
     }
 
     @media (max-width: 640px) {
-      .theme-switcher { margin-left: 0; }
-      .footer-grid { text-align: center; }
-      .footer-brand { align-items: center; text-align: center; }
-      .footer-social { justify-content: center; }
+      .theme-switcher {
+        margin-left: 0;
+      }
+
+      .footer-grid {
+        text-align: center;
+      }
+
+      .footer-brand {
+        align-items: center;
+        text-align: center;
+      }
+
+      .footer-social {
+        justify-content: center;
+      }
+
       .awards-layout {
         padding: 0 12px;
       }
@@ -865,8 +878,8 @@
 
     /* FLOATING SOCIAL MEDIA DOCK */
     .social-icons-bar {
-        display: none;
-      }
+      display: none;
+    }
 
     .social-icons-bar:hover {
       opacity: 1;
@@ -1200,7 +1213,7 @@
       <div class="nav-item"><a href="regional_team.html">Organisation</a></div>
       <div class="nav-item"><a href="committee.html">Committee</a></div>
       <div class="nav-item"><a href="events.html">Events</a></div>
-      <div class="nav-item active"><a href="#">Regional Award of Excellence</a></div>
+      <div class="nav-item active"><a href="#">Award of Excellence</a></div>
       <div class="theme-switcher" role="group" aria-label="Choose Colour Theme">
         <span class="theme-switcher-label">Theme</span>
         <button type="button" class="theme-swatch swatch-marble active" data-theme-choice="marble"
@@ -1250,19 +1263,19 @@
     <section class="awards-panel">
       <div class="awards-header">
         <div class="awards-title-group">
-          <h2><span class="heading-ornament">&#10022;</span>Regional Award of Excellence</h2>
-          <p>AWWA Day Celebration &amp; Regional AWWA Award of Excellence &mdash; Central Command</p>
+          <h2><span class="heading-ornament">&#10022;</span>Award of Excellence</h2>
+          <p>AWWA Day Celebration &amp; Award of Excellence &mdash; Central Command</p>
         </div>
         <div class="awards-actions">
-          <a href="../data/files/regional_award_of_excellence/AWWA_Day_Celebration_2.pdf" class="btn-outline-pill"
+          <a href="../data/files/Award_of_excellence/AWWA_day_celebration.pdf" class="btn-outline-pill"
             download>&#11015; Download PDF</a>
           <a href="../index.html" class="back-button">&larr; Back to Home</a>
         </div>
       </div>
 
       <div class="awards-viewer-wrap">
-        <iframe src="../data/files/regional_award_of_excellence/AWWA_Day_Celebration_2.pdf#toolbar=1&navpanes=0&zoom=100"
-          title="Regional AWWA Award of Excellence - AWWA Day Celebration"></iframe>
+        <iframe src="../data/files/Award_of_excellence/AWWA_day_celebration.pdf#toolbar=1&navpanes=0&zoom=100"
+          title="Award of Excellence - AWWA Day Celebration"></iframe>
       </div>
     </section>
   </main>
