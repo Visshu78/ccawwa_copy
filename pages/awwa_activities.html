@@ -814,6 +814,10 @@
     }
 
     @media (max-width: 640px) {
+      .theme-switcher { margin-left: 0; }
+      .footer-grid { text-align: center; }
+      .footer-brand { align-items: center; text-align: center; }
+      .footer-social { justify-content: center; }
       .ventures-layout {
         padding: 0 12px;
       }
@@ -1051,24 +1055,8 @@
 
     /* FLOATING SOCIAL MEDIA DOCK */
     .social-icons-bar {
-      position: fixed;
-      right: 0;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 999;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      background: rgba(255, 253, 251, 0.94);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1.5px solid var(--border-strong);
-      border-right: none;
-      border-radius: 12px 0 0 12px;
-      padding: 6px 5px 6px 6px;
-      opacity: 0.88;
-      box-shadow: -4px 8px 24px rgba(var(--shadow-rgb), 0.14);
-    }
+        display: none;
+      }
 
     .social-icons-bar:hover {
       opacity: 1;
@@ -1420,8 +1408,6 @@
             <span class="ticker-sep">&#10022;</span>
             "A strong woman builds a strong family, and a strong family builds a strong Nation"
             <span class="ticker-sep">&#10022;</span>
-            "Together in Asha, Wishwas, and Aastha — empowering every voice with dignity and purpose"
-            <span class="ticker-sep">&#10022;</span>
           </span>
           <span class="ticker-group" aria-hidden="true">
             "The Empowerment of Women is the key to unlocking the potential of a Nation"
@@ -1429,8 +1415,6 @@
             "There is no limit to what we, as Women can accomplish"
             <span class="ticker-sep">&#10022;</span>
             "A strong woman builds a strong family, and a strong family builds a strong Nation"
-            <span class="ticker-sep">&#10022;</span>
-            "Together in Asha, Wishwas, and Aastha — empowering every voice with dignity and purpose"
             <span class="ticker-sep">&#10022;</span>
           </span>
         </div>
@@ -1453,10 +1437,9 @@
         <button type="button" class="venture-card venture-card-btn"
           data-pdf="../data/files/awwa_activities/UB_Area_AWWA_Activities.pdf"
           data-title="Bareilly — AWWA Activities"
-          data-area="UB Area">
+          data-area="Bareilly">
           <div class="venture-img-wrap">
-            <img src="../data/Images/activities_and_ventures/Bareilly.jpg" alt="Bareilly - UB Area AWWA Activities" loading="lazy" decoding="async">
-            <span class="venture-area-badge">UB Area</span>
+            <img src="../data/Images/activities_and_ventures/Bareilly.jpg" alt="Bareilly - AWWA Activities" loading="lazy" decoding="async">
           </div>
           <div class="venture-body">
             <h3>Bareilly</h3>
@@ -1468,10 +1451,9 @@
         <button type="button" class="venture-card venture-card-btn"
           data-pdf="../data/files/awwa_activities/HQ_MB_AREA_AWWA_Activities.pdf"
           data-title="Jabalpur — AWWA Activities"
-          data-area="MB Area">
+          data-area="Jabalpur">
           <div class="venture-img-wrap">
-            <img src="../data/Images/activities_and_ventures/Jabalpur.jpg" alt="Jabalpur - MB Area AWWA Activities" loading="lazy" decoding="async">
-            <span class="venture-area-badge">MB Area</span>
+            <img src="../data/Images/activities_and_ventures/Jabalpur.jpg" alt="Jabalpur - AWWA Activities" loading="lazy" decoding="async">
           </div>
           <div class="venture-body">
             <h3>Jabalpur</h3>
@@ -1483,10 +1465,9 @@
         <button type="button" class="venture-card venture-card-btn"
           data-pdf="../data/files/awwa_activities/Mupsa_AWWA_Activities.pdf"
           data-title="Lucknow — AWWA Activities"
-          data-area="MUPSA • Lucknow">
+          data-area="Lucknow">
           <div class="venture-img-wrap">
-            <img src="../data/Images/activities_and_ventures/Lucknow.jpg" alt="Lucknow - MUPSA AWWA Activities" loading="lazy" decoding="async">
-            <span class="venture-area-badge">MUPSA &bull; Lucknow</span>
+            <img src="../data/Images/activities_and_ventures/Lucknow.jpg" alt="Lucknow - AWWA Activities" loading="lazy" decoding="async">
           </div>
           <div class="venture-body">
             <h3>Lucknow</h3>
@@ -1498,10 +1479,9 @@
         <button type="button" class="venture-card venture-card-btn"
           data-pdf="../data/files/awwa_activities/50_(I)_Para_Bde_AWWA_Activities.pdf"
           data-title="Agra — AWWA Activities"
-          data-area="50 (I) Para Bde">
+          data-area="Agra">
           <div class="venture-img-wrap">
-            <img src="../data/Images/activities_and_ventures/Agra.jpg" alt="Agra - 50 (I) Para Bde AWWA Activities" loading="lazy" decoding="async">
-            <span class="venture-area-badge">50 (I) Para Bde</span>
+            <img src="../data/Images/activities_and_ventures/Agra.jpg" alt="Agra - AWWA Activities" loading="lazy" decoding="async">
           </div>
           <div class="venture-body">
             <h3>Agra</h3>

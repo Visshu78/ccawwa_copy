@@ -1,0 +1,8 @@
+# Keep IDE FTP/SFTP server credentials private (NEVER commit)
+.vscode/
+.vscode/sftp.json
+
+# OS / temporary files
+Thumbs.db
+.DS_Store
+*.tmp

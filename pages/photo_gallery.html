@@ -720,6 +720,10 @@
     }
 
     @media (max-width: 640px) {
+      .theme-switcher { margin-left: 0; }
+      .footer-grid { text-align: center; }
+      .footer-brand { align-items: center; text-align: center; }
+      .footer-social { justify-content: center; }
       .gallery-layout {
         padding: 0 12px;
       }
@@ -957,24 +961,8 @@
 
     /* FLOATING SOCIAL MEDIA DOCK */
     .social-icons-bar {
-      position: fixed;
-      right: 0;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 999;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      background: rgba(255, 253, 251, 0.94);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1.5px solid var(--border-strong);
-      border-right: none;
-      border-radius: 12px 0 0 12px;
-      padding: 6px 5px 6px 6px;
-      opacity: 0.88;
-      box-shadow: -4px 8px 24px rgba(var(--shadow-rgb), 0.14);
-    }
+        display: none;
+      }
 
     .social-icons-bar:hover {
       opacity: 1;
@@ -1326,8 +1314,6 @@
             <span class="ticker-sep">&#10022;</span>
             "A strong woman builds a strong family, and a strong family builds a strong Nation"
             <span class="ticker-sep">&#10022;</span>
-            "Together in Asha, Wishwas, and Aastha — empowering every voice with dignity and purpose"
-            <span class="ticker-sep">&#10022;</span>
           </span>
           <span class="ticker-group" aria-hidden="true">
             "The Empowerment of Women is the key to unlocking the potential of a Nation"
@@ -1335,8 +1321,6 @@
             "There is no limit to what we, as Women can accomplish"
             <span class="ticker-sep">&#10022;</span>
             "A strong woman builds a strong family, and a strong family builds a strong Nation"
-            <span class="ticker-sep">&#10022;</span>
-            "Together in Asha, Wishwas, and Aastha — empowering every voice with dignity and purpose"
             <span class="ticker-sep">&#10022;</span>
           </span>
         </div>
@@ -1369,11 +1353,11 @@
       <div class="albums-grid">
         <a href="photo_album.html?album=visit-stmp-1-assam" class="album-card">
           <div class="album-img-wrap">
-            <img src="../data/Images/photo_gallery/albums/Visit/visit-stmp-1-assam/01.jpg" alt="RPA Visit of STMP 1 Assam" loading="lazy" decoding="async">
+            <img src="../data/Images/photo_gallery/albums/Visit/visit-stmp-1-assam/01.jpg" alt="RPA Visit of STMP" loading="lazy" decoding="async">
             <span class="album-badge">Visit</span>
           </div>
           <div class="album-body">
-            <h3>RPA Visit of STMP 1 Assam</h3>
+            <h3>RPA Visit of STMP</h3>
             <span class="album-cta">View Album &rarr;</span>
           </div>
         </a>

@@ -736,6 +736,10 @@
     }
 
     @media (max-width: 640px) {
+      .theme-switcher { margin-left: 0; }
+      .footer-grid { text-align: center; }
+      .footer-brand { align-items: center; text-align: center; }
+      .footer-social { justify-content: center; }
       .albums-grid-4 {
         grid-template-columns: 1fr;
       }
@@ -985,24 +989,8 @@
 
     /* FLOATING SOCIAL MEDIA DOCK */
     .social-icons-bar {
-      position: fixed;
-      right: 0;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 999;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      background: rgba(255, 253, 251, 0.94);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1.5px solid var(--border-strong);
-      border-right: none;
-      border-radius: 12px 0 0 12px;
-      padding: 6px 5px 6px 6px;
-      opacity: 0.88;
-      box-shadow: -4px 8px 24px rgba(var(--shadow-rgb), 0.14);
-    }
+        display: none;
+      }
 
     .social-icons-bar:hover {
       opacity: 1;
@@ -1354,8 +1342,6 @@
             <span class="ticker-sep">&#10022;</span>
             "A strong woman builds a strong family, and a strong family builds a strong Nation"
             <span class="ticker-sep">&#10022;</span>
-            "Together in Asha, Wishwas, and Aastha — empowering every voice with dignity and purpose"
-            <span class="ticker-sep">&#10022;</span>
           </span>
           <span class="ticker-group" aria-hidden="true">
             "The Empowerment of Women is the key to unlocking the potential of a Nation"
@@ -1363,8 +1349,6 @@
             "There is no limit to what we, as Women can accomplish"
             <span class="ticker-sep">&#10022;</span>
             "A strong woman builds a strong family, and a strong family builds a strong Nation"
-            <span class="ticker-sep">&#10022;</span>
-            "Together in Asha, Wishwas, and Aastha — empowering every voice with dignity and purpose"
             <span class="ticker-sep">&#10022;</span>
           </span>
         </div>

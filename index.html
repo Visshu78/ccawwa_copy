@@ -667,10 +667,10 @@
     .showcase-card-img {
       position: relative;
       width: 100%;
-      aspect-ratio: 1.85 / 1;
-      max-height: 245px;
+      aspect-ratio: 16 / 10;
+      max-height: 255px;
       overflow: hidden;
-      background: #f9eef1;
+      background: var(--tint-bg, #f9eef1);
     }
 
     .showcase-card-img img {
@@ -679,13 +679,14 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 35%;
+      object-position: center 20%;
       display: block;
       transition: transform 0.35s ease;
     }
 
-    .showcase-card-img img[src$="show1_1.jpg"] {
-      object-position: center 82%;
+    .showcase-card-img img[src$="RPA's_vitsit_to_eic_ch.jpg"] {
+      object-fit: contain;
+      object-position: center center;
     }
 
     .showcase-card:hover .showcase-card-img img {
@@ -1461,30 +1462,39 @@
 
     .photo-card {
       background: #fffdfb;
-      border: 1.5px solid #e7d1d7;
+      border: 2px solid var(--border-strong);
+      border-top: 3.5px solid var(--accent);
       border-radius: 12px;
       padding: 8px;
-      box-shadow: 0 4px 14px rgba(145, 34, 61, 0.05);
+      box-shadow: 0 4px 14px rgba(145, 34, 61, 0.08);
       transition: all 0.22s ease;
       display: block;
     }
 
     .photo-card:hover {
       transform: translateY(-4px);
-      border-color: #d3a1af;
-      box-shadow: 0 10px 22px rgba(145, 34, 61, 0.13);
+      border-color: var(--accent);
+      box-shadow: 0 10px 22px rgba(145, 34, 61, 0.16);
     }
 
     .photo-frame {
       overflow: hidden;
       border-radius: 8px;
+      border: 2.5px solid var(--primary-light);
+      box-shadow: 0 3px 10px rgba(var(--shadow-rgb), 0.14);
       background: linear-gradient(135deg, #f9eef1 0%, #faf3eb 100%);
+      transition: border-color 0.22s ease;
+    }
+
+    .photo-card:hover .photo-frame {
+      border-color: var(--accent);
     }
 
     .photo-card img {
       width: 100%;
-      height: 170px;
+      height: 185px;
       object-fit: cover;
+      object-position: center 20%;
       display: block;
       transition: transform 0.3s ease;
     }
@@ -2150,10 +2160,15 @@
     .resource-pill,
     .day-pill,
     .content-panel,
-    .photo-card,
     .footer-motto {
       background: var(--surface);
       border-color: var(--border);
+    }
+
+    .photo-card {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      border-top-color: var(--accent);
     }
 
     .day-pill {
@@ -2332,9 +2347,13 @@
         gap: 7px;
       }
 
+      .theme-switcher {
+        margin-left: 0;
+      }
+
       .nav-item>a {
         padding: 6px 13px;
-        font-size: 11px;
+        font-size: 12px;
       }
 
       .container {
@@ -2377,48 +2396,77 @@
       }
 
       .resources-bar {
-        padding: 13px 14px;
+        padding: 14px;
+        gap: 10px;
       }
 
       .resources-label {
         border-right: none;
         padding-right: 0;
         width: 100%;
+        text-align: center;
+      }
+
+      .resources-pills {
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .resource-pill {
+        padding: 7px 14px;
+        min-height: 34px;
       }
 
       .content-panel {
         padding: 16px 14px;
       }
 
+      .circular-item {
+        gap: 10px;
+        padding: 10px 6px;
+      }
+
       .badge-tag {
-        min-width: 58px;
-        font-size: 9.5px;
+        min-width: 62px;
+        font-size: 11px;
         padding: 5px 6px;
       }
 
+      .slide {
+        gap: 6px;
+      }
+
       .slide-grid {
-        gap: 8px;
+        grid-template-columns: 1fr;
+        gap: 10px;
       }
 
       .showcase-card-img {
         aspect-ratio: 16 / 10;
+        max-height: none;
       }
 
       .showcase-card-caption {
-        font-size: 9.8px;
-        padding: 6px 6px;
-        min-height: 38px;
+        font-size: 12px;
+        padding: 7px 10px;
+        min-height: 36px;
       }
 
       .showcase-banner-title {
-        font-size: 13px;
-        letter-spacing: 1.2px;
+        font-size: 14px;
+        letter-spacing: 0.8px;
       }
 
       .showcase-nav {
-        width: 28px;
-        height: 44px;
-        font-size: 17px;
+        width: 30px;
+        height: 46px;
+        font-size: 18px;
+      }
+
+      .showcase-footer {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
       }
 
       .rp-photo-ring {
@@ -2426,9 +2474,18 @@
         height: 178px;
       }
 
+      .footer-grid {
+        text-align: center;
+      }
+
       .footer-brand {
         flex-direction: column;
-        align-items: flex-start;
+        align-items: center;
+        text-align: center;
+      }
+
+      .footer-social {
+        justify-content: center;
       }
 
       .footer-bottom {
@@ -2437,8 +2494,7 @@
       }
 
       .social-icons-bar {
-        padding: 5px 4px 5px 5px;
-        gap: 4px;
+        display: none;
       }
 
       .social-icon {
@@ -2604,8 +2660,6 @@
             <span class="ticker-sep">&#10022;</span>
             "A strong woman builds a strong family, and a strong family builds a strong Nation"
             <span class="ticker-sep">&#10022;</span>
-            "Together in Asha, Wishwas, and Aastha — empowering every voice with dignity and purpose"
-            <span class="ticker-sep">&#10022;</span>
           </span>
           <span class="ticker-group" aria-hidden="true">
             "The Empowerment of Women is the key to unlocking the potential of a Nation"
@@ -2613,8 +2667,6 @@
             "There is no limit to what we, as Women can accomplish"
             <span class="ticker-sep">&#10022;</span>
             "A strong woman builds a strong family, and a strong family builds a strong Nation"
-            <span class="ticker-sep">&#10022;</span>
-            "Together in Asha, Wishwas, and Aastha — empowering every voice with dignity and purpose"
             <span class="ticker-sep">&#10022;</span>
           </span>
         </div>
@@ -2693,9 +2745,9 @@
               </div>
               <div class="showcase-card">
                 <div class="showcase-card-img">
-                  <img src="data/Images/home/RPA's_visit_to_assam.jpg" alt="RPA Visit to STMP 1 Assam">
+                  <img src="data/Images/home/RPA's_visit_to_assam.jpg" alt="RPA Visit to STMP">
                 </div>
-                <div class="showcase-card-caption">RPA Visit to STMP 1 Assam</div>
+                <div class="showcase-card-caption">RPA Visit to STMP</div>
               </div>
             </div>
             <label for="slide-2" class="showcase-nav showcase-nav-next" title="Next 4 Photos"
@@ -3273,9 +3325,9 @@
       </a>
       <a href="pages/photo_album.html?album=visit-stmp-1-assam" class="photo-card">
         <div class="photo-frame">
-          <img src="data/Images/photo_gallery/albums/Visit/visit-stmp-1-assam/02.jpg" alt="RPA Visit to STMP 1 Assam" loading="lazy" decoding="async">
+          <img src="data/Images/photo_gallery/albums/Visit/visit-stmp-1-assam/02.jpg" alt="RPA Visit to STMP" loading="lazy" decoding="async">
         </div>
-        <span>RPA Visit to STMP 1 Assam</span>
+        <span>RPA Visit to STMP</span>
       </a>
       <a href="pages/photo_album.html?album=visit-eic-ch" class="photo-card">
         <div class="photo-frame">
